@@ -1,0 +1,25 @@
+name: 自動檢查
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check: # main 的保護規則指定這個名稱，改名時要一起改
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 檢查網頁邏輯
+        run: node --test tests/*.test.mjs
+      - name: 檢查資料與表單
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --quiet -r requirements.txt
+          .venv/bin/python -m unittest discover tests
