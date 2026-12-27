@@ -145,7 +145,7 @@ function registrationText(promo, { state, window }) {
     case 'waiting':
       return { text: `${dateText(window.opens_at)} 開放登錄・${daysText(window.opens_at).replace('剩', '還有')}`, tone: soon(window.opens_at) && 'urgent' };
     default:
-      if (!window?.closes_at) return { text: '需登錄・截止日未載明', tone: promo.end_date && soon(promo.end_date) && 'urgent' };
+      if (!window?.closes_at) return { text: '需登錄・登錄截止日未載明', tone: promo.end_date && soon(promo.end_date) && 'urgent' };
       return { text: `登錄截止 ${dateText(window.closes_at)}・${daysText(window.closes_at)}`, tone: soon(window.closes_at) && 'urgent' };
   }
 }
