@@ -80,16 +80,17 @@ export function attainableRate(promo, regState) {
   return 0;
 }
 
-// mine 是訪客勾選的卡片 id（Set）。新戶優惠對已經持有的卡沒有意義。
-export const appliesToCard = (promo, card, mine) =>
-  promo.cards.includes(card.id) && (promo.audience !== 'new' || !mine.has(card.id));
+export const appliesToCard = (promo, card) => promo.cards.includes(card.id);
+
+// 新戶和新卡優惠：不列入待處理和通路比較，在卡片頁和搜尋結果收合顯示。
+export const isNewOnly = (promo) => promo.audience === 'new';
 
 const byKey = (key) => (a, b) => key(a) - key(b);
 
 export function pendingGroups(promos, cards, mine, registered, now) {
   const myCards = cards.filter((c) => mine.has(c.id));
   const items = promos
-    .filter((p) => promoStatus(p, now) !== 'ended' && myCards.some((c) => appliesToCard(p, c, mine)))
+    .filter((p) => promoStatus(p, now) !== 'ended' && !isNewOnly(p) && myCards.some((c) => appliesToCard(p, c)))
     .map((promo) => ({ promo, reg: registrationState(promo, registered, now) }));
   const inState = (state) => items.filter((i) => i.reg.state === state);
   const endsAt = ({ promo }) => (promo.end_date ? endMs(promo.end_date) : Infinity);
@@ -107,9 +108,9 @@ export function pendingGroups(promos, cards, mine, registered, now) {
 
 const BASE_KIND = { 海外: 'overseas', 保費: 'insurance' };
 
-export function channelView(promos, cards, mine, channel, registered, now) {
+export function channelView(promos, cards, channel, registered, now) {
   const matches = promos
-    .filter((p) => p.audience !== 'new' && p.channels.includes(channel) && cards.some((c) => appliesToCard(p, c, mine)))
+    .filter((p) => !isNewOnly(p) && p.channels.includes(channel) && cards.some((c) => appliesToCard(p, c)))
     .map((promo) => {
       const reg = registrationState(promo, registered, now);
       return { promo, reg, status: promoStatus(promo, now), rate: attainableRate(promo, reg.state) };
@@ -137,7 +138,7 @@ const normalize = (s) => s.normalize('NFKC').toLowerCase().replaceAll('臺', '�
 
 // 以空白分隔多個關鍵字，全部符合才算。
 // 只符合銀行或卡片名稱時列出卡片就好，不把該卡的優惠全部重複列一次。
-export function search(query, { cards, banks, promos }, mine, now) {
+export function search(query, { cards, banks, promos }, now) {
   const terms = normalize(query).split(/\s+/).filter(Boolean);
   if (terms.length === 0) return { cards: [], promos: [] };
   const all = (text) => terms.every((t) => text.includes(t));
@@ -148,7 +149,7 @@ export function search(query, { cards, banks, promos }, mine, now) {
   return {
     cards: cards.filter((c) => all(names.get(c.id))),
     promos: promos.filter((p) => {
-      const applicable = cards.filter((c) => appliesToCard(p, c, mine));
+      const applicable = cards.filter((c) => appliesToCard(p, c));
       if (applicable.length === 0 || promoStatus(p, now) === 'ended') return false;
       const own = normalize([p.title, ...p.channels, ...p.merchants, ...p.regions, ...p.payment_methods].join(' '));
       return terms.some((t) => own.includes(t))

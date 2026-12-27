@@ -62,7 +62,7 @@ py -3.13 -m venv .venv          # 只需做一次
 | `id` | 銀行代碼＋活動代碼。新檔期用新的 id |
 | `bank`、`cards`、`tiers` | 銀行、適用卡片 id、適用卡等（`null`＝未區分） |
 | `title`、`source_url` | 自己改寫的標題、官網連結（只有銀行限制連結時才填 `null`） |
-| `audience` | `existing` 既有卡友／`new` 新戶／`payroll` 薪轉戶 |
+| `audience` | `existing` 既有卡友／`new` 新戶或新卡（實際條件寫在 `requirements`）／`payroll` 薪轉戶 |
 | `reward_unit` | 回饋單位，例如現金、LINE POINTS、哩程 |
 | `components[]` | 回饋組成。每段有 `label`、`rate`、`cap_type`（`amount`／`none`／`unknown`）、`cap`、`cap_period`（`month`／`quarter`／`statement`／`campaign`）、`needs_registration` |
 | `reward_text` | 無法換成百分比的回饋，例如「NT$15＝1 哩」。有填時不參與回饋率排序 |
@@ -87,7 +87,9 @@ py -3.13 -m venv .venv          # 只需做一次
 
 銀行（`data/cards.json` 的 `banks`）：`link_note` 是限制連結時顯示的說明，`null`＝可以放連結。
 
-訪客已勾選持有的卡，不顯示新戶優惠。
+新戶與新卡優惠在「依卡片」和搜尋結果收合顯示，不依訪客勾選的卡片自動隱藏；「待處理」和「依通路」不列。
+
+內容完全相同的優惠共用一筆，用 `cards` 列出適用卡片；贈品、門檻或期間有任何不同就各自獨立。
 
 飯店、高爾夫、機場接送等零散禮遇先不收錄。
 
