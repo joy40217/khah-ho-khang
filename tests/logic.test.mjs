@@ -1,0 +1,139 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import test from 'node:test';
+import * as L from '../site/logic.js';
+
+const at = (s) => Date.parse(`${s}+08:00`);
+const promo = (extra = {}) => ({
+  id: 'x', cards: ['c1'], audience: 'existing', channels: ['網購'], components: [], reward_text: null,
+  start_date: '2026-10-01', end_date: '2026-12-31', registration: null, ...extra,
+});
+const mine = new Set(['c1']);
+const card = { id: 'c1', bank: 'b1', name: '現金卡', base_rates: { domestic: 1, overseas: 2, insurance: null } };
+const part = (rate, needs_registration = false) => ({ rate, needs_registration });
+
+test('活動期間以台灣時間判斷，最後一天整天有效', () => {
+  assert.equal(L.promoStatus(promo(), at('2026-09-30T23:59:00')), 'upcoming');
+  assert.equal(L.promoStatus(promo(), at('2026-10-01T00:00:00')), 'active');
+  assert.equal(L.promoStatus(promo(), at('2026-12-31T23:59:00')), 'active');
+  assert.equal(L.promoStatus(promo(), at('2027-01-01T00:00:00')), 'ended');
+});
+
+test('剩餘天數依台灣日曆日計算', () => {
+  assert.equal(L.daysUntil('2026-12-31', at('2026-12-31T01:00:00')), 0);
+  assert.equal(L.daysUntil('2026-12-31', at('2026-12-30T23:00:00')), 1);
+});
+
+test('登錄狀態：尚未開放、開放、截止、已登錄', () => {
+  const p = promo({
+    registration: { frequency: 'once', windows: [{ opens_at: '2026-12-28T10:00:00+08:00', closes_at: '2026-12-30' }] },
+  });
+  assert.equal(L.registrationState(p, {}, at('2026-12-28T09:59:00')).state, 'waiting');
+  assert.equal(L.registrationState(p, {}, at('2026-12-28T10:00:00')).state, 'open');
+  assert.equal(L.registrationState(p, {}, at('2026-12-31T00:00:00')).state, 'closed');
+  assert.equal(L.registrationState(p, { x: true }, at('2026-12-31T00:00:00')).state, 'done');
+});
+
+test('錯過一次登錄後，改看下一次', () => {
+  const p = promo({
+    registration: {
+      frequency: 'once',
+      windows: [
+        { opens_at: '2026-11-20', closes_at: '2026-11-30' },
+        { opens_at: '2026-12-20', closes_at: '2026-12-31' },
+      ],
+    },
+  });
+  const result = L.registrationState(p, {}, at('2026-12-05T12:00:00'));
+  assert.equal(result.state, 'waiting');
+  assert.equal(result.window.opens_at, '2026-12-20');
+});
+
+test('每月、每季登錄的勾選換期後失效', () => {
+  const monthly = promo({ registration: { frequency: 'month', windows: [] } });
+  const quarterly = promo({ registration: { frequency: 'quarter', windows: [] } });
+  assert.equal(L.registrationKey(monthly, at('2026-11-30T23:00:00')), 'x@2026-11');
+  assert.equal(L.registrationKey(monthly, at('2026-12-01T00:00:00')), 'x@2026-12');
+  assert.equal(L.registrationKey(quarterly, at('2026-12-01T00:00:00')), 'x@2026Q4');
+});
+
+test('活動開始前勾選，開始後仍然有效', () => {
+  const p = promo({ start_date: '2027-01-01', end_date: '2027-06-30', registration: { frequency: 'quarter', windows: [] } });
+  assert.equal(L.registrationKey(p, at('2026-12-28T09:00:00')), L.registrationKey(p, at('2027-02-01T09:00:00')));
+});
+
+test('錯過登錄時只計算不需登錄的回饋', () => {
+  const p = promo({ components: [part(1), part(9, true)] });
+  assert.equal(L.attainableRate(p, 'open'), 10);
+  assert.equal(L.attainableRate(p, 'closed'), 1);
+  assert.equal(L.attainableRate(promo({ components: [part(8)] }), 'closed'), 0);
+  assert.equal(L.fullRate(promo({ components: [part(0.1), part(0.2)] })), 0.3);
+});
+
+test('哩程等無法換算的回饋不參與排序', () => {
+  const view = L.channelView(
+    [promo({ id: 'mile', reward_text: 'NT$15＝1 哩' }), promo({ id: 'low', components: [part(2)] }),
+      promo({ id: 'high', components: [part(5)] }), promo({ id: 'later', start_date: '2026-12-30', components: [part(20)] })],
+    [card], mine, '網購', {}, at('2026-12-28T09:00:00'),
+  );
+  assert.deepEqual(view.ranked.map((m) => m.promo.id), ['high', 'low']);
+  assert.deepEqual(view.unranked.map((m) => m.promo.id), ['mile']);
+  assert.deepEqual(view.upcoming.map((m) => m.promo.id), ['later']);
+});
+
+test('新戶優惠不出現在已持有的卡', () => {
+  const p = promo({ audience: 'new' });
+  assert.equal(L.appliesToCard(p, card, mine), false);
+  assert.equal(L.appliesToCard(p, card, new Set()), true);
+});
+
+test('待處理只列訪客勾選的卡', () => {
+  const p = promo({ registration: { frequency: 'once', windows: [] } });
+  const at1228 = at('2026-12-28T09:00:00');
+  assert.equal(L.pendingGroups([p], [card], mine, {}, at1228).open.length, 1);
+  assert.equal(L.pendingGroups([p], [card], new Set(), {}, at1228).open.length, 0);
+});
+
+test('超過一個更新週期沒查核才算過時', () => {
+  const outdated = (review_cycle, checked_at, now) => L.isOutdated({ review_cycle, checked_at }, at(now));
+  assert.equal(outdated('quarter', '2026-10-03', '2027-01-03T23:59:00'), false);
+  assert.equal(outdated('quarter', '2026-10-03', '2027-01-04T00:00:00'), true);
+  assert.equal(outdated('month', '2027-01-31', '2027-02-28T12:00:00'), false);
+  assert.equal(outdated('month', '2027-01-31', '2027-03-01T00:00:00'), true);
+  assert.equal(outdated('half', '2026-06-20', '2026-12-28T09:00:00'), true);
+  assert.equal(outdated('year', '2026-06-20', '2026-12-28T09:00:00'), false);
+});
+
+test('搜尋卡片、銀行與優惠', () => {
+  const db = {
+    cards: [card], banks: [{ id: 'b1', name: '台灣 A 銀行' }],
+    promos: [promo({ title: '外送加碼', merchants: ['甲外送'], regions: [], payment_methods: [] })],
+  };
+  const find = (q) => {
+    const r = L.search(q, db, mine, at('2026-12-28T09:00:00'));
+    return [r.cards.length, r.promos.length];
+  };
+  assert.deepEqual(find('臺灣'), [1, 0]);
+  assert.deepEqual(find('甲外送'), [0, 1]);
+  assert.deepEqual(find('ａ 現金'), [1, 0]);
+  assert.deepEqual(find('台灣 外送'), [0, 1]);
+  assert.deepEqual(find('不存在'), [0, 0]);
+  assert.deepEqual(find('  '), [0, 0]);
+});
+
+test('資料檔的銀行、卡片、通路、id 都對得起來', () => {
+  const read = (path) => JSON.parse(fs.readFileSync(new URL(`../data/${path}`, import.meta.url)));
+  const { banks, cards } = read('cards.json');
+  const channels = read('channels.json');
+  const ids = new Set();
+  for (const bank of banks) {
+    for (const p of read(`promos/${bank.id}.json`)) {
+      assert.equal(p.bank, bank.id);
+      assert.ok(!ids.has(p.id), `重複的 id：${p.id}`);
+      ids.add(p.id);
+      for (const id of p.cards) assert.ok(cards.some((c) => c.id === id && c.bank === bank.id), `${p.id} 的卡片 ${id}`);
+      for (const c of p.channels) assert.ok(channels.includes(c), `${p.id} 的通路 ${c}`);
+      assert.ok(p.end_date >= p.start_date, `${p.id} 的日期`);
+    }
+  }
+});

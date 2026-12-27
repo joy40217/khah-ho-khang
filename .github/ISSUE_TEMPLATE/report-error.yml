@@ -1,0 +1,61 @@
+name: 回報錯誤
+description: 網站上的資料和銀行官網不一樣，或網頁有問題
+title: "[回報錯誤] "
+labels: ["回報錯誤"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        謝謝你幫忙檢查！從網站的「回報錯誤」進來時，卡片與優惠會自動填好。
+        **這裡的內容是公開的，請不要填寫卡號、帳號、身分證字號等個人資料。**
+  - type: input
+    id: target
+    attributes:
+      label: 卡片與優惠名稱
+      description: 如果是網頁本身的問題，請填「網頁」。
+    validations:
+      required: true
+  - type: input
+    id: promo_id
+    attributes:
+      label: 優惠編號
+      description: 從網站進來時會自動填入，其他情況可以留空。
+  - type: dropdown
+    id: wrong
+    attributes:
+      label: 哪裡有誤
+      multiple: true
+      options:
+        - 回饋率或上限
+        - 活動期間
+        - 登錄方式或時間
+        - 條件或排除項目
+        - 優惠已經結束
+        - 連結失效
+        - 網頁顯示有問題
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: 正確的內容
+      description: 請用自己的話寫，不要貼官網原文或圖片。
+      placeholder: 每月上限應該是 NT$300，不是 NT$500
+    validations:
+      required: true
+  - type: textarea
+    id: url
+    attributes:
+      label: 官網網址
+      description: 用來查證，請貼銀行官網的頁面。網頁本身的問題請貼網站的網址。
+      placeholder: https://
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 送出前確認
+      options:
+        - label: 內容是用自己的話寫的，沒有貼官網原文、圖片或個人資料
+          required: true

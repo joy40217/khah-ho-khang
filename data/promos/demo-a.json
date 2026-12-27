@@ -1,0 +1,208 @@
+[
+  {
+    "id": "demo-a-2026h2-online",
+    "bank": "demo-a",
+    "cards": [
+      "a-cash"
+    ],
+    "tiers": null,
+    "title": "指定網購與外送加碼",
+    "source_url": "https://example.com/",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "基本回饋",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "指定商店加碼",
+        "rate": 9,
+        "cap_type": "amount",
+        "cap": 500,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購",
+      "外送"
+    ],
+    "merchants": [
+      "甲購物",
+      "乙商城",
+      "丙外送",
+      "丁外送",
+      "戊生活",
+      "己選品"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "以本行帳戶自動扣繳卡費"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "分期付款",
+      "儲值"
+    ],
+    "stacking": "已含基本回饋",
+    "start_date": "2026-07-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T03:12:00+08:00"
+  },
+  {
+    "id": "demo-a-2026q4-dining",
+    "bank": "demo-a",
+    "cards": [
+      "a-cash"
+    ],
+    "tiers": null,
+    "title": "聚餐三筆滿額加碼",
+    "source_url": "https://example.com/",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "基本回饋",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "登錄加碼",
+        "rate": 7,
+        "cap_type": "amount",
+        "cap": 350,
+        "cap_period": "month",
+        "needs_registration": true
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "餐飲"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "當月餐飲消費滿 3 筆"
+    ],
+    "min_spend": 888,
+    "quota": "每月 3,600 名",
+    "exclusions": [
+      "飯店內餐廳"
+    ],
+    "stacking": null,
+    "start_date": "2026-10-01",
+    "end_date": "2026-12-31",
+    "registration": {
+      "frequency": "month",
+      "windows": [
+        {
+          "opens_at": "2026-12-01",
+          "closes_at": "2026-12-31"
+        }
+      ],
+      "quota": "每月 3,600 名",
+      "method": null,
+      "url": "https://example.com/"
+    },
+    "evidence": {},
+    "updated_at": "2026-12-28T03:12:00+08:00"
+  },
+  {
+    "id": "demo-a-2026q4-gas",
+    "bank": "demo-a",
+    "cards": [
+      "a-cash"
+    ],
+    "tiers": null,
+    "title": "加油站刷卡回饋",
+    "source_url": "https://example.com/",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "加油回饋",
+        "rate": 2,
+        "cap_type": "amount",
+        "cap": 150,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "加油"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2026-09-01",
+    "end_date": "2026-12-31",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T03:12:00+08:00"
+  },
+  {
+    "id": "demo-a-2027h1-insurance",
+    "bank": "demo-a",
+    "cards": [
+      "a-cash"
+    ],
+    "tiers": null,
+    "title": "保費回饋",
+    "source_url": "https://example.com/",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "保費回饋",
+        "rate": 1.2,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "保費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "已辦分期的保費"
+    ],
+    "stacking": "回饋與分期 0 利率二選一",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T03:12:00+08:00"
+  }
+]

@@ -1,0 +1,186 @@
+[
+  {
+    "id": "demo-c-2026h2-overseas-mile",
+    "bank": "demo-c",
+    "cards": [
+      "c-mile"
+    ],
+    "tiers": null,
+    "title": "海外消費哩程加碼",
+    "source_url": "https://example.com/",
+    "audience": "existing",
+    "reward_unit": "哩程",
+    "components": [],
+    "reward_text": "NT$15＝1 哩",
+    "is_max_rate": false,
+    "channels": [
+      "海外"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2026-09-01",
+    "end_date": "2027-02-28",
+    "registration": {
+      "frequency": "once",
+      "windows": [],
+      "quota": null,
+      "method": "銀行 App",
+      "url": null
+    },
+    "evidence": {},
+    "updated_at": "2026-12-28T03:12:00+08:00"
+  },
+  {
+    "id": "demo-c-2027h1-japan",
+    "bank": "demo-c",
+    "cards": [
+      "c-mile",
+      "c-travel"
+    ],
+    "tiers": null,
+    "title": "日韓泰實體店加碼",
+    "source_url": "https://example.com/",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "加碼回饋",
+        "rate": 2,
+        "cap_type": "amount",
+        "cap": 1000,
+        "cap_period": "quarter",
+        "needs_registration": true
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "海外"
+    ],
+    "merchants": [],
+    "regions": [
+      "日本",
+      "韓國",
+      "泰國"
+    ],
+    "payment_methods": [],
+    "requirements": [
+      "以本行帳戶自動扣繳卡費"
+    ],
+    "min_spend": 30000,
+    "quota": null,
+    "exclusions": [
+      "網路交易"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": {
+      "frequency": "quarter",
+      "windows": [
+        {
+          "opens_at": "2027-03-17T10:00:00+08:00",
+          "closes_at": "2027-03-31"
+        },
+        {
+          "opens_at": "2027-06-17T10:00:00+08:00",
+          "closes_at": "2027-06-30"
+        }
+      ],
+      "quota": "每季 3,000 名",
+      "method": null,
+      "url": "https://example.com/"
+    },
+    "evidence": {},
+    "updated_at": "2026-12-28T03:12:00+08:00"
+  },
+  {
+    "id": "demo-c-2026q4-travel",
+    "bank": "demo-c",
+    "cards": [
+      "c-travel"
+    ],
+    "tiers": [
+      "世界卡"
+    ],
+    "title": "訂房與機票加碼",
+    "source_url": "https://example.com/",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "基本回饋",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "旅遊加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 600,
+        "cap_period": "statement",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2026-10-01",
+    "end_date": "2027-03-31",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T03:12:00+08:00"
+  },
+  {
+    "id": "demo-c-2026h2-welcome",
+    "bank": "demo-c",
+    "cards": [
+      "c-travel"
+    ],
+    "tiers": null,
+    "title": "新戶首刷禮",
+    "source_url": "https://example.com/",
+    "audience": "new",
+    "reward_unit": "現金",
+    "components": [],
+    "reward_text": "行李箱或 NT$500",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "核卡後 30 天內達成"
+    ],
+    "min_spend": 2000,
+    "quota": null,
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2026-07-01",
+    "end_date": "2027-01-31",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T03:12:00+08:00"
+  }
+]

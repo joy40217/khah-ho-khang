@@ -1,0 +1,188 @@
+"""檢查 data/ 符合 schema，並確認 schema 真的會擋下錯誤資料。"""
+import copy
+import json
+import unittest
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def read(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+SCHEMA = read("schema/promo.schema.json")
+VALIDATOR = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+CARDS_SCHEMA = read("schema/cards.schema.json")
+CARDS_VALIDATOR = Draft202012Validator(CARDS_SCHEMA, format_checker=FormatChecker())
+PART = {"label": "加碼", "rate": 5, "cap_type": "amount", "cap": 300, "cap_period": "month", "needs_registration": False}
+REGISTRATION = {"frequency": "once", "windows": [], "quota": None, "method": None, "url": None}
+PROMO = {
+    "id": "x-2026q4-a", "bank": "x", "cards": ["x-card"], "tiers": None, "title": "測試", "source_url": "https://example.com/",
+    "audience": "existing", "reward_unit": "現金", "components": [PART], "reward_text": None, "is_max_rate": False,
+    "channels": ["網購"], "merchants": [], "regions": [], "payment_methods": [], "requirements": [], "min_spend": None,
+    "quota": None, "exclusions": [], "stacking": None, "start_date": "2026-10-01", "end_date": "2026-12-31",
+    "registration": None, "evidence": {}, "updated_at": "2026-12-28T03:12:00+08:00",
+}
+
+
+BANK = {"id": "x", "name": "測試銀行", "link_note": None}
+CARD = {
+    "id": "x-card", "bank": "x", "name": "測試卡", "reward_unit": "現金",
+    "base_rates": {"domestic": 1, "overseas": None, "insurance": 0}, "base_text": None, "annual_fee": 0, "fee_waiver": None,
+    "review_urls": ["https://example.com/"], "review_cycle": "quarter", "checked_at": "2026-12-28",
+}
+
+
+def info(bank=None, card=None, **changes):
+    return {
+        "updated_at": "2026-12-28T03:12:00+08:00",
+        "banks": [{**BANK, **(bank or {})}], "cards": [{**CARD, **(card or {})}], **changes,
+    }
+
+
+def consistency_errors(data, promos):
+    """schema 看不出來的規則：連結限制、查核日期、銀行與卡片的對應。"""
+    found = []
+    banks = {b["id"]: b for b in data["banks"]}
+    for kind in ("banks", "cards"):
+        ids = [x["id"] for x in data[kind]]
+        found += [f"重複的 id：{i}" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    for card in data["cards"]:
+        bank = banks.get(card["bank"])
+        if bank is None:
+            found.append(f"{card['id']}：找不到銀行 {card['bank']}")
+        elif bank["link_note"] and card["review_urls"]:
+            found.append(f"{card['id']}：銀行限制連結，review_urls 要留空")
+        elif not bank["link_note"] and not card["review_urls"]:
+            found.append(f"{card['id']}：缺少 review_urls")
+        if card["checked_at"] > data["updated_at"][:10]:
+            found.append(f"{card['id']}：checked_at 晚於 updated_at")
+    for promo in promos:
+        limited = banks.get(promo["bank"], BANK)["link_note"]
+        if limited and (promo["source_url"] or (promo["registration"] or {}).get("url")):
+            found.append(f"{promo['id']}：銀行限制連結，不可放網址")
+        if not limited and not promo["source_url"]:
+            found.append(f"{promo['id']}：缺少 source_url")
+    return found
+
+
+def errors(**changes):
+    return [e.message for e in VALIDATOR.iter_errors([{**copy.deepcopy(PROMO), **changes}])]
+
+
+class SchemaTest(unittest.TestCase):
+    def test_schema_is_valid(self):
+        Draft202012Validator.check_schema(SCHEMA)
+        Draft202012Validator.check_schema(CARDS_SCHEMA)
+
+    def test_data_files(self):
+        files = sorted((ROOT / "data/promos").glob("*.json"))
+        self.assertTrue(files)
+        for path in files:
+            found = [f"{e.json_path}: {e.message}" for e in VALIDATOR.iter_errors(json.loads(path.read_text(encoding="utf-8")))]
+            self.assertEqual(found, [], path.name)
+
+    def test_cards_file(self):
+        data = read("data/cards.json")
+        found = [f"{e.json_path}: {e.message}" for e in CARDS_VALIDATOR.iter_errors(data)]
+        self.assertEqual(found, [])
+        promos = [p for b in data["banks"] for p in read(f"data/promos/{b['id']}.json")]
+        self.assertEqual(consistency_errors(data, promos), [])
+
+    def test_cards_accepts(self):
+        for name, data in {"基準": info(), "示範資料": info(demo=True, demo_now="2026-12-28T09:00:00+08:00")}.items():
+            with self.subTest(name):
+                self.assertEqual([e.message for e in CARDS_VALIDATOR.iter_errors(data)], [])
+
+    def test_cards_rejects(self):
+        cases = {
+            "沒有這種更新頻率": info(card={"review_cycle": "weekly"}),
+            "沒有最後查核日": info(card={"checked_at": None}),
+            "查核日不存在": info(card={"checked_at": "2026-02-30"}),
+            "查核頁不是網址": info(card={"review_urls": ["官網"]}),
+            "多出未定義的欄位": info(card={"owner": "x"}),
+            "年費是文字": info(card={"annual_fee": "免年費"}),
+            "連結說明是空字串": info(bank={"link_note": ""}),
+            "示範資料缺固定日期": info(demo=True),
+        }
+        for name, data in cases.items():
+            with self.subTest(name):
+                self.assertFalse(CARDS_VALIDATOR.is_valid(data))
+        for key in CARD:
+            with self.subTest(f"缺少 {key}"):
+                data = info()
+                del data["cards"][0][key]
+                self.assertFalse(CARDS_VALIDATOR.is_valid(data))
+
+    def test_consistency(self):
+        limited = {"link_note": "此銀行限制連結，請自行到官網查詢。"}
+        no_link = {**PROMO, "source_url": None}
+        with_register = {**no_link, "registration": {**REGISTRATION, "url": "https://example.com/"}}
+        ok = [(info(), [PROMO]), (info(limited, {"review_urls": []}), [no_link])]
+        bad = {
+            "限制連結卻有官網連結": (info(limited, {"review_urls": []}), [PROMO]),
+            "限制連結卻有登錄連結": (info(limited, {"review_urls": []}), [with_register]),
+            "限制連結卻有查核頁": (info(limited), []),
+            "可放連結卻沒有官網連結": (info(), [no_link]),
+            "可放連結卻沒有查核頁": (info(card={"review_urls": []}), []),
+            "查核日在未來": (info(card={"checked_at": "2026-12-29"}), []),
+            "銀行不存在": (info(card={"bank": "y"}), []),
+            "卡片重複": (info(cards=[CARD, CARD]), []),
+        }
+        for data, promos in ok:
+            self.assertEqual(consistency_errors(data, promos), [])
+        for name, (data, promos) in bad.items():
+            with self.subTest(name):
+                self.assertEqual(len(consistency_errors(data, promos)), 1)
+
+    def test_channels_match(self):
+        enum = SCHEMA["$defs"]["promo"]["properties"]["channels"]["items"]["enum"]
+        self.assertEqual(enum, read("data/channels.json"))
+
+    def test_accepts(self):
+        cases = {
+            "基準": {},
+            "銀行限制連結": {"source_url": None},
+            "日期未載明": {"start_date": None, "end_date": None},
+            "只有文字回饋": {"components": [], "reward_text": "NT$15＝1 哩"},
+            "上限未載明": {"components": [{**PART, "cap_type": "unknown", "cap": None, "cap_period": None}]},
+            "登錄頻率與時間未載明": {"registration": {**REGISTRATION, "frequency": None}},
+            "原文短句": {"evidence": {"end_date": "活動至 12/31 止"}},
+        }
+        for name, changes in cases.items():
+            with self.subTest(name):
+                self.assertEqual(errors(**changes), [])
+
+    def test_rejects(self):
+        cases = {
+            "多出未定義的欄位": {"note": "x"},
+            "通路不在固定詞彙": {"channels": ["網路購物"]},
+            "沒有通路": {"channels": []},
+            "沒有任何回饋": {"components": []},
+            "日期不存在": {"end_date": "2026-02-30"},
+            "日期格式不對": {"end_date": "2026/12/31"},
+            "時區不是台灣": {"updated_at": "2026-12-28T03:12:00Z"},
+            "有上限卻沒寫金額": {"components": [{**PART, "cap": None}]},
+            "無上限卻有金額": {"components": [{**PART, "cap_type": "none"}]},
+            "回饋率是文字": {"components": [{**PART, "rate": "5%"}]},
+            "需登錄卻沒有登錄資訊": {"components": [{**PART, "needs_registration": True}]},
+            "登錄時段兩端都空白": {"registration": {**REGISTRATION, "windows": [{"opens_at": None, "closes_at": None}]}},
+            "原文太長": {"evidence": {"end_date": "字" * 61}},
+            "連結不是網址": {"source_url": "javascript:alert(1)"},
+        }
+        for name, changes in cases.items():
+            with self.subTest(name):
+                self.assertNotEqual(errors(**changes), [])
+
+    def test_rejects_missing_field(self):
+        for key in PROMO:
+            with self.subTest(key):
+                promo = {k: v for k, v in PROMO.items() if k != key}
+                self.assertFalse(VALIDATOR.is_valid([promo]))
+
+
+if __name__ == "__main__":
+    unittest.main()

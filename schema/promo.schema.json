@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "單一銀行的優惠清單（data/promos/<bank>.json）",
+  "description": "原文沒寫就填 null，不推測。欄位說明見 CLAUDE.md。",
+  "type": "array",
+  "items": { "$ref": "#/$defs/promo" },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "text": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "\\S" },
+    "nullableText": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] },
+    "textList": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+    "url": { "type": "string", "pattern": "^https?://\\S+$" },
+    "date": { "type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "dateTime": {
+      "description": "一律寫台灣時間，結尾固定 +08:00。",
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d\\+08:00$"
+    },
+    "nullableDate": { "anyOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+    "nullableMoment": {
+      "anyOf": [{ "$ref": "#/$defs/date" }, { "$ref": "#/$defs/dateTime" }, { "type": "null" }]
+    },
+    "component": {
+      "description": "一段回饋。各段的 rate 相加才是總回饋率。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "rate", "cap_type", "cap", "cap_period", "needs_registration"],
+      "properties": {
+        "label": { "$ref": "#/$defs/text" },
+        "rate": { "type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 100 },
+        "cap_type": { "enum": ["amount", "none", "unknown"] },
+        "cap": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "cap_period": { "enum": ["month", "quarter", "statement", "campaign", null] },
+        "needs_registration": { "type": "boolean" }
+      },
+      "if": { "properties": { "cap_type": { "const": "amount" } } },
+      "then": { "properties": { "cap": { "type": "number" } } },
+      "else": { "properties": { "cap": { "type": "null" }, "cap_period": { "type": "null" } } }
+    },
+    "window": {
+      "description": "一次登錄時段。開放和截止至少要知道一個，都沒寫就讓 windows 為空陣列。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["opens_at", "closes_at"],
+      "properties": {
+        "opens_at": { "$ref": "#/$defs/nullableMoment" },
+        "closes_at": { "$ref": "#/$defs/nullableMoment" }
+      },
+      "anyOf": [
+        { "properties": { "opens_at": { "type": "string" } } },
+        { "properties": { "closes_at": { "type": "string" } } }
+      ]
+    },
+    "registration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frequency", "windows", "quota", "method", "url"],
+      "properties": {
+        "frequency": { "enum": ["once", "month", "quarter", null] },
+        "windows": { "type": "array", "items": { "$ref": "#/$defs/window" } },
+        "quota": { "$ref": "#/$defs/nullableText" },
+        "method": { "$ref": "#/$defs/nullableText" },
+        "url": { "anyOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }] }
+      }
+    },
+    "promo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "bank", "cards", "tiers", "title", "source_url", "audience", "reward_unit",
+        "components", "reward_text", "is_max_rate", "channels", "merchants", "regions",
+        "payment_methods", "requirements", "min_spend", "quota", "exclusions", "stacking",
+        "start_date", "end_date", "registration", "evidence", "updated_at"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "bank": { "$ref": "#/$defs/id" },
+        "cards": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1, "uniqueItems": true },
+        "tiers": {
+          "anyOf": [
+            { "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1, "uniqueItems": true },
+            { "type": "null" }
+          ]
+        },
+        "title": { "$ref": "#/$defs/text" },
+        "source_url": {
+          "description": "只有銀行限制連結（cards.json 的 link_note 有值）時才填 null，測試會檢查。",
+          "anyOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }]
+        },
+        "audience": { "enum": ["existing", "new", "payroll"] },
+        "reward_unit": { "$ref": "#/$defs/text" },
+        "components": { "type": "array", "items": { "$ref": "#/$defs/component" } },
+        "reward_text": { "$ref": "#/$defs/nullableText" },
+        "is_max_rate": { "type": "boolean" },
+        "channels": {
+          "description": "與 data/channels.json 相同，測試會檢查兩邊一致。",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["網購", "行動支付", "超商", "量販", "餐飲", "外送", "交通", "加油", "海外", "旅遊", "娛樂", "保費", "一般消費"]
+          }
+        },
+        "merchants": { "$ref": "#/$defs/textList" },
+        "regions": { "$ref": "#/$defs/textList" },
+        "payment_methods": { "$ref": "#/$defs/textList" },
+        "requirements": { "$ref": "#/$defs/textList" },
+        "min_spend": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "quota": { "$ref": "#/$defs/nullableText" },
+        "exclusions": { "$ref": "#/$defs/textList" },
+        "stacking": { "$ref": "#/$defs/nullableText" },
+        "start_date": { "$ref": "#/$defs/nullableDate" },
+        "end_date": { "$ref": "#/$defs/nullableDate" },
+        "registration": { "anyOf": [{ "$ref": "#/$defs/registration" }, { "type": "null" }] },
+        "evidence": {
+          "description": "欄位名稱對應原文短句。限制長度，避免把銀行原文整段存進 repo。",
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "cards", "tiers", "audience", "reward_unit", "components", "reward_text", "is_max_rate",
+              "channels", "merchants", "regions", "payment_methods", "requirements", "min_spend",
+              "quota", "exclusions", "stacking", "start_date", "end_date", "registration"
+            ]
+          },
+          "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 60 }
+        },
+        "updated_at": { "$ref": "#/$defs/dateTime" }
+      },
+      "allOf": [
+        {
+          "$comment": "沒有回饋組成時，必須用文字說明回饋。",
+          "if": { "properties": { "components": { "maxItems": 0 } } },
+          "then": { "properties": { "reward_text": { "type": "string" } } }
+        },
+        {
+          "$comment": "有任何一段需要登錄，就必須有登錄資訊。",
+          "if": {
+            "properties": {
+              "components": { "contains": { "properties": { "needs_registration": { "const": true } } } }
+            }
+          },
+          "then": { "properties": { "registration": { "type": "object" } } }
+        }
+      ]
+    }
+  }
+}

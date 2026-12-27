@@ -1,0 +1,6 @@
+# 關閉空白 issue，訪客一律用表單。
+blank_issues_enabled: false
+contact_links:
+  - name: 沒有 GitHub 帳號或想匿名
+    url: https://forms.gle/sbBv5o6MUNaQfw8d6
+    about: 改用 Google 表單提供，不用登入，但處理速度較慢。

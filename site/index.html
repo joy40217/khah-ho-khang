@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="整理台灣信用卡優惠：待登錄、依通路比較、依卡片瀏覽">
+<title>卡好康｜信用卡優惠整理</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="site-header">
+    <div class="brand"><h1>卡好康</h1><span>好康卡相報</span></div>
+    <p id="updated" class="muted"></p>
+    <p id="demo" class="notice" hidden></p>
+    <p id="errors" class="notice" role="alert" hidden></p>
+  </header>
+  <div class="search" role="search">
+    <label for="search">搜尋銀行、卡片或優惠</label>
+    <input id="search" type="search" placeholder="例如：銀行名稱、外送、日本" autocomplete="off" enterkeyhint="search">
+    <p id="search-status" class="muted" role="status"></p>
+  </div>
+  <div id="app"><p class="muted">讀取優惠資料中…</p></div>
+  <footer>
+    資訊以各銀行官網公告為準。部分銀行限制建立連結，請自行到官網查詢。<br>
+    標示「可能不是最新」的卡片，表示已超過更新週期沒有查核。<br>
+    本站為個人整理，與各銀行無關。<br>
+    想新增卡片或更新優惠？<a href="https://github.com/joy40217/khah-ho-khang/issues/new/choose" target="_blank" rel="noopener noreferrer">到 GitHub 提案</a>，沒有帳號或想匿名可填 <a href="https://forms.gle/sbBv5o6MUNaQfw8d6" target="_blank" rel="noopener noreferrer">Google 表單</a>（處理速度較慢，資料不足的提案可能不會處理）。<br>
+    「我的卡」和「我已登錄」只存在這台裝置的瀏覽器中，不會上傳。
+  </footer>
+</main>
+<noscript>這個網頁需要開啟 JavaScript。</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
