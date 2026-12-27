@@ -20,7 +20,7 @@ const searchStatus = document.getElementById('search-status');
 const ui = { tab: 'pending', channel: null, onlyMine: true, open: new Set(), pinned: new Set() };
 const db = { cards: [], banks: [], channels: [], promos: [], demoNow: null };
 let registered = load(REGISTERED_KEY, {});
-let mine = new Set(load(MINE_KEY, []));
+let mine = new Set();
 
 const now = () => db.demoNow ?? Date.now();
 
@@ -66,8 +66,12 @@ function setRegistered(key, value) {
   render();
 }
 
+// 略過已經下架的卡片，否則「只看我的卡」會變成空白。
+const loadMine = (fallback = []) =>
+  new Set(load(MINE_KEY, fallback).filter((id) => db.cards.some((c) => c.id === id)));
+
 function setMine(id, value) {
-  mine = new Set(load(MINE_KEY, [...mine]));
+  mine = loadMine([...mine]);
   if (value) mine.add(id);
   else mine.delete(id);
   save(MINE_KEY, [...mine]);
@@ -409,6 +413,7 @@ async function start() {
     const [info, channels] = await Promise.all([getJson('cards.json'), getJson('channels.json')]);
     Object.assign(db, { cards: info.cards, banks: info.banks, channels });
     ui.channel = channels[0];
+    mine = loadMine();
     ui.pinned = new Set(mine);
 
     // 一家銀行讀取失敗時，其他家照常顯示。
@@ -436,7 +441,7 @@ async function start() {
 window.addEventListener('storage', (e) => {
   if (e.key !== REGISTERED_KEY && e.key !== MINE_KEY) return;
   registered = load(REGISTERED_KEY, {});
-  mine = new Set(load(MINE_KEY, []));
+  mine = loadMine();
   render();
 });
 
