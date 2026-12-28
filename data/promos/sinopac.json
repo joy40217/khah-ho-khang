@@ -154,7 +154,8 @@
     "id": "sinopac-2027h1-payroll-new",
     "bank": "sinopac",
     "cards": [
-      "sinopac-insurance"
+      "sinopac-insurance",
+      "sinopac-mitsui-outlet"
     ],
     "tiers": null,
     "title": "薪轉新戶行動支付加碼",
@@ -194,7 +195,7 @@
     "end_date": "2027-06-30",
     "registration": null,
     "evidence": {},
-    "updated_at": "2026-12-28T03:46:18+08:00"
+    "updated_at": "2026-12-28T21:02:49+08:00"
   },
   {
     "id": "sinopac-2026h2-newcard-insurance",
@@ -351,7 +352,8 @@
     "id": "sinopac-2026h2-payroll-new",
     "bank": "sinopac",
     "cards": [
-      "sinopac-insurance"
+      "sinopac-insurance",
+      "sinopac-mitsui-outlet"
     ],
     "tiers": null,
     "title": "薪轉新戶行動支付加碼",
@@ -391,13 +393,14 @@
     "end_date": "2026-12-31",
     "registration": null,
     "evidence": {},
-    "updated_at": "2026-12-28T03:46:18+08:00"
+    "updated_at": "2026-12-28T21:02:49+08:00"
   },
   {
     "id": "sinopac-2026-payroll-draw",
     "bank": "sinopac",
     "cards": [
-      "sinopac-insurance"
+      "sinopac-insurance",
+      "sinopac-mitsui-outlet"
     ],
     "tiers": null,
     "title": "薪轉戶刷卡抽刷卡金",
@@ -451,7 +454,7 @@
     "evidence": {
       "registration": "活動期間僅須登錄乙次；須於每季活動期間內完成"
     },
-    "updated_at": "2026-12-28T04:23:40+08:00"
+    "updated_at": "2026-12-28T21:02:49+08:00"
   },
   {
     "id": "sinopac-2027h1-insurance-cash",
@@ -603,5 +606,772 @@
     "registration": null,
     "evidence": {},
     "updated_at": "2026-12-28T03:46:18+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-mop-jcb-asia",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": [
+      "晶緻卡（JCB）"
+    ],
+    "title": "JCB 卡日韓泰實體消費加碼 2%",
+    "source_url": null,
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "刷卡金加碼",
+        "rate": 2,
+        "cap_type": "amount",
+        "cap": 1000,
+        "cap_period": "quarter",
+        "needs_registration": true
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "海外"
+    ],
+    "merchants": [],
+    "regions": [
+      "日本",
+      "韓國",
+      "泰國"
+    ],
+    "payment_methods": [],
+    "requirements": [
+      "每季在日本、韓國、泰國的實體店消費累計滿 NT$30,000",
+      "以本人的永豐銀行帳戶自動扣繳卡費"
+    ],
+    "min_spend": 30000,
+    "quota": null,
+    "exclusions": [
+      "以新臺幣計價的交易",
+      "透過 LINE Pay、街口等第三方支付，銀行可能無法認定為實體店消費"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": {
+      "frequency": "quarter",
+      "windows": [
+        {
+          "opens_at": "2027-03-17T10:00:00+08:00",
+          "closes_at": "2027-03-31"
+        },
+        {
+          "opens_at": "2027-06-17T10:00:00+08:00",
+          "closes_at": "2027-06-30"
+        }
+      ],
+      "quota": "每季 3,000 名",
+      "method": "永豐銀行網站",
+      "url": null
+    },
+    "evidence": {
+      "registration": "3/17上午10:00開放，3/31登錄截止"
+    },
+    "updated_at": "2026-12-28T21:02:49+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-mop-dining",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "館外餐飲與全盈+PAY 7% 刷卡金",
+    "source_url": null,
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "刷卡金",
+        "rate": 7,
+        "cap_type": "amount",
+        "cap": 100,
+        "cap_period": "statement",
+        "needs_registration": true
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "餐飲",
+      "行動支付",
+      "超商"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "限館外實體餐飲店，或用全盈+PAY 付款（例如全家）",
+      "使用電子或行動帳單",
+      "以本人的永豐或京城銀行帳戶自動扣繳卡費"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "三井 OUTLET 館內餐飲",
+      "百貨、商場、飯店內的餐飲，以及用第三方平台或行動支付付款的餐飲",
+      "小額支付平台的店家，例如麥當勞、50嵐、停車場",
+      "用全盈+PAY 繳費、繳稅等代收項目"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": {
+      "frequency": null,
+      "windows": [],
+      "quota": null,
+      "method": "永豐銀行網站",
+      "url": null
+    },
+    "evidence": {
+      "components": "7%刷卡金回饋，每期帳單回饋上限100元"
+    },
+    "updated_at": "2026-12-28T21:02:49+08:00"
+  },
+  {
+    "id": "sinopac-2026h2-mop-jcb-asia",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": [
+      "晶緻卡（JCB）"
+    ],
+    "title": "JCB 卡日韓泰實體消費加碼 2%",
+    "source_url": null,
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "刷卡金加碼",
+        "rate": 2,
+        "cap_type": "amount",
+        "cap": 1000,
+        "cap_period": "quarter",
+        "needs_registration": true
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "海外"
+    ],
+    "merchants": [],
+    "regions": [
+      "日本",
+      "韓國",
+      "泰國"
+    ],
+    "payment_methods": [],
+    "requirements": [
+      "每季在日本、韓國、泰國的實體店消費累計滿 NT$30,000",
+      "以本人的永豐或京城銀行帳戶自動扣繳卡費"
+    ],
+    "min_spend": 30000,
+    "quota": null,
+    "exclusions": [
+      "以新臺幣計價的交易",
+      "透過 LINE Pay、街口等第三方支付，銀行可能無法認定為實體店消費"
+    ],
+    "stacking": null,
+    "start_date": "2026-07-01",
+    "end_date": "2026-12-31",
+    "registration": {
+      "frequency": "quarter",
+      "windows": [
+        {
+          "opens_at": "2026-12-21T10:00:00+08:00",
+          "closes_at": "2026-12-31"
+        }
+      ],
+      "quota": "每季 3,000 名",
+      "method": "永豐銀行網站",
+      "url": null
+    },
+    "evidence": {
+      "registration": "12/21 10:00起開放；於活動期間成功登錄"
+    },
+    "updated_at": "2026-12-28T21:02:49+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-mop-points",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "三井 OUTLET 館內消費最高 1% 豐點",
+    "source_url": null,
+    "audience": "existing",
+    "reward_unit": "豐點",
+    "components": [
+      {
+        "label": "館內基本回饋",
+        "rate": 0.5,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "滿 NT$30,000 加碼",
+        "rate": 0.5,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [
+      "MITSUI OUTLET PARK 林口",
+      "MITSUI OUTLET PARK 台中港",
+      "MITSUI OUTLET PARK 台南"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "滿 NT$30,000 才有 1%，未滿為 0.5%（官網沒寫是單筆或累計）",
+      "館外消費一律 0.3%",
+      "1 豐點＝NT$1，每 100 點為單位兌換"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "分期交易"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "1~29,999元享0.5%；30,000元以上享1%"
+    },
+    "updated_at": "2026-12-28T21:02:49+08:00"
+  },
+  {
+    "id": "sinopac-2026h2-mop-points",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "三井 OUTLET 館內消費最高 1% 豐點",
+    "source_url": null,
+    "audience": "existing",
+    "reward_unit": "豐點",
+    "components": [
+      {
+        "label": "館內基本回饋",
+        "rate": 0.5,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "滿 NT$30,000 加碼",
+        "rate": 0.5,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [
+      "MITSUI OUTLET PARK 林口",
+      "MITSUI OUTLET PARK 台中港",
+      "MITSUI OUTLET PARK 台南"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "滿 NT$30,000 才有 1%，未滿為 0.5%（官網沒寫是單筆或累計）",
+      "館外消費一律 0.3%",
+      "1 豐點＝NT$1，每 100 點為單位兌換"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "分期交易"
+    ],
+    "stacking": null,
+    "start_date": "2026-07-01",
+    "end_date": "2026-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "1~29,999元享0.5%；30,000元以上享1%"
+    },
+    "updated_at": "2026-12-28T21:02:49+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-mop-welcome",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "三井 OUTLET 聯名卡新戶首刷禮",
+    "source_url": null,
+    "audience": "new",
+    "reward_unit": "贈品",
+    "components": [],
+    "reward_text": "好禮 2 選 1（含館內 NT$500 刷卡金）",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費",
+      "行動支付"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從未持有永豐信用卡，或已停卡滿 6 個月",
+      "申請期間至 2027/6/30，2027/7/15 前核卡",
+      "核卡後 30 天內一般消費滿 NT$2,000，或綁定指定行動支付滿 NT$1,000",
+      "選館內刷卡金的話，兌換後 3 個月內要在館內單筆消費滿 NT$500"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "以卡片的一卡通或悠遊卡功能消費",
+      "JCB 卡不適用 Samsung Pay"
+    ],
+    "stacking": "每戶限領一份，不能和永豐其他新戶活動重複領取",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T21:02:49+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-mop-existing-new",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "永豐舊戶新辦三井 OUTLET 聯名卡首刷禮",
+    "source_url": null,
+    "audience": "new",
+    "reward_unit": "現金",
+    "components": [],
+    "reward_text": "NT$100 刷卡金",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [
+      "MITSUI OUTLET PARK 林口",
+      "MITSUI OUTLET PARK 台中港",
+      "MITSUI OUTLET PARK 台南"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "已有永豐信用卡，但沒辦過這張卡",
+      "申請期間至 2027/6/30，2027/7/15 前核卡",
+      "核卡後 30 天內在館內累計滿 NT$1,000"
+    ],
+    "min_spend": 1000,
+    "quota": null,
+    "exclusions": [
+      "館內不開立 MITSUI OUTLET PARK 發票的店舖，例如 UNIQLO、GU、MUJI、星巴克、7-ELEVEN"
+    ],
+    "stacking": "不能和新戶首刷禮併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T21:02:49+08:00"
+  },
+  {
+    "id": "sinopac-2026h2-mop-welcome",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "三井 OUTLET 聯名卡新戶首刷禮",
+    "source_url": null,
+    "audience": "new",
+    "reward_unit": "贈品",
+    "components": [],
+    "reward_text": "好禮 2 選 1（含館內 NT$500 刷卡金）",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費",
+      "行動支付"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從未持有永豐信用卡，或已停卡滿 6 個月",
+      "申請期間至 2026/12/31，2027/1/15 前核卡",
+      "核卡後 30 天內一般消費滿 NT$2,000，或綁定指定行動支付滿 NT$1,000",
+      "選館內刷卡金的話，兌換後 3 個月內要在館內單筆消費滿 NT$500"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "以卡片的一卡通或悠遊卡功能消費",
+      "JCB 卡不適用 Samsung Pay"
+    ],
+    "stacking": "每戶限領一份，不能和永豐其他新戶活動重複領取",
+    "start_date": "2026-07-01",
+    "end_date": "2026-12-31",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T21:02:49+08:00"
+  },
+  {
+    "id": "sinopac-2026h2-mop-existing-new",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "永豐舊戶新辦三井 OUTLET 聯名卡首刷禮",
+    "source_url": null,
+    "audience": "new",
+    "reward_unit": "現金",
+    "components": [],
+    "reward_text": "NT$100 刷卡金",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [
+      "MITSUI OUTLET PARK 林口",
+      "MITSUI OUTLET PARK 台中港",
+      "MITSUI OUTLET PARK 台南"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "已有永豐信用卡，但沒辦過這張卡",
+      "申請期間至 2026/12/31，2027/1/15 前核卡",
+      "核卡後 30 天內在館內累計滿 NT$1,000"
+    ],
+    "min_spend": 1000,
+    "quota": null,
+    "exclusions": [
+      "館內不開立 MITSUI OUTLET PARK 發票的店舖，例如 UNIQLO、GU、MUJI、星巴克、7-ELEVEN"
+    ],
+    "stacking": "不能和新戶首刷禮併用",
+    "start_date": "2026-07-01",
+    "end_date": "2026-12-31",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T21:02:49+08:00"
+  },
+  {
+    "id": "sinopac-2027-mop-discount",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "三井 OUTLET 指定店舖與餐飲折扣",
+    "source_url": null,
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "最優 85 折起",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費",
+      "餐飲"
+    ],
+    "merchants": [
+      "MITSUI OUTLET PARK 林口",
+      "MITSUI OUTLET PARK 台中港",
+      "MITSUI OUTLET PARK 台南"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "限館內指定店舖和餐飲，折扣依各店規定",
+      "結帳前先告知店員"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": "各店優惠不能併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T21:02:49+08:00"
+  },
+  {
+    "id": "sinopac-2027-mop-installment",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "三井 OUTLET 館內分期 0 利率",
+    "source_url": null,
+    "audience": "existing",
+    "reward_unit": "分期",
+    "components": [],
+    "reward_text": "最高 6 期 0 利率",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [
+      "MITSUI OUTLET PARK 林口",
+      "MITSUI OUTLET PARK 台中港",
+      "MITSUI OUTLET PARK 台南"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "單筆滿 NT$3,000 可分 3 期、滿 NT$6,000 可分 3 或 6 期",
+      "限零售店舖，並使用永豐銀行刷卡機",
+      "結帳前先告知店員"
+    ],
+    "min_spend": 3000,
+    "quota": null,
+    "exclusions": [
+      "沒有提供分期的店舖",
+      "刷卡後才自行申請的分期"
+    ],
+    "stacking": "與紅利折抵二選一",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T21:02:49+08:00"
+  },
+  {
+    "id": "sinopac-2026-mop-winter-spend",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "三井 OUTLET 冬祭滿額禮（聯名卡）",
+    "source_url": null,
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [],
+    "reward_text": "最高 NT$1,000 刷卡金",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [
+      "MITSUI OUTLET PARK 林口",
+      "MITSUI OUTLET PARK 台中港",
+      "MITSUI OUTLET PARK 台南"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "當日同館累計滿 NT$5,000 送 100、滿 8,000 送 160、滿 15,000 送 400、滿 30,000 送 1,000",
+      "每戶每日每館限回饋一次",
+      "林口、台中港、台南要分別登錄"
+    ],
+    "min_spend": 5000,
+    "quota": null,
+    "exclusions": [
+      "LINE Pay 付款",
+      "館內不開立 MITSUI OUTLET PARK 發票的店舖，例如 UNIQLO、GU、MUJI、星巴克、7-ELEVEN"
+    ],
+    "stacking": "和永豐信用卡滿額禮擇優回饋一次",
+    "start_date": "2026-12-04",
+    "end_date": "2027-01-03",
+    "registration": {
+      "frequency": "once",
+      "windows": [
+        {
+          "opens_at": "2026-12-28T10:00:00+08:00",
+          "closes_at": "2027-01-03"
+        }
+      ],
+      "quota": "每館 3,000 名",
+      "method": "永豐銀行網站",
+      "url": null
+    },
+    "evidence": {
+      "registration": "須於活動期間內完成登錄，三館須分別登錄"
+    },
+    "updated_at": "2026-12-28T21:02:49+08:00"
+  },
+  {
+    "id": "sinopac-2026-mop-winter-installment",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet",
+      "sinopac-insurance"
+    ],
+    "tiers": null,
+    "title": "三井 OUTLET 冬祭分期加碼",
+    "source_url": null,
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [],
+    "reward_text": "最高 NT$200 刷卡金",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [
+      "MITSUI OUTLET PARK 林口",
+      "MITSUI OUTLET PARK 台中港",
+      "MITSUI OUTLET PARK 台南"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "單筆分 6 期以上，滿 NT$6,000 送 100、滿 30,000 送 200",
+      "限店家提供的分期",
+      "林口、台中港、台南要分別登錄"
+    ],
+    "min_spend": 6000,
+    "quota": null,
+    "exclusions": [
+      "LINE Pay 付款",
+      "館內不開立 MITSUI OUTLET PARK 發票的店舖，例如 UNIQLO、GU、MUJI、星巴克、7-ELEVEN",
+      "行動支付",
+      "刷卡後才自行申請的分期"
+    ],
+    "stacking": "可和冬祭滿額禮一起拿；分期不能和紅利折抵併用",
+    "start_date": "2026-12-04",
+    "end_date": "2027-01-03",
+    "registration": {
+      "frequency": "once",
+      "windows": [
+        {
+          "opens_at": "2026-12-28T10:00:00+08:00",
+          "closes_at": "2027-01-03"
+        }
+      ],
+      "quota": "每館 3,000 名",
+      "method": "永豐銀行網站",
+      "url": null
+    },
+    "evidence": {
+      "registration": "須於活動期間內完成登錄，三館須分別登錄"
+    },
+    "updated_at": "2026-12-28T21:02:49+08:00"
+  },
+  {
+    "id": "sinopac-2026-winter-spend",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance"
+    ],
+    "tiers": null,
+    "title": "三井 OUTLET 冬祭滿額禮（永豐信用卡）",
+    "source_url": null,
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [],
+    "reward_text": "最高 NT$600 刷卡金",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [
+      "MITSUI OUTLET PARK 林口",
+      "MITSUI OUTLET PARK 台中港",
+      "MITSUI OUTLET PARK 台南"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "當日同館累計滿 NT$6,000 送 100、滿 15,000 送 300、滿 30,000 送 600",
+      "每戶每日每館限回饋一次",
+      "林口、台中港、台南要分別登錄"
+    ],
+    "min_spend": 6000,
+    "quota": null,
+    "exclusions": [
+      "LINE Pay 付款",
+      "館內不開立 MITSUI OUTLET PARK 發票的店舖，例如 UNIQLO、GU、MUJI、星巴克、7-ELEVEN"
+    ],
+    "stacking": "和聯名卡滿額禮擇優回饋一次",
+    "start_date": "2026-12-04",
+    "end_date": "2027-01-03",
+    "registration": {
+      "frequency": "once",
+      "windows": [
+        {
+          "opens_at": "2026-12-28T10:00:00+08:00",
+          "closes_at": "2027-01-03"
+        }
+      ],
+      "quota": "每館 3,000 名",
+      "method": "永豐銀行網站",
+      "url": null
+    },
+    "evidence": {
+      "registration": "須於活動期間內完成登錄，三館須分別登錄"
+    },
+    "updated_at": "2026-12-28T21:02:49+08:00"
+  },
+  {
+    "id": "sinopac-2027-mop-japan",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "日本三井購物中心折扣",
+    "source_url": null,
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "最高 9 折＋2 張 500 日圓券",
+    "is_max_rate": false,
+    "channels": [
+      "海外"
+    ],
+    "merchants": [
+      "日本指定的 MITSUI OUTLET PARK",
+      "LaLaport",
+      "DiverCity Tokyo",
+      "LAZONA 川崎",
+      "COREDO 室町"
+    ],
+    "regions": [
+      "日本"
+    ],
+    "payment_methods": [],
+    "requirements": [
+      "購物前到外國旅客服務中心出示聯名卡和 QR Code，每人每日限兌換一次",
+      "須刷這張卡",
+      "500 日圓券每張須消費滿 10,000 日圓，限當日使用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": "不能和商場其他活動併用；符合日本規定可另外免稅",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T21:02:49+08:00"
   }
 ]
