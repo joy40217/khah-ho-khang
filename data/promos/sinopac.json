@@ -8,6 +8,7 @@
     "tiers": null,
     "title": "新辦保倍卡，保費加碼 3%",
     "source_url": null,
+    "kind": "reward",
     "audience": "new",
     "reward_unit": "現金",
     "components": [
@@ -73,6 +74,7 @@
     "tiers": null,
     "title": "新戶首刷禮",
     "source_url": null,
+    "kind": "reward",
     "audience": "new",
     "reward_unit": "贈品",
     "components": [],
@@ -113,6 +115,7 @@
     ],
     "title": "新辦 Mastercard 鈦金卡送 7-ELEVEN 即享券",
     "source_url": null,
+    "kind": "reward",
     "audience": "new",
     "reward_unit": "即享券",
     "components": [],
@@ -160,6 +163,7 @@
     "tiers": null,
     "title": "薪轉新戶行動支付加碼",
     "source_url": null,
+    "kind": "reward",
     "audience": "new",
     "reward_unit": "現金",
     "components": [],
@@ -206,6 +210,7 @@
     "tiers": null,
     "title": "新辦保倍卡，保費加碼 3%",
     "source_url": null,
+    "kind": "reward",
     "audience": "new",
     "reward_unit": "現金",
     "components": [
@@ -271,6 +276,7 @@
     "tiers": null,
     "title": "新戶首刷禮",
     "source_url": null,
+    "kind": "reward",
     "audience": "new",
     "reward_unit": "贈品",
     "components": [],
@@ -311,6 +317,7 @@
     ],
     "title": "新辦 Mastercard 鈦金卡送 7-ELEVEN 即享券",
     "source_url": null,
+    "kind": "reward",
     "audience": "new",
     "reward_unit": "即享券",
     "components": [],
@@ -358,6 +365,7 @@
     "tiers": null,
     "title": "薪轉新戶行動支付加碼",
     "source_url": null,
+    "kind": "reward",
     "audience": "new",
     "reward_unit": "現金",
     "components": [],
@@ -405,6 +413,7 @@
     "tiers": null,
     "title": "薪轉戶刷卡抽刷卡金",
     "source_url": null,
+    "kind": "limited",
     "audience": "payroll",
     "reward_unit": "現金",
     "components": [],
@@ -454,7 +463,7 @@
     "evidence": {
       "registration": "活動期間僅須登錄乙次；須於每季活動期間內完成"
     },
-    "updated_at": "2026-12-28T21:02:49+08:00"
+    "updated_at": "2026-12-28T21:07:41+08:00"
   },
   {
     "id": "sinopac-2027h1-insurance-cash",
@@ -465,6 +474,7 @@
     "tiers": null,
     "title": "保費現金回饋",
     "source_url": null,
+    "kind": "reward",
     "audience": "existing",
     "reward_unit": "現金",
     "components": [
@@ -510,6 +520,7 @@
     "tiers": null,
     "title": "保費分期 0 利率",
     "source_url": null,
+    "kind": "reward",
     "audience": "existing",
     "reward_unit": "分期",
     "components": [],
@@ -547,6 +558,7 @@
     "tiers": null,
     "title": "一般消費紅利 5 倍",
     "source_url": null,
+    "kind": "reward",
     "audience": "existing",
     "reward_unit": "紅利點數",
     "components": [],
@@ -583,6 +595,7 @@
     "tiers": null,
     "title": "一般消費分期 0 利率",
     "source_url": null,
+    "kind": "reward",
     "audience": "existing",
     "reward_unit": "分期",
     "components": [],
@@ -618,6 +631,7 @@
     ],
     "title": "JCB 卡日韓泰實體消費加碼 2%",
     "source_url": null,
+    "kind": "reward",
     "audience": "existing",
     "reward_unit": "現金",
     "components": [
@@ -685,6 +699,7 @@
     "tiers": null,
     "title": "館外餐飲與全盈+PAY 7% 刷卡金",
     "source_url": null,
+    "kind": "reward",
     "audience": "existing",
     "reward_unit": "現金",
     "components": [
@@ -746,6 +761,7 @@
     ],
     "title": "JCB 卡日韓泰實體消費加碼 2%",
     "source_url": null,
+    "kind": "reward",
     "audience": "existing",
     "reward_unit": "現金",
     "components": [
@@ -809,6 +825,7 @@
     "tiers": null,
     "title": "三井 OUTLET 館內消費最高 1% 豐點",
     "source_url": null,
+    "kind": "reward",
     "audience": "existing",
     "reward_unit": "豐點",
     "components": [
@@ -869,6 +886,7 @@
     "tiers": null,
     "title": "三井 OUTLET 館內消費最高 1% 豐點",
     "source_url": null,
+    "kind": "reward",
     "audience": "existing",
     "reward_unit": "豐點",
     "components": [
@@ -929,6 +947,7 @@
     "tiers": null,
     "title": "三井 OUTLET 聯名卡新戶首刷禮",
     "source_url": null,
+    "kind": "reward",
     "audience": "new",
     "reward_unit": "贈品",
     "components": [],
@@ -969,6 +988,7 @@
     "tiers": null,
     "title": "永豐舊戶新辦三井 OUTLET 聯名卡首刷禮",
     "source_url": null,
+    "kind": "reward",
     "audience": "new",
     "reward_unit": "現金",
     "components": [],
@@ -1010,6 +1030,7 @@
     "tiers": null,
     "title": "三井 OUTLET 聯名卡新戶首刷禮",
     "source_url": null,
+    "kind": "reward",
     "audience": "new",
     "reward_unit": "贈品",
     "components": [],
@@ -1050,6 +1071,7 @@
     "tiers": null,
     "title": "永豐舊戶新辦三井 OUTLET 聯名卡首刷禮",
     "source_url": null,
+    "kind": "reward",
     "audience": "new",
     "reward_unit": "現金",
     "components": [],
@@ -1091,6 +1113,7 @@
     "tiers": null,
     "title": "三井 OUTLET 指定店舖與餐飲折扣",
     "source_url": null,
+    "kind": "reward",
     "audience": "existing",
     "reward_unit": "折扣",
     "components": [],
@@ -1122,6 +1145,46 @@
     "updated_at": "2026-12-28T21:04:53+08:00"
   },
   {
+    "id": "sinopac-2027-mop-parking",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "三井 OUTLET 林口、台南免費停車",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "停車",
+    "components": [],
+    "reward_text": "每日 2 小時免費",
+    "is_max_rate": false,
+    "channels": [
+      "交通",
+      "百貨"
+    ],
+    "merchants": [
+      "MITSUI OUTLET PARK 林口",
+      "MITSUI OUTLET PARK 台南"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "每卡每日限用一次",
+      "離場前到繳費機過卡折抵",
+      "超過 2 小時的部分要另外付費"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": "可和館內消費滿額的停車折抵併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T21:07:41+08:00"
+  },
+  {
     "id": "sinopac-2027-mop-installment",
     "bank": "sinopac",
     "cards": [
@@ -1130,6 +1193,7 @@
     "tiers": null,
     "title": "三井 OUTLET 館內分期 0 利率",
     "source_url": null,
+    "kind": "reward",
     "audience": "existing",
     "reward_unit": "分期",
     "components": [],
@@ -1164,6 +1228,121 @@
     "updated_at": "2026-12-28T21:04:53+08:00"
   },
   {
+    "id": "sinopac-2026-mop-winter-gift-linkou",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "三井 OUTLET 林口冬祭滿額贈",
+    "source_url": null,
+    "kind": "limited",
+    "audience": "existing",
+    "reward_unit": "贈品",
+    "components": [],
+    "reward_text": "體驗券",
+    "is_max_rate": false,
+    "channels": [
+      "百貨"
+    ],
+    "merchants": [
+      "MITSUI OUTLET PARK 林口"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "當日累計滿 NT$15,000 送岩盤浴 60 分鐘體驗券",
+      "累計滿 NT$50,000 送足底舞桑課程 60 分鐘體驗券",
+      "憑聯名卡、發票、銷貨明細和簽單到Ⅰ館 1F 服務台兌換"
+    ],
+    "min_spend": 15000,
+    "quota": "岩盤浴 50 份、足底課程 20 份",
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2026-12-04",
+    "end_date": "2027-01-03",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T21:07:41+08:00"
+  },
+  {
+    "id": "sinopac-2026-mop-winter-gift-taichung",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "三井 OUTLET 台中港冬祭滿額贈",
+    "source_url": null,
+    "kind": "limited",
+    "audience": "existing",
+    "reward_unit": "贈品",
+    "components": [],
+    "reward_text": "收納袋、電烤盤或吹風機",
+    "is_max_rate": false,
+    "channels": [
+      "百貨"
+    ],
+    "merchants": [
+      "MITSUI OUTLET PARK 台中港"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "當日單筆滿 NT$2,000 送旅行收納袋，滿 NT$25,000 送電烤盤，二擇一",
+      "1/1–1/3 當日累計滿 NT$35,000 送吹風機",
+      "憑聯名卡、發票、銷貨明細和簽單到 1F 服務中心兌換",
+      "每人每檔期限一份"
+    ],
+    "min_spend": 2000,
+    "quota": "收納袋 120 個、電烤盤 8 台、吹風機 8 台",
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2026-12-18",
+    "end_date": "2027-01-04",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T21:07:41+08:00"
+  },
+  {
+    "id": "sinopac-2027-mop-newyear-gift-tainan",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "三井 OUTLET 台南新年滿額贈",
+    "source_url": null,
+    "kind": "limited",
+    "audience": "existing",
+    "reward_unit": "贈品",
+    "components": [],
+    "reward_text": "桌面暖風機",
+    "is_max_rate": false,
+    "channels": [
+      "百貨"
+    ],
+    "merchants": [
+      "MITSUI OUTLET PARK 台南"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "當日單筆滿 NT$30,000",
+      "憑聯名卡、發票、銷貨明細和簽單到 1F 贈品處兌換",
+      "每人限一份"
+    ],
+    "min_spend": 30000,
+    "quota": "30 份",
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-01-03",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T21:07:41+08:00"
+  },
+  {
     "id": "sinopac-2026-mop-winter-spend",
     "bank": "sinopac",
     "cards": [
@@ -1172,6 +1351,7 @@
     "tiers": null,
     "title": "三井 OUTLET 冬祭滿額禮（聯名卡）",
     "source_url": null,
+    "kind": "reward",
     "audience": "existing",
     "reward_unit": "現金",
     "components": [],
@@ -1228,6 +1408,7 @@
     "tiers": null,
     "title": "三井 OUTLET 冬祭分期加碼",
     "source_url": null,
+    "kind": "reward",
     "audience": "existing",
     "reward_unit": "現金",
     "components": [],
@@ -1277,6 +1458,48 @@
     "updated_at": "2026-12-28T21:04:53+08:00"
   },
   {
+    "id": "sinopac-2026-mop-winter-redeem",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "三井 OUTLET 紅利折抵消費",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "紅利點數",
+    "components": [],
+    "reward_text": "1,000 點折 NT$80",
+    "is_max_rate": false,
+    "channels": [
+      "百貨"
+    ],
+    "merchants": [
+      "MITSUI OUTLET PARK 林口",
+      "MITSUI OUTLET PARK 台中港",
+      "MITSUI OUTLET PARK 台南"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "單筆滿 NT$100，最高可折抵全額",
+      "結帳前先告知店員，不能指定折抵的點數或金額",
+      "使用永豐銀行刷卡機"
+    ],
+    "min_spend": 100,
+    "quota": null,
+    "exclusions": [
+      "行動支付"
+    ],
+    "stacking": "不能和分期付款併用",
+    "start_date": "2026-12-04",
+    "end_date": "2027-01-03",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T21:07:41+08:00"
+  },
+  {
     "id": "sinopac-2026-winter-spend",
     "bank": "sinopac",
     "cards": [
@@ -1285,6 +1508,7 @@
     "tiers": null,
     "title": "三井 OUTLET 冬祭滿額禮（永豐信用卡）",
     "source_url": null,
+    "kind": "reward",
     "audience": "existing",
     "reward_unit": "現金",
     "components": [],
@@ -1340,6 +1564,7 @@
     "tiers": null,
     "title": "日本三井購物中心折扣",
     "source_url": null,
+    "kind": "reward",
     "audience": "existing",
     "reward_unit": "折扣",
     "components": [],
@@ -1373,5 +1598,49 @@
     "registration": null,
     "evidence": {},
     "updated_at": "2026-12-28T21:02:49+08:00"
+  },
+  {
+    "id": "sinopac-2027-mop-hotel",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "和苑三井花園飯店 台北忠孝住宿優惠",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "住宿",
+    "components": [],
+    "reward_text": "每晚 NT$4,000 起",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "和苑三井花園飯店 台北忠孝"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "精緻雙床房，1–2 人入住，不含早餐",
+      "淡季（1–2 月和 5–9 月）週日至週四 NT$4,000，週五六 NT$5,500",
+      "旺季（3–4 月和 10–12 月）週日至週四 NT$4,700，週五六 NT$6,200",
+      "特殊假日 NT$7,000",
+      "用電話或 E-mail 訂房並告知這項專案，每卡每日限一房",
+      "入住時出示這張卡，並刷這張卡付全額"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "網路訂房",
+      "行動支付和第三方支付"
+    ],
+    "stacking": "不能和其他住宿優惠併用，也不能累積飯店會員點數",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T21:07:41+08:00"
   }
 ]

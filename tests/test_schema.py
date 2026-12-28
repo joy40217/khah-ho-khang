@@ -21,7 +21,7 @@ PART = {"label": "加碼", "rate": 5, "cap_type": "amount", "cap": 300, "cap_per
 REGISTRATION = {"frequency": "once", "windows": [], "quota": None, "method": None, "url": None}
 PROMO = {
     "id": "x-2026q4-a", "bank": "x", "cards": ["x-card"], "tiers": None, "title": "測試", "source_url": "https://example.com/",
-    "audience": "existing", "reward_unit": "現金", "components": [PART], "reward_text": None, "is_max_rate": False,
+    "kind": "reward", "audience": "existing", "reward_unit": "現金", "components": [PART], "reward_text": None, "is_max_rate": False,
     "channels": ["網購"], "merchants": [], "regions": [], "payment_methods": [], "requirements": [], "min_spend": None,
     "quota": None, "exclusions": [], "stacking": None, "start_date": "2026-10-01", "end_date": "2026-12-31",
     "registration": None, "evidence": {}, "updated_at": "2026-12-28T03:12:00+08:00",
@@ -160,6 +160,7 @@ class SchemaTest(unittest.TestCase):
         cases = {
             "多出未定義的欄位": {"note": "x"},
             "通路不在固定詞彙": {"channels": ["網路購物"]},
+            "沒有這種優惠類型": {"kind": "gift"},
             "沒有通路": {"channels": []},
             "沒有任何回饋": {"components": []},
             "日期不存在": {"end_date": "2026-02-30"},
