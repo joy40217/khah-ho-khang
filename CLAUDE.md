@@ -10,7 +10,7 @@
 - 欄位已鎖定在 `schema/promo.schema.json`（2026-12-28 使用者確認）。
 - 2026-12-28 決定不做爬蟲，改為人工維護。
 - 階段 2（人工維護工具）：檔案都已完成。`main` 的保護規則在 GitHub 設定，不在 repo 內。已完成卡片查核欄位與格式檢查、網頁標示、issue 表單、Google 表單、每週查核提醒、PR 自動檢查。
-- 階段 3（真實資料與公開）：進行中。已整理永豐保倍卡、三井 OUTLET 聯名卡。卡片多一點、確認網站可用後，由使用者決定何時公開 repo。
+- 階段 3（真實資料與公開）：進行中。已整理永豐保倍卡、三井 OUTLET 聯名卡。repo 已公開，網站由 `deploy.yml` 部署到 <https://joy40217.github.io/khah-ho-khang/>。
 - 階段 4（試跑一季後檢討）：尚未開始。
 
 ## 指令
@@ -36,7 +36,7 @@ py -3.13 -m venv .venv          # 只需做一次
 - `.github/ISSUE_TEMPLATE/`：三份 issue 表單。欄位 `id` 不要隨意改名，`app.js` 的「回報錯誤」會用 `report-error.yml` 的 `id` 帶入資料，測試會檢查。
 - `docs/google-form.md`：Google 表單的設定、題目和說明，與 issue 表單一起改。
 - `scripts/review_due.py`：算出該查核的卡片，產生提醒內文。`scripts/review_reminder.sh` 負責開或更新 issue，由 `.github/workflows/review-reminder.yml` 執行。
-- 部署時 `data/` 要複製到網站根目錄底下；本機則由 `site/` 讀取 `../data/`。
+- `.github/workflows/deploy.yml`：`main` 有更新就自動部署，也可以手動執行。只公開 `site/` 和 `data/`，`data/` 會複製到網站根目錄底下；本機則由 `site/` 讀取 `../data/`。
 
 ## 規則
 
