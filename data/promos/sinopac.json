@@ -832,7 +832,7 @@
     "reward_text": null,
     "is_max_rate": true,
     "channels": [
-      "一般消費"
+      "百貨"
     ],
     "merchants": [
       "MITSUI OUTLET PARK 林口",
@@ -858,7 +858,7 @@
     "evidence": {
       "components": "1~29,999元享0.5%；30,000元以上享1%"
     },
-    "updated_at": "2026-12-28T21:02:49+08:00"
+    "updated_at": "2026-12-28T21:04:53+08:00"
   },
   {
     "id": "sinopac-2026h2-mop-points",
@@ -892,7 +892,7 @@
     "reward_text": null,
     "is_max_rate": true,
     "channels": [
-      "一般消費"
+      "百貨"
     ],
     "merchants": [
       "MITSUI OUTLET PARK 林口",
@@ -918,7 +918,7 @@
     "evidence": {
       "components": "1~29,999元享0.5%；30,000元以上享1%"
     },
-    "updated_at": "2026-12-28T21:02:49+08:00"
+    "updated_at": "2026-12-28T21:04:53+08:00"
   },
   {
     "id": "sinopac-2027h1-mop-welcome",
@@ -975,7 +975,7 @@
     "reward_text": "NT$100 刷卡金",
     "is_max_rate": false,
     "channels": [
-      "一般消費"
+      "百貨"
     ],
     "merchants": [
       "MITSUI OUTLET PARK 林口",
@@ -999,7 +999,7 @@
     "end_date": "2027-06-30",
     "registration": null,
     "evidence": {},
-    "updated_at": "2026-12-28T21:02:49+08:00"
+    "updated_at": "2026-12-28T21:04:53+08:00"
   },
   {
     "id": "sinopac-2026h2-mop-welcome",
@@ -1056,7 +1056,7 @@
     "reward_text": "NT$100 刷卡金",
     "is_max_rate": false,
     "channels": [
-      "一般消費"
+      "百貨"
     ],
     "merchants": [
       "MITSUI OUTLET PARK 林口",
@@ -1080,7 +1080,7 @@
     "end_date": "2026-12-31",
     "registration": null,
     "evidence": {},
-    "updated_at": "2026-12-28T21:02:49+08:00"
+    "updated_at": "2026-12-28T21:04:53+08:00"
   },
   {
     "id": "sinopac-2027-mop-discount",
@@ -1097,7 +1097,7 @@
     "reward_text": "最優 85 折起",
     "is_max_rate": false,
     "channels": [
-      "一般消費",
+      "百貨",
       "餐飲"
     ],
     "merchants": [
@@ -1119,7 +1119,7 @@
     "end_date": "2027-12-31",
     "registration": null,
     "evidence": {},
-    "updated_at": "2026-12-28T21:02:49+08:00"
+    "updated_at": "2026-12-28T21:04:53+08:00"
   },
   {
     "id": "sinopac-2027-mop-installment",
@@ -1136,7 +1136,7 @@
     "reward_text": "最高 6 期 0 利率",
     "is_max_rate": false,
     "channels": [
-      "一般消費"
+      "百貨"
     ],
     "merchants": [
       "MITSUI OUTLET PARK 林口",
@@ -1161,7 +1161,7 @@
     "end_date": "2027-12-31",
     "registration": null,
     "evidence": {},
-    "updated_at": "2026-12-28T21:02:49+08:00"
+    "updated_at": "2026-12-28T21:04:53+08:00"
   },
   {
     "id": "sinopac-2026-mop-winter-spend",
@@ -1178,7 +1178,7 @@
     "reward_text": "最高 NT$1,000 刷卡金",
     "is_max_rate": false,
     "channels": [
-      "一般消費"
+      "百貨"
     ],
     "merchants": [
       "MITSUI OUTLET PARK 林口",
@@ -1216,7 +1216,7 @@
     "evidence": {
       "registration": "須於活動期間內完成登錄，三館須分別登錄"
     },
-    "updated_at": "2026-12-28T21:02:49+08:00"
+    "updated_at": "2026-12-28T21:04:53+08:00"
   },
   {
     "id": "sinopac-2026-mop-winter-installment",
@@ -1234,7 +1234,7 @@
     "reward_text": "最高 NT$200 刷卡金",
     "is_max_rate": false,
     "channels": [
-      "一般消費"
+      "百貨"
     ],
     "merchants": [
       "MITSUI OUTLET PARK 林口",
@@ -1274,7 +1274,7 @@
     "evidence": {
       "registration": "須於活動期間內完成登錄，三館須分別登錄"
     },
-    "updated_at": "2026-12-28T21:02:49+08:00"
+    "updated_at": "2026-12-28T21:04:53+08:00"
   },
   {
     "id": "sinopac-2026-winter-spend",
@@ -1291,7 +1291,7 @@
     "reward_text": "最高 NT$600 刷卡金",
     "is_max_rate": false,
     "channels": [
-      "一般消費"
+      "百貨"
     ],
     "merchants": [
       "MITSUI OUTLET PARK 林口",
@@ -1329,7 +1329,7 @@
     "evidence": {
       "registration": "須於活動期間內完成登錄，三館須分別登錄"
     },
-    "updated_at": "2026-12-28T21:02:49+08:00"
+    "updated_at": "2026-12-28T21:04:53+08:00"
   },
   {
     "id": "sinopac-2027-mop-japan",
