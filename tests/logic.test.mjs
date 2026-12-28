@@ -5,7 +5,7 @@ import * as L from '../site/logic.js';
 
 const at = (s) => Date.parse(`${s}+08:00`);
 const promo = (extra = {}) => ({
-  id: 'x', cards: ['c1'], audience: 'existing', channels: ['網購'], components: [], reward_text: null,
+  id: 'x', cards: ['c1'], kind: 'reward', audience: 'existing', channels: ['網購'], components: [], reward_text: null,
   start_date: '2026-10-01', end_date: '2026-12-31', registration: null, ...extra,
 });
 const mine = new Set(['c1']);
@@ -90,6 +90,18 @@ test('新戶與新卡優惠：卡片頁和搜尋看得到，待處理和通路�
   assert.equal(Object.values(pending).flat().length, 0);
   const view = L.channelView([p], [card], '網購', {}, now);
   assert.equal(view.ranked.length + view.unranked.length + view.upcoming.length, 0);
+});
+
+test('禮遇和限量活動：不列入通路比較，要登錄的才列入待處理', () => {
+  const now = at('2026-12-28T09:00:00');
+  const registration = { frequency: 'once', windows: [] };
+  for (const kind of ['perk', 'limited']) {
+    const view = L.channelView([promo({ kind, components: [part(5)] })], [card], '網購', {}, now);
+    assert.equal(view.ranked.length + view.unranked.length + view.upcoming.length, 0);
+    assert.equal(Object.values(L.pendingGroups([promo({ kind })], [card], mine, {}, now)).flat().length, 0);
+    assert.equal(L.pendingGroups([promo({ kind, registration })], [card], mine, {}, now).open.length, 1);
+  }
+  assert.equal(L.pendingGroups([promo()], [card], mine, {}, now).ending.length, 1);
 });
 
 test('待處理只列訪客勾選的卡', () => {

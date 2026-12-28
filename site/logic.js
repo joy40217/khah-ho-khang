@@ -85,6 +85,9 @@ export const appliesToCard = (promo, card) => promo.cards.includes(card.id);
 // 新戶和新卡優惠：不列入待處理和通路比較，在卡片頁和搜尋結果收合顯示。
 export const isNewOnly = (promo) => promo.audience === 'new';
 
+// 卡片禮遇和限量活動不參與回饋比較，在卡片頁和搜尋結果收合顯示。
+export const isReward = (promo) => promo.kind === 'reward';
+
 const byKey = (key) => (a, b) => key(a) - key(b);
 
 export function pendingGroups(promos, cards, mine, registered, now) {
@@ -100,7 +103,7 @@ export function pendingGroups(promos, cards, mine, registered, now) {
     open: inState('open').sort(byKey(closesAt)),
     waiting: inState('waiting').sort(byKey((i) => startMs(i.reg.window.opens_at))),
     ending: inState('none')
-      .filter(({ promo }) => promo.end_date && daysUntil(promo.end_date, now) <= SOON_DAYS)
+      .filter(({ promo }) => isReward(promo) && promo.end_date && daysUntil(promo.end_date, now) <= SOON_DAYS)
       .sort(byKey(endsAt)),
     done: inState('done').sort(byKey(endsAt)),
   };
@@ -110,7 +113,7 @@ const BASE_KIND = { 海外: 'overseas', 保費: 'insurance' };
 
 export function channelView(promos, cards, channel, registered, now) {
   const matches = promos
-    .filter((p) => !isNewOnly(p) && p.channels.includes(channel) && cards.some((c) => appliesToCard(p, c)))
+    .filter((p) => isReward(p) && !isNewOnly(p) && p.channels.includes(channel) && cards.some((c) => appliesToCard(p, c)))
     .map((promo) => {
       const reg = registrationState(promo, registered, now);
       return { promo, reg, status: promoStatus(promo, now), rate: attainableRate(promo, reg.state) };

@@ -1,6 +1,6 @@
 import {
   SOON_DAYS, appliesToCard, attainableRate, channelView, daysUntil, fullRate,
-  isNewOnly, isOutdated, pendingGroups, promoStatus, registrationKey, registrationState, search, twDate,
+  isNewOnly, isOutdated, isReward, pendingGroups, promoStatus, registrationKey, registrationState, search, twDate,
 } from './logic.js';
 
 // 本機從 repo 根目錄開 /site/；部署時 data/ 會放在網站根目錄底下。
@@ -11,6 +11,7 @@ const REPORT_URL = 'https://github.com/joy40217/khah-ho-khang/issues/new';
 const BASE_LIMIT = 5;
 const TABS = [['pending', '待處理'], ['channel', '依通路'], ['cards', '依卡片']];
 const PERIOD = { month: '每月', quarter: '每季', statement: '每期帳單', campaign: '活動期間' };
+const KIND = { perk: '卡片禮遇', limited: '限量活動' };
 const FREQUENCY = { month: '每月登錄', quarter: '每季登錄' };
 
 const app = document.getElementById('app');
@@ -167,6 +168,7 @@ function promoCard(promo, { cards, badge } = {}) {
   const note = linkNote(promo.bank);
   const checkbox = promo.registration && isMine(promo) && ['open', 'done'].includes(reg.state);
   const key = registrationKey(promo, now());
+  const limited = promo.kind === 'limited';
 
   const limits = [
     ...promo.regions,
@@ -196,6 +198,7 @@ function promoCard(promo, { cards, badge } = {}) {
       badge && h('li', { class: 'mark' }, badge),
       outdated && h('li', { class: 'warn' }, '可能不是最新'),
       upcoming && h('li', { class: 'mark' }, `${dateText(promo.start_date)} 開始`),
+      KIND[promo.kind] && h('li', { class: 'mark' }, KIND[promo.kind]),
       isNewOnly(promo) && h('li', { class: 'mark' }, '限新戶或新卡'),
       promo.audience === 'payroll' && h('li', { class: 'mark' }, '限薪轉戶'),
       h('li', {}, periodText(promo)),
@@ -207,14 +210,15 @@ function promoCard(promo, { cards, badge } = {}) {
       ['指定商店', promo.merchants.join('、')],
       ['條件', promo.requirements.join('、')],
       ['最低消費', promo.min_spend !== null && money(promo.min_spend)],
+      ['名額', limited && promo.quota],
     ]),
 
-    (promo.exclusions.length > 0 || promo.stacking || promo.quota) && h('details', {},
+    (promo.exclusions.length > 0 || promo.stacking || (promo.quota && !limited)) && h('details', {},
       h('summary', {}, '排除項目與其他限制'),
       facts([
         ['不適用', promo.exclusions.join('、')],
         ['疊加', promo.stacking],
-        ['回饋名額', promo.quota],
+        ['回饋名額', !limited && promo.quota],
       ])),
 
     note && h('p', { class: 'muted' }, note),
@@ -327,12 +331,17 @@ function fold(key, label, content) {
   open && h('div', { class: 'group' }, content()));
 }
 
-// 一般優惠直接列出，新戶與新卡優惠收合在最後。
+// 消費回饋直接列出，禮遇、限量活動、新戶與新卡優惠依序收合在後面。
 function promoList(promos, options, key) {
   const forNew = promos.filter(isNewOnly);
   const cards = (items) => items.map((p) => promoCard(p, options));
+  const others = promos.filter((p) => !isNewOnly(p));
   return [
-    ...cards(promos.filter((p) => !isNewOnly(p))),
+    ...cards(others.filter(isReward)),
+    ...Object.entries(KIND).map(([kind, name]) => {
+      const items = others.filter((p) => p.kind === kind);
+      return items.length > 0 && fold(`${key}:${kind}`, `${name}（${items.length}）`, () => cards(items));
+    }),
     forNew.length > 0 && fold(`${key}:new`, `新戶與新卡優惠（${forNew.length}）`, () => cards(forNew)),
   ];
 }

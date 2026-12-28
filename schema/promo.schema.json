@@ -67,7 +67,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "id", "bank", "cards", "tiers", "title", "source_url", "audience", "reward_unit",
+        "id", "bank", "cards", "tiers", "title", "source_url", "kind", "audience", "reward_unit",
         "components", "reward_text", "is_max_rate", "channels", "merchants", "regions",
         "payment_methods", "requirements", "min_spend", "quota", "exclusions", "stacking",
         "start_date", "end_date", "registration", "evidence", "updated_at"
@@ -87,6 +87,7 @@
           "description": "只有銀行限制連結（cards.json 的 link_note 有值）時才填 null，測試會檢查。",
           "anyOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }]
         },
+        "kind": { "description": "消費回饋／卡片禮遇／限量活動。", "enum": ["reward", "perk", "limited"] },
         "audience": { "enum": ["existing", "new", "payroll"] },
         "reward_unit": { "$ref": "#/$defs/text" },
         "components": { "type": "array", "items": { "$ref": "#/$defs/component" } },

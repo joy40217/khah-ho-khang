@@ -45,7 +45,7 @@ body:
     id: reward
     attributes:
       label: 優惠內容
-      description: 請用自己的話寫，不要貼官網原文或圖片。包含回饋率、上限，以及「最高 X%」是由哪些部分加起來的。
+      description: 請用自己的話寫，不要貼官網原文或圖片。包含回饋率、上限，以及「最高 X%」是由哪些部分加起來的。停車、住宿等禮遇和限量贈品也可以提供。
       placeholder: |
         網購最高 10%：基本 1%（無上限）＋加碼 9%（每月上限 NT$500）
     validations:
