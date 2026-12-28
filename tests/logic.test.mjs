@@ -121,6 +121,70 @@ test('超過一個更新週期沒查核才算過時', () => {
   assert.equal(outdated('year', '2026-06-20', '2026-12-28T09:00:00'), false);
 });
 
+test('只提醒我的卡有哪些更新，標為已讀後不再出現', () => {
+  const now = at('2026-12-28T09:00:00');
+  const other = { ...card, id: 'c2' };
+  const a = promo({ id: 'a', updated_at: '1' });
+  const b = promo({ id: 'b', updated_at: '1', cards: ['c2'] });
+  const none = { cards: [], promos: [] };
+  const before = { promos: [a, b], cards: [card, other] };
+  assert.deepEqual(L.findUpdates(before, mine, null, now), none);
+  let seen = L.markSeen(before, null, none);
+
+  const after = {
+    promos: [{ ...a, updated_at: '2' }, { ...b, updated_at: '2' }, promo({ id: 'c', updated_at: '2' }),
+      promo({ id: 'new', updated_at: '2', audience: 'new' }), promo({ id: 'old', updated_at: '2', end_date: '2026-12-01' })],
+    cards: [{ ...card, annual_fee: 100 }, other],
+  };
+  const found = L.findUpdates(after, mine, seen, now);
+  assert.deepEqual(found.promos.map(({ promo: p, isNew }) => [p.id, isNew]), [['a', false], ['c', true]]);
+  assert.deepEqual(found.cards.map((c) => c.id), ['c1']);
+
+  seen = L.markSeen(after, seen, found);
+  assert.deepEqual(L.findUpdates(after, mine, seen, now), found, '沒有標為已讀就繼續提醒');
+  assert.equal(L.findUpdates(after, new Set(['c2']), seen, now).promos.length, 0, '後來才勾選的卡不算更新');
+  assert.deepEqual(L.findUpdates(after, mine, L.markSeen(after, seen, none), now), none);
+});
+
+test('有銀行讀取失敗時，不會把原有優惠當成新的', () => {
+  const now = at('2026-12-28T09:00:00');
+  const all = { promos: [promo({ updated_at: '1' })], cards: [card] };
+  const none = { cards: [], promos: [] };
+  const seen = L.markSeen({ promos: [], cards: [card] }, L.markSeen(all, null, none), none, true);
+  assert.deepEqual(L.findUpdates(all, mine, seen, now), none);
+});
+
+test('行事曆：只列還沒到的登錄時間，並轉成正確的時區', () => {
+  const p = promo({
+    title: '加碼, 測試；'.repeat(8),
+    registration: {
+      frequency: 'quarter',
+      windows: [
+        { opens_at: '2026-12-21T10:00:00+08:00', closes_at: '2026-12-31' },
+        { opens_at: '2027-03-17T10:00:00+08:00', closes_at: '2027-03-31' },
+      ],
+    },
+  });
+  const now = at('2026-12-28T09:00:00');
+  assert.deepEqual(L.calendarEvents(p, now).map((e) => e.type), ['close', 'open', 'close']);
+  assert.deepEqual(L.calendarEvents(promo(), now), []);
+  const file = L.calendarFile(p, '測試卡', now);
+  assert.ok(file.includes('DTSTART:20270317T020000Z'));
+  assert.ok(file.includes('DTSTART;VALUE=DATE:20261231\r\nDTEND;VALUE=DATE:20270101'));
+  assert.ok(file.split('\r\n').every((line) => new TextEncoder().encode(line).length <= 75));
+  assert.ok(file.replaceAll('\r\n ', '').includes('加碼\\, 測試'));
+  assert.equal(new Set(file.match(/UID:.+/g)).size, 3);
+});
+
+test('離線會用到的檔案都存在', () => {
+  const site = new URL('../site/', import.meta.url);
+  const shell = fs.readFileSync(new URL('sw.js', site), 'utf8').match(/const SHELL = \[(.+)\]/)[1];
+  const icons = JSON.parse(fs.readFileSync(new URL('manifest.webmanifest', site))).icons.map((i) => i.src);
+  for (const path of [...shell.matchAll(/'(.+?)'/g)].map((m) => m[1]).concat(icons)) {
+    assert.ok(fs.existsSync(new URL(path, site)), path);
+  }
+});
+
 test('搜尋卡片、銀行與優惠', () => {
   const db = {
     cards: [card], banks: [{ id: 'b1', name: '台灣 A 銀行' }],
