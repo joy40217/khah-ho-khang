@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T21:07:41+08:00",
+  "updated_at": "2026-12-28T21:30:11+08:00",
   "banks": [
     {
       "id": "sinopac",
@@ -35,7 +35,7 @@
         "overseas": null,
         "insurance": null
       },
-      "base_text": "館外 0.3% 豐點；三井 OUTLET 館內 0.5%，滿 NT$30,000 為 1%（1 豐點＝NT$1）",
+      "base_text": "館外 0.3% 豐點；三井 OUTLET 館內 0.5%，每期帳單累計滿 NT$30,000 為 1%（1 豐點＝NT$1）",
       "annual_fee": 3000,
       "fee_waiver": "首年免。之後符合一項即可：電子帳單並取消紙本；Mastercard 鈦金商務卡、JCB 晶緻卡年刷 12 次或滿 NT$36,000（Visa 御璽卡的消費條件官網未載明）",
       "review_urls": [],
