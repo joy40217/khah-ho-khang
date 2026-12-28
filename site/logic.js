@@ -135,6 +135,92 @@ export function channelView(promos, cards, channel, registered, now) {
   };
 }
 
+// ---- 卡片更新 ----
+
+// 記下每張卡片和每則優惠的版本，下次開啟時比對，就知道哪些有更新。
+const cardKey = (card) => `card:${card.id}`;
+const cardVersion = (c) => JSON.stringify([c.reward_unit, c.base_rates, c.base_text, c.annual_fee, c.fee_waiver]);
+
+// seen 為 null 代表第一次使用，全部當作看過。
+// 已結束和限新戶的優惠不提醒。
+export function findUpdates({ promos, cards }, mine, seen, now) {
+  if (!seen) return { cards: [], promos: [] };
+  const myCards = cards.filter((c) => mine.has(c.id));
+  return {
+    cards: myCards.filter((c) => cardKey(c) in seen && seen[cardKey(c)] !== cardVersion(c)),
+    promos: promos
+      .filter((p) => seen[p.id] !== p.updated_at && !isNewOnly(p) && promoStatus(p, now) !== 'ended'
+        && myCards.some((c) => appliesToCard(p, c)))
+      .map((promo) => ({ promo, isNew: !(promo.id in seen) })),
+  };
+}
+
+// 除了還沒看過的更新，其他都記成目前的版本。
+// 有銀行讀取失敗時要保留舊紀錄（keepMissing），否則下次會誤報成新優惠。
+export function markSeen({ promos, cards }, seen, updates, keepMissing = false) {
+  const next = keepMissing ? { ...seen } : {};
+  for (const card of cards) next[cardKey(card)] = cardVersion(card);
+  for (const promo of promos) next[promo.id] = promo.updated_at;
+  for (const id of [...updates.cards.map(cardKey), ...updates.promos.map(({ promo }) => promo.id)]) {
+    if (seen && id in seen) next[id] = seen[id];
+    else delete next[id];
+  }
+  return next;
+}
+
+// ---- 行事曆 ----
+
+// 還沒到的登錄開放時間和截止日。
+export function calendarEvents(promo, now) {
+  return (promo.registration?.windows ?? []).flatMap(({ opens_at: opens, closes_at: closes }) => [
+    opens && startMs(opens) > now && { type: 'open', at: opens },
+    closes && endMs(closes) >= now && { type: 'close', at: closes },
+  ].filter(Boolean));
+}
+
+const icsText = (s) => s.replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n');
+const icsTime = (ms) => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, '');
+
+// 行事曆格式規定每行最多 75 bytes，中文一個字佔 3 bytes。
+function icsFold(line) {
+  const size = (s) => new TextEncoder().encode(s).length;
+  const lines = [''];
+  for (const char of line) {
+    if (size(lines.at(-1) + char) > 74) lines.push(' ');
+    lines[lines.length - 1] += char;
+  }
+  return lines.join('\r\n');
+}
+
+// 開放登錄和截止都在前一天 9 點提醒。開放登錄另外在開放前 10 分鐘再提醒一次，只有日期的改為當天 9 點。
+export function calendarFile(promo, cardNames, now) {
+  const events = calendarEvents(promo, now).flatMap(({ type, at }) => {
+    const label = type === 'open' ? '開放登錄' : '登錄截止';
+    const day = (ms) => twDate(ms).replaceAll('-', '');
+    const allDay = type === 'close' || isDateOnly(at);
+    const start = startMs(at);
+    const nine = Date.parse(`${twDate(start)}T09:00:00+08:00`);
+    const alarms = [nine - DAY, type === 'open' && (allDay ? nine : start - 6e5)].filter((ms) => ms && ms > now);
+    const trigger = (ms) => `${ms < start ? '-' : ''}PT${Math.abs(ms - start) / 6e4}M`;
+    const time = !isDateOnly(at) ? `（${new Date(start + TW_OFFSET).toISOString().slice(11, 16)}）` : '';
+    return [
+      'BEGIN:VEVENT',
+      `UID:${promo.id}-${type}-${at.replace(/\D/g, '')}@khah-ho-khang`,
+      `DTSTAMP:${icsTime(now)}`,
+      ...(allDay
+        ? [`DTSTART;VALUE=DATE:${day(start)}`, `DTEND;VALUE=DATE:${day(start + DAY)}`, 'TRANSP:TRANSPARENT']
+        : [`DTSTART:${icsTime(start)}`, `DTEND:${icsTime(start + 6e5)}`]),
+      `SUMMARY:${icsText(`${label}${allDay ? time : ''}：${promo.title}`)}`,
+      `DESCRIPTION:${icsText(`${cardNames}\n時間可能變動，請以銀行官網公告為準。`)}`,
+      ...alarms.flatMap((ms) => [
+        'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(`${label}：${promo.title}`)}`, `TRIGGER:${trigger(ms)}`, 'END:VALARM',
+      ]),
+      'END:VEVENT',
+    ];
+  });
+  return `${['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//khah-ho-khang//ZH', ...events, 'END:VCALENDAR'].map(icsFold).join('\r\n')}\r\n`;
+}
+
 // ---- 搜尋 ----
 
 const normalize = (s) => s.normalize('NFKC').toLowerCase().replaceAll('臺', '台');

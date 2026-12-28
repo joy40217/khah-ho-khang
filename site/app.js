@@ -1,12 +1,13 @@
 import {
-  SOON_DAYS, appliesToCard, attainableRate, channelView, daysUntil, fullRate,
-  isNewOnly, isOutdated, isReward, pendingGroups, promoStatus, registrationKey, registrationState, search, twDate,
+  SOON_DAYS, appliesToCard, attainableRate, calendarEvents, calendarFile, channelView, daysUntil, findUpdates, fullRate,
+  isNewOnly, isOutdated, isReward, markSeen, pendingGroups, promoStatus, registrationKey, registrationState, search, twDate,
 } from './logic.js';
 
 // 本機從 repo 根目錄開 /site/；部署時 data/ 會放在網站根目錄底下。
 const DATA = location.pathname.includes('/site/') ? '../data/' : 'data/';
 const REGISTERED_KEY = 'khah-ho-khang.registered';
 const MINE_KEY = 'khah-ho-khang.my-cards';
+const SEEN_KEY = 'khah-ho-khang.seen';
 const REPORT_URL = 'https://github.com/joy40217/khah-ho-khang/issues/new';
 const BASE_LIMIT = 5;
 const TABS = [['pending', '待處理'], ['channel', '依通路'], ['cards', '依卡片']];
@@ -22,6 +23,8 @@ const ui = { tab: 'pending', channel: null, onlyMine: true, open: new Set(), pin
 const db = { cards: [], banks: [], channels: [], promos: [], demoNow: null };
 let registered = load(REGISTERED_KEY, {});
 let mine = new Set();
+let seen = null;
+let incomplete = false;
 
 const now = () => db.demoNow ?? Date.now();
 
@@ -52,11 +55,11 @@ function load(key, fallback) {
   }
 }
 
-function save(key, value) {
+function save(key, value, quiet = false) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    showError('瀏覽器不允許儲存資料，重新整理後勾選會消失。');
+    if (!quiet) showError('瀏覽器不允許儲存資料，重新整理後勾選會消失。');
   }
 }
 
@@ -76,6 +79,20 @@ function setMine(id, value) {
   if (value) mine.add(id);
   else mine.delete(id);
   save(MINE_KEY, [...mine]);
+  render();
+}
+
+const currentUpdates = () => findUpdates(db, mine, seen, now());
+
+// 沒有未讀更新的項目記成目前的版本，之後才勾選的卡片不會把舊優惠當成更新。
+function rememberSeen(updates) {
+  seen = markSeen(db, seen, updates, incomplete);
+  save(SEEN_KEY, seen, true);
+}
+
+function dismissUpdates() {
+  rememberSeen({ cards: [], promos: [] });
+  ui.open.delete('updates');
   render();
 }
 
@@ -128,6 +145,13 @@ function reportLink(promo, cards) {
     template: 'report-error.yml', title: `[回報錯誤] ${target}`, target, promo_id: promo.id,
   });
   return link(`${REPORT_URL}?${params}`, '回報錯誤', promo.title);
+}
+
+function downloadCalendar(promo, cards) {
+  const file = new Blob([calendarFile(promo, cards.map(cardName).join('、'), now())], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(file);
+  h('a', { href: url, download: `${promo.id}.ics` }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
 function capText(part, unit) {
@@ -230,6 +254,10 @@ function promoCard(promo, { cards, badge } = {}) {
             promo.registration?.method].filter(Boolean).join('・')),
         !note && reg.state === 'open' && link(promo.registration.url, '前往登錄', promo.title),
         !note && link(promo.source_url, '官網公告', promo.title),
+        ['open', 'waiting'].includes(reg.state) && calendarEvents(promo, now()).length > 0 && h('button', {
+          type: 'button', class: 'text-button', 'data-focus': `ics:${promo.id}`,
+          'aria-label': `加入行事曆：${promo.title}`, onclick: () => downloadCalendar(promo, shownCards),
+        }, '加入行事曆'),
         reportLink(promo, shownCards)),
       checkbox && h('label', { class: 'check' },
         h('input', {
@@ -243,6 +271,19 @@ function promoCard(promo, { cards, badge } = {}) {
 
 function group(title, items, note) {
   return h('section', { class: 'group' }, h('h2', {}, title), note && h('p', { class: 'muted' }, note), items);
+}
+
+function updatesBox() {
+  const updates = currentUpdates();
+  const count = updates.cards.length + updates.promos.length;
+  if (count === 0) return null;
+  return h('section', { class: 'updates' },
+    fold('updates', `你的卡有 ${count} 項更新`, () => [
+      updates.cards.map((c) => h('p', {}, `${cardName(c)}：基本回饋或年費有變動，請到「依卡片」查看。`)),
+      updates.promos.map(({ promo, isNew }) => promoCard(promo, { badge: isNew ? '新優惠' : '內容有更新' })),
+    ]),
+    h('div', { class: 'buttons' },
+      h('button', { type: 'button', 'data-focus': 'updates-read', onclick: dismissUpdates }, '全部標為已讀')));
 }
 
 function pendingPage(groups) {
@@ -412,6 +453,7 @@ function render() {
       stat('尚未登錄', groups.open.length, true),
       stat(`${SOON_DAYS} 天內截止`, closingSoon.length + groups.ending.length),
       stat('進行中優惠', active.length)),
+    !query && updatesBox(),
     h('nav', { class: 'buttons tabs', 'aria-label': '檢視方式' }, TABS.map(([key, label]) =>
       h('button', {
         type: 'button', 'aria-pressed': String(!query && key === ui.tab), 'data-focus': `tab:${key}`,
@@ -446,6 +488,10 @@ async function start() {
     db.promos = results.flatMap((r) => r.value ?? []);
     if (failed.length > 0) showError(`讀不到 ${failed.map((b) => b.name).join('、')} 的優惠，以下內容不完整。`);
 
+    incomplete = failed.length > 0;
+    seen = load(SEEN_KEY, null);
+    rememberSeen(currentUpdates());
+
     if (info.demo) {
       db.demoNow = Date.parse(info.demo_now);
       const el = document.getElementById('demo');
@@ -463,10 +509,19 @@ async function start() {
 }
 
 window.addEventListener('storage', (e) => {
-  if (e.key !== REGISTERED_KEY && e.key !== MINE_KEY) return;
+  if (![REGISTERED_KEY, MINE_KEY, SEEN_KEY].includes(e.key)) return;
   registered = load(REGISTERED_KEY, {});
   mine = loadMine();
+  seen = load(SEEN_KEY, null);
   render();
 });
+
+const showOffline = () => { document.getElementById('offline').hidden = navigator.onLine; };
+window.addEventListener('online', showOffline);
+window.addEventListener('offline', showOffline);
+showOffline();
+
+// 沒有網路時也能開啟。失敗不影響網頁使用。
+navigator.serviceWorker?.register('sw.js').catch((error) => console.warn(error));
 
 start();

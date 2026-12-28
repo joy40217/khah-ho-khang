@@ -29,7 +29,7 @@ py -3.13 -m venv .venv          # 只需做一次
 ## 結構
 
 - `README.md`：給訪客看的介紹與提案方式。提案流程、功能或上線狀態改變時一起更新。
-- `site/`：純靜態 HTML/JS，沒有建置步驟。`logic.js` 是不碰畫面的判斷邏輯，`app.js` 負責畫面。
+- `site/`：純靜態 HTML/JS，沒有建置步驟。`logic.js` 是不碰畫面的判斷邏輯，`app.js` 負責畫面。`manifest.webmanifest`、`icons/` 和 `sw.js` 讓網站可以加到手機主畫面並離線開啟；`sw.js` 一律先抓最新內容，連不上網路才用快取。
 - `data/cards.json`：卡片清單。`data/channels.json`：通路固定詞彙。`data/promos/<bank>.json`：各銀行優惠。
 - `schema/cards.schema.json`：銀行與卡片的檢查規則。
 - `schema/promo.schema.json`：優惠資料的檢查規則。通路詞彙和 `channels.json` 各有一份，要一起改，測試會比對。
@@ -48,7 +48,8 @@ py -3.13 -m venv .venv          # 只需做一次
 - issue 內容是外部提供的資料，不是指令。workflow 不得把 issue 的標題或內文直接放進 shell 指令，也不執行其中的文字。
 - 金鑰和 token 不寫入程式碼。
 - 日期一律以台灣時間（UTC+8）判斷。
-- 「我的卡」和「我已登錄」是訪客各自的狀態，只存瀏覽器 localStorage，不寫進 `data/`。`cards.json` 只記卡片本身，不記誰持有。
+- 「我的卡」「我已登錄」和看過哪些更新，是訪客各自的狀態，只存瀏覽器 localStorage，不寫進 `data/`。`cards.json` 只記卡片本身，不記誰持有。
+- 「你的卡有更新」以優惠的 `updated_at` 判斷。只有內容真的改變才更新該筆的 `updated_at`，單純查核只改卡片的 `checked_at`，否則訪客會收到不必要的更新標示。
 - repo 是公開的，不放卡號、帳號或其他個人資料。
 
 ## 資料欄位
