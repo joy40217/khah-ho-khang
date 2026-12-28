@@ -192,14 +192,16 @@ function icsFold(line) {
   return lines.join('\r\n');
 }
 
-// 有寫時間的開放登錄提前 10 分鐘提醒；只有日期的當天 9 點提醒，截止則是前一天 9 點。
+// 開放登錄和截止都在前一天 9 點提醒。開放登錄另外在開放前 10 分鐘再提醒一次，只有日期的改為當天 9 點。
 export function calendarFile(promo, cardNames, now) {
   const events = calendarEvents(promo, now).flatMap(({ type, at }) => {
     const label = type === 'open' ? '開放登錄' : '登錄截止';
     const day = (ms) => twDate(ms).replaceAll('-', '');
     const allDay = type === 'close' || isDateOnly(at);
     const start = startMs(at);
-    const alarm = allDay ? (type === 'close' ? '-PT15H' : 'PT9H') : '-PT10M';
+    const nine = Date.parse(`${twDate(start)}T09:00:00+08:00`);
+    const alarms = [nine - DAY, type === 'open' && (allDay ? nine : start - 6e5)].filter((ms) => ms && ms > now);
+    const trigger = (ms) => `${ms < start ? '-' : ''}PT${Math.abs(ms - start) / 6e4}M`;
     const time = !isDateOnly(at) ? `（${new Date(start + TW_OFFSET).toISOString().slice(11, 16)}）` : '';
     return [
       'BEGIN:VEVENT',
@@ -210,7 +212,9 @@ export function calendarFile(promo, cardNames, now) {
         : [`DTSTART:${icsTime(start)}`, `DTEND:${icsTime(start + 6e5)}`]),
       `SUMMARY:${icsText(`${label}${allDay ? time : ''}：${promo.title}`)}`,
       `DESCRIPTION:${icsText(`${cardNames}\n時間可能變動，請以銀行官網公告為準。`)}`,
-      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(`${label}：${promo.title}`)}`, `TRIGGER:${alarm}`, 'END:VALARM',
+      ...alarms.flatMap((ms) => [
+        'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(`${label}：${promo.title}`)}`, `TRIGGER:${trigger(ms)}`, 'END:VALARM',
+      ]),
       'END:VEVENT',
     ];
   });

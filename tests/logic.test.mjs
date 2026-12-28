@@ -174,6 +174,12 @@ test('行事曆：只列還沒到的登錄時間，並轉成正確的時區', ()
   assert.ok(file.split('\r\n').every((line) => new TextEncoder().encode(line).length <= 75));
   assert.ok(file.replaceAll('\r\n ', '').includes('加碼\\, 測試'));
   assert.equal(new Set(file.match(/UID:.+/g)).size, 3);
+  // 12/31 截止；3/17 10:00 開放（前一天 9 點和 10 分鐘前）；3/31 截止。
+  const triggers = (text) => text.match(/TRIGGER:.+(?=\r)/g).map((t) => t.slice(8));
+  assert.deepEqual(triggers(file), ['-PT900M', '-PT1500M', '-PT10M', '-PT900M']);
+  const dateOnly = promo({ registration: { frequency: 'once', windows: [{ opens_at: '2027-01-05', closes_at: null }] } });
+  assert.deepEqual(triggers(L.calendarFile(dateOnly, '測試卡', now)), ['-PT900M', 'PT540M']);
+  assert.deepEqual(triggers(L.calendarFile(dateOnly, '測試卡', at('2027-01-04T12:00:00'))), ['PT540M'], '已經過了的提醒不列');
 });
 
 test('離線會用到的檔案都存在', () => {
