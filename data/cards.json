@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T20:56:16+08:00",
+  "updated_at": "2026-12-28T21:04:53+08:00",
   "banks": [
     {
       "id": "sinopac",
@@ -23,6 +23,23 @@
       "fee_waiver": "首年免。之後符合一項即可：電子帳單並取消紙本；代繳保費一次（年費說明只列指定壽險）；年刷 12 次，或滿 NT$36,000（白金 12,000、Visa 御璽 150,000）。白金卡年費 NT$1,500",
       "review_urls": [],
       "review_cycle": "half",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "id": "sinopac-mitsui-outlet",
+      "bank": "sinopac",
+      "name": "三井 OUTLET 聯名卡",
+      "reward_unit": "豐點",
+      "base_rates": {
+        "domestic": 0.3,
+        "overseas": null,
+        "insurance": null
+      },
+      "base_text": "館外 0.3% 豐點；三井 OUTLET 館內 0.5%，滿 NT$30,000 為 1%（1 豐點＝NT$1）",
+      "annual_fee": 3000,
+      "fee_waiver": "首年免。之後符合一項即可：電子帳單並取消紙本；Mastercard 鈦金商務卡、JCB 晶緻卡年刷 12 次或滿 NT$36,000（Visa 御璽卡的消費條件官網未載明）",
+      "review_urls": [],
+      "review_cycle": "quarter",
       "checked_at": "2026-12-28"
     }
   ]
