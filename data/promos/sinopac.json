@@ -109,9 +109,9 @@
       "sinopac-insurance"
     ],
     "tiers": [
-      "鈦金卡"
+      "鈦金卡（Mastercard）"
     ],
-    "title": "新辦鈦金卡送 7-ELEVEN 即享券",
+    "title": "新辦 Mastercard 鈦金卡送 7-ELEVEN 即享券",
     "source_url": null,
     "audience": "new",
     "reward_unit": "即享券",
@@ -148,7 +148,7 @@
       "registration": "需登錄",
       "tiers": "保倍鈦金卡(mastercard)正卡"
     },
-    "updated_at": "2026-12-28T03:46:18+08:00"
+    "updated_at": "2026-12-28T20:54:41+08:00"
   },
   {
     "id": "sinopac-2027h1-payroll-new",
@@ -306,9 +306,9 @@
       "sinopac-insurance"
     ],
     "tiers": [
-      "鈦金卡"
+      "鈦金卡（Mastercard）"
     ],
-    "title": "新辦鈦金卡送 7-ELEVEN 即享券",
+    "title": "新辦 Mastercard 鈦金卡送 7-ELEVEN 即享券",
     "source_url": null,
     "audience": "new",
     "reward_unit": "即享券",
@@ -345,7 +345,7 @@
       "registration": "需登錄",
       "tiers": "保倍鈦金卡(mastercard)正卡"
     },
-    "updated_at": "2026-12-28T03:46:18+08:00"
+    "updated_at": "2026-12-28T20:54:41+08:00"
   },
   {
     "id": "sinopac-2026h2-payroll-new",
