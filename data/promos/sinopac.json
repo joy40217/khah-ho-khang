@@ -1,0 +1,607 @@
+[
+  {
+    "id": "sinopac-2027h1-newcard-insurance",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance"
+    ],
+    "tiers": null,
+    "title": "新辦保倍卡，保費加碼 3%",
+    "source_url": null,
+    "audience": "new",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "原有保費回饋",
+        "rate": 1.2,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "新卡加碼",
+        "rate": 3,
+        "cap_type": "amount",
+        "cap": 300,
+        "cap_period": "campaign",
+        "needs_registration": true
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "保費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從未持有保倍卡正卡，或已停卡滿 6 個月",
+      "申請期間至 2027/6/30，2027/7/15 前核卡",
+      "核卡後 120 日內扣繳保費",
+      "使用電子帳單",
+      "以本人的永豐銀行帳戶自動扣繳卡費"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "玉山人壽（含原三商美邦人壽）的非傳統型壽險",
+      "分期的保費不享原有 1.2%"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": {
+      "frequency": null,
+      "windows": [],
+      "quota": null,
+      "method": null,
+      "url": null
+    },
+    "evidence": {
+      "components": "加碼3%(上限300元刷卡金)，含原1.2%(無上限)"
+    },
+    "updated_at": "2026-12-28T03:46:18+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-welcome-gift",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance"
+    ],
+    "tiers": null,
+    "title": "新戶首刷禮",
+    "source_url": null,
+    "audience": "new",
+    "reward_unit": "贈品",
+    "components": [],
+    "reward_text": "好禮 4 選 1（含 NT$500 購物金）",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費",
+      "行動支付"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從未持有永豐信用卡，或已停卡滿 6 個月",
+      "申請期間至 2027/6/30，2027/7/15 前核卡",
+      "核卡後 30 天內一般消費滿 NT$2,000，或綁定指定行動支付滿 NT$1,000"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "以卡片的一卡通或悠遊卡功能消費"
+    ],
+    "stacking": "每戶限領一份，不能和永豐其他新戶活動重複領取",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T03:46:18+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-newcard-711",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance"
+    ],
+    "tiers": [
+      "鈦金卡（Mastercard）"
+    ],
+    "title": "新辦 Mastercard 鈦金卡送 7-ELEVEN 即享券",
+    "source_url": null,
+    "audience": "new",
+    "reward_unit": "即享券",
+    "components": [],
+    "reward_text": "NT$200 即享券",
+    "is_max_rate": false,
+    "channels": [
+      "行動支付",
+      "保費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從未持有保倍卡正卡，或已停卡滿 6 個月",
+      "申請期間至 2027/6/30，2027/7/15 前核卡",
+      "核卡後 60 日內，綁定指定行動支付消費或扣繳保費",
+      "限正卡"
+    ],
+    "min_spend": 888,
+    "quota": "2,000 名，額滿提前結束",
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": {
+      "frequency": null,
+      "windows": [],
+      "quota": null,
+      "method": null,
+      "url": null
+    },
+    "evidence": {
+      "registration": "需登錄",
+      "tiers": "保倍鈦金卡(mastercard)正卡"
+    },
+    "updated_at": "2026-12-28T20:54:41+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-payroll-new",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance"
+    ],
+    "tiers": null,
+    "title": "薪轉新戶行動支付加碼",
+    "source_url": null,
+    "audience": "new",
+    "reward_unit": "現金",
+    "components": [],
+    "reward_text": "NT$300 刷卡金",
+    "is_max_rate": false,
+    "channels": [
+      "行動支付"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [
+      "LINE Pay",
+      "Apple Pay",
+      "Google Pay",
+      "Samsung Pay",
+      "全支付",
+      "55688 APP",
+      "Mitsui Shopping Park Pay"
+    ],
+    "requirements": [
+      "限永豐薪轉客戶",
+      "從未持有永豐信用卡，或已停卡滿 6 個月",
+      "申請期間至 2027/6/30，2027/7/15 前核卡",
+      "核卡後 30 日內完成消費"
+    ],
+    "min_spend": 600,
+    "quota": null,
+    "exclusions": [
+      "JCB 卡不適用 Samsung Pay"
+    ],
+    "stacking": "可和新戶首刷禮一起拿，限回饋一次",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T03:46:18+08:00"
+  },
+  {
+    "id": "sinopac-2026h2-newcard-insurance",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance"
+    ],
+    "tiers": null,
+    "title": "新辦保倍卡，保費加碼 3%",
+    "source_url": null,
+    "audience": "new",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "原有保費回饋",
+        "rate": 1.2,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "新卡加碼",
+        "rate": 3,
+        "cap_type": "amount",
+        "cap": 300,
+        "cap_period": "campaign",
+        "needs_registration": true
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "保費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從未持有保倍卡正卡，或已停卡滿 6 個月",
+      "申請期間至 2026/12/31，2027/1/15 前核卡",
+      "核卡後 120 日內扣繳保費",
+      "使用電子帳單",
+      "以本人的永豐或京城銀行帳戶自動扣繳卡費"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "三商美邦人壽的非傳統型壽險",
+      "分期的保費不享原有 1.2%"
+    ],
+    "stacking": null,
+    "start_date": "2026-07-01",
+    "end_date": "2026-12-31",
+    "registration": {
+      "frequency": null,
+      "windows": [],
+      "quota": null,
+      "method": null,
+      "url": null
+    },
+    "evidence": {
+      "components": "加碼3%(上限300元刷卡金)，含原1.2%(無上限)"
+    },
+    "updated_at": "2026-12-28T03:46:18+08:00"
+  },
+  {
+    "id": "sinopac-2026h2-welcome-gift",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance"
+    ],
+    "tiers": null,
+    "title": "新戶首刷禮",
+    "source_url": null,
+    "audience": "new",
+    "reward_unit": "贈品",
+    "components": [],
+    "reward_text": "好禮 3 選 1（含 NT$500 刷卡金）",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費",
+      "行動支付"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從未持有永豐信用卡，或已停卡滿 6 個月",
+      "申請期間至 2026/12/31，2027/1/15 前核卡",
+      "核卡後 30 天內一般消費滿 NT$2,000，或綁定指定行動支付滿 NT$1,000"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "以卡片的一卡通或悠遊卡功能消費"
+    ],
+    "stacking": "每戶限領一份，不能和永豐其他新戶活動重複領取",
+    "start_date": "2026-07-01",
+    "end_date": "2026-12-31",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T03:46:18+08:00"
+  },
+  {
+    "id": "sinopac-2026-newcard-711",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance"
+    ],
+    "tiers": [
+      "鈦金卡（Mastercard）"
+    ],
+    "title": "新辦 Mastercard 鈦金卡送 7-ELEVEN 即享券",
+    "source_url": null,
+    "audience": "new",
+    "reward_unit": "即享券",
+    "components": [],
+    "reward_text": "NT$200 即享券",
+    "is_max_rate": false,
+    "channels": [
+      "行動支付",
+      "保費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從未持有保倍卡正卡，或已停卡滿 6 個月",
+      "申請期間至 2026/12/31，2027/1/15 前核卡",
+      "核卡後 60 日內，綁定指定行動支付消費或扣繳保費",
+      "限正卡"
+    ],
+    "min_spend": 888,
+    "quota": "4,000 名，額滿提前結束",
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2026-01-01",
+    "end_date": "2026-12-31",
+    "registration": {
+      "frequency": null,
+      "windows": [],
+      "quota": null,
+      "method": null,
+      "url": null
+    },
+    "evidence": {
+      "registration": "需登錄",
+      "tiers": "保倍鈦金卡(mastercard)正卡"
+    },
+    "updated_at": "2026-12-28T20:54:41+08:00"
+  },
+  {
+    "id": "sinopac-2026h2-payroll-new",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance"
+    ],
+    "tiers": null,
+    "title": "薪轉新戶行動支付加碼",
+    "source_url": null,
+    "audience": "new",
+    "reward_unit": "現金",
+    "components": [],
+    "reward_text": "NT$300 刷卡金",
+    "is_max_rate": false,
+    "channels": [
+      "行動支付"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [
+      "LINE Pay",
+      "Apple Pay",
+      "Google Pay",
+      "Samsung Pay",
+      "全支付",
+      "55688 APP",
+      "Mitsui Shopping Park Pay"
+    ],
+    "requirements": [
+      "限永豐薪轉客戶",
+      "從未持有永豐信用卡，或已停卡滿 6 個月",
+      "申請期間至 2026/12/31，2027/1/15 前核卡",
+      "核卡後 30 日內完成消費"
+    ],
+    "min_spend": 600,
+    "quota": null,
+    "exclusions": [
+      "JCB 卡不適用 Samsung Pay"
+    ],
+    "stacking": "可和新戶首刷禮一起拿，限回饋一次",
+    "start_date": "2026-07-01",
+    "end_date": "2026-12-31",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T03:46:18+08:00"
+  },
+  {
+    "id": "sinopac-2026-payroll-draw",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance"
+    ],
+    "tiers": null,
+    "title": "薪轉戶刷卡抽刷卡金",
+    "source_url": null,
+    "audience": "payroll",
+    "reward_unit": "現金",
+    "components": [],
+    "reward_text": "抽 NT$8,888 刷卡金",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "限正卡持卡人",
+      "每累計滿 NT$888 有一次抽獎機會",
+      "每季結束前完成登錄，才有該季的抽獎資格；登錄一次即可，不能補登"
+    ],
+    "min_spend": 888,
+    "quota": "每季抽出 6 名",
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2026-01-01",
+    "end_date": "2026-12-31",
+    "registration": {
+      "frequency": "once",
+      "windows": [
+        {
+          "opens_at": null,
+          "closes_at": "2026-03-31"
+        },
+        {
+          "opens_at": null,
+          "closes_at": "2026-06-30"
+        },
+        {
+          "opens_at": null,
+          "closes_at": "2026-09-30"
+        },
+        {
+          "opens_at": null,
+          "closes_at": "2026-12-31"
+        }
+      ],
+      "quota": null,
+      "method": "永豐銀行網站",
+      "url": null
+    },
+    "evidence": {
+      "registration": "活動期間僅須登錄乙次；須於每季活動期間內完成"
+    },
+    "updated_at": "2026-12-28T04:23:40+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-insurance-cash",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance"
+    ],
+    "tiers": null,
+    "title": "保費現金回饋",
+    "source_url": null,
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "保費回饋",
+        "rate": 1.2,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "保費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "玉山人壽（含原三商美邦人壽）的非傳統型壽險",
+      "分期的保費"
+    ],
+    "stacking": "與保費分期 0 利率二選一",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "1.2%現金回饋無上限"
+    },
+    "updated_at": "2026-12-28T03:46:18+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-insurance-installment",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance"
+    ],
+    "tiers": null,
+    "title": "保費分期 0 利率",
+    "source_url": null,
+    "audience": "existing",
+    "reward_unit": "分期",
+    "components": [],
+    "reward_text": "最高 12 期 0 利率",
+    "is_max_rate": false,
+    "channels": [
+      "保費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "滿 NT$3,000 可分 3 期、滿 NT$6,000 可分 6 期、滿 NT$12,000 可分 12 期",
+      "結帳日前自行申請不用登錄；自動分 12 期須先登錄，單筆滿 NT$12,000",
+      "須先同意分期約定事項"
+    ],
+    "min_spend": 3000,
+    "quota": null,
+    "exclusions": [
+      "玉山人壽（含原三商美邦人壽）的非傳統型壽險"
+    ],
+    "stacking": "與保費 1.2% 現金回饋二選一",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T04:23:40+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-general-points",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance"
+    ],
+    "tiers": null,
+    "title": "一般消費紅利 5 倍",
+    "source_url": null,
+    "audience": "existing",
+    "reward_unit": "紅利點數",
+    "components": [],
+    "reward_text": "NT$30 最高 5 點",
+    "is_max_rate": true,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "已享 1.2% 回饋的保費",
+      "分期交易"
+    ],
+    "stacking": "與一般消費分期 0 利率二選一",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "reward_text": "最高享5倍回饋(含原1倍)"
+    },
+    "updated_at": "2026-12-28T03:46:18+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-general-installment",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance"
+    ],
+    "tiers": null,
+    "title": "一般消費分期 0 利率",
+    "source_url": null,
+    "audience": "existing",
+    "reward_unit": "分期",
+    "components": [],
+    "reward_text": "3 期 0 利率",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "結帳日前申請"
+    ],
+    "min_spend": 1000,
+    "quota": null,
+    "exclusions": [],
+    "stacking": "與一般消費紅利 5 倍二選一",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T03:46:18+08:00"
+  }
+]

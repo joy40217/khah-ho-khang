@@ -1,6 +1,6 @@
 import {
   SOON_DAYS, appliesToCard, attainableRate, channelView, daysUntil, fullRate,
-  isOutdated, pendingGroups, promoStatus, registrationKey, registrationState, search, twDate,
+  isNewOnly, isOutdated, pendingGroups, promoStatus, registrationKey, registrationState, search, twDate,
 } from './logic.js';
 
 // 本機從 repo 根目錄開 /site/；部署時 data/ 會放在網站根目錄底下。
@@ -20,7 +20,7 @@ const searchStatus = document.getElementById('search-status');
 const ui = { tab: 'pending', channel: null, onlyMine: true, open: new Set(), pinned: new Set() };
 const db = { cards: [], banks: [], channels: [], promos: [], demoNow: null };
 let registered = load(REGISTERED_KEY, {});
-let mine = new Set(load(MINE_KEY, []));
+let mine = new Set();
 
 const now = () => db.demoNow ?? Date.now();
 
@@ -66,8 +66,12 @@ function setRegistered(key, value) {
   render();
 }
 
+// 略過已經下架的卡片，否則「只看我的卡」會變成空白。
+const loadMine = (fallback = []) =>
+  new Set(load(MINE_KEY, fallback).filter((id) => db.cards.some((c) => c.id === id)));
+
 function setMine(id, value) {
-  mine = new Set(load(MINE_KEY, [...mine]));
+  mine = loadMine([...mine]);
   if (value) mine.add(id);
   else mine.delete(id);
   save(MINE_KEY, [...mine]);
@@ -111,7 +115,7 @@ const bankName = (id) => db.banks.find((b) => b.id === id)?.name ?? id;
 const linkNote = (id) => db.banks.find((b) => b.id === id)?.link_note ?? null;
 const cardName = (card) => `${bankName(card.bank)} ${card.name}`;
 const myCards = () => db.cards.filter((c) => mine.has(c.id));
-const isMine = (promo) => myCards().some((c) => appliesToCard(promo, c, mine));
+const isMine = (promo) => myCards().some((c) => appliesToCard(promo, c));
 
 // ---- 優惠卡片 ----
 
@@ -141,7 +145,7 @@ function registrationText(promo, { state, window }) {
     case 'waiting':
       return { text: `${dateText(window.opens_at)} 開放登錄・${daysText(window.opens_at).replace('剩', '還有')}`, tone: soon(window.opens_at) && 'urgent' };
     default:
-      if (!window?.closes_at) return { text: '需登錄・截止日未載明', tone: promo.end_date && soon(promo.end_date) && 'urgent' };
+      if (!window?.closes_at) return { text: '需登錄・登錄截止日未載明', tone: promo.end_date && soon(promo.end_date) && 'urgent' };
       return { text: `登錄截止 ${dateText(window.closes_at)}・${daysText(window.closes_at)}`, tone: soon(window.closes_at) && 'urgent' };
   }
 }
@@ -155,7 +159,7 @@ function facts(rows) {
 function promoCard(promo, { cards, badge } = {}) {
   const reg = registrationState(promo, registered, now());
   const regText = registrationText(promo, reg);
-  const shownCards = (cards ?? myCards()).filter((c) => appliesToCard(promo, c, mine));
+  const shownCards = (cards ?? myCards()).filter((c) => appliesToCard(promo, c));
   const rate = fullRate(promo);
   const reduced = attainableRate(promo, reg.state) !== rate;
   const upcoming = promoStatus(promo, now()) === 'upcoming';
@@ -192,7 +196,7 @@ function promoCard(promo, { cards, badge } = {}) {
       badge && h('li', { class: 'mark' }, badge),
       outdated && h('li', { class: 'warn' }, '可能不是最新'),
       upcoming && h('li', { class: 'mark' }, `${dateText(promo.start_date)} 開始`),
-      promo.audience === 'new' && h('li', { class: 'mark' }, '限新戶'),
+      isNewOnly(promo) && h('li', { class: 'mark' }, '限新戶或新卡'),
       promo.audience === 'payroll' && h('li', { class: 'mark' }, '限薪轉戶'),
       h('li', {}, periodText(promo)),
       promo.channels.map((c) => h('li', {}, c)),
@@ -255,7 +259,7 @@ function pendingPage(groups) {
 
 function channelLead(best, base, cards) {
   if (best && best.rate > 0 && best.rate >= (base?.rate ?? 0)) {
-    const card = cards.find((c) => appliesToCard(best.promo, c, mine));
+    const card = cards.find((c) => appliesToCard(best.promo, c));
     const notes = [
       best.reg.state === 'open' && '要先登錄',
       best.reg.state === 'waiting' && '登錄尚未開放',
@@ -274,7 +278,7 @@ function channelLead(best, base, cards) {
 
 function channelPage() {
   const cards = ui.onlyMine && mine.size > 0 ? myCards() : db.cards;
-  const view = channelView(db.promos, cards, mine, ui.channel, registered, now());
+  const view = channelView(db.promos, cards, ui.channel, registered, now());
   const show = (items, badgeFirst) => items.map((m, i) =>
     promoCard(m.promo, { cards, badge: badgeFirst && i === 0 && m.rate > 0 && items.length > 1 && '這個通路回饋最高' }));
 
@@ -307,9 +311,34 @@ function baseText(card) {
   return `國內 ${show(domestic)}、海外 ${show(overseas)}、保費 ${show(insurance)}`;
 }
 
+// 可收合的區塊。展開時才產生內容，卡片變多也不會拖慢畫面。
+function fold(key, label, content) {
+  const open = ui.open.has(key);
+  return h('details', {
+    open,
+    ontoggle: (e) => {
+      if (e.target.open === ui.open.has(key)) return;
+      if (e.target.open) ui.open.add(key);
+      else ui.open.delete(key);
+      render();
+    },
+  },
+  h('summary', { 'data-focus': `open:${key}` }, label),
+  open && h('div', { class: 'group' }, content()));
+}
+
+// 一般優惠直接列出，新戶與新卡優惠收合在最後。
+function promoList(promos, options, key) {
+  const forNew = promos.filter(isNewOnly);
+  const cards = (items) => items.map((p) => promoCard(p, options));
+  return [
+    ...cards(promos.filter((p) => !isNewOnly(p))),
+    forNew.length > 0 && fold(`${key}:new`, `新戶與新卡優惠（${forNew.length}）`, () => cards(forNew)),
+  ];
+}
+
 function cardItem(card) {
-  const promos = db.promos.filter((p) => appliesToCard(p, card, mine) && promoStatus(p, now()) !== 'ended');
-  const open = ui.open.has(card.id);
+  const promos = db.promos.filter((p) => appliesToCard(p, card) && promoStatus(p, now()) !== 'ended');
   return h('article', { class: 'card-item' },
     h('div', { class: 'card-head' },
       h('h3', {}, cardName(card)),
@@ -322,24 +351,14 @@ function cardItem(card) {
     h('ul', { class: 'chips' },
       h('li', {}, `最後查核 ${dateText(card.checked_at)}`),
       isOutdated(card, now()) && h('li', { class: 'warn' }, '可能不是最新')),
-    // 展開時才產生內容，卡片變多也不會拖慢畫面。
-    h('details', {
-      open,
-      ontoggle: (e) => {
-        if (e.target.open === ui.open.has(card.id)) return;
-        if (e.target.open) ui.open.add(card.id);
-        else ui.open.delete(card.id);
-        render();
-      },
-    },
-    h('summary', { 'data-focus': `open:${card.id}` }, `${promos.length} 則優惠與卡片資料`),
-    open && h('div', { class: 'group' },
+    fold(card.id, `${promos.length} 則優惠與卡片資料`, () => [
       facts([
         ['基本回饋', baseText(card)],
         ['年費', card.annual_fee === null ? '未載明' : money(card.annual_fee)],
         ['免年費', card.fee_waiver ?? '未載明'],
       ]),
-      promos.map((p) => promoCard(p, { cards: [card] })))));
+      promoList(promos, { cards: [card] }, card.id),
+    ]));
 }
 
 function cardsPage() {
@@ -354,21 +373,21 @@ function cardsPage() {
 }
 
 function searchPage(query) {
-  const found = search(query, db, mine, now());
+  const found = search(query, db, now());
   searchStatus.textContent = `找到 ${found.cards.length} 張卡片、${found.promos.length} 則優惠`;
   if (found.cards.length + found.promos.length === 0) {
     return h('p', { class: 'empty' }, `找不到「${query}」，換個關鍵字試試。`);
   }
   return h('div', { class: 'view' },
     found.cards.length > 0 && group('卡片', found.cards.map(cardItem)),
-    found.promos.length > 0 && group('優惠', found.promos.map((p) => promoCard(p, { cards: db.cards }))));
+    found.promos.length > 0 && group('優惠', promoList(found.promos, { cards: db.cards }, 'search')));
 }
 
 function render() {
   const focus = document.activeElement?.dataset?.focus;
   const query = searchInput.value.trim();
   const groups = pendingGroups(db.promos, db.cards, mine, registered, now());
-  const active = db.promos.filter((p) => isMine(p) && promoStatus(p, now()) === 'active');
+  const active = db.promos.filter((p) => isMine(p) && !isNewOnly(p) && promoStatus(p, now()) === 'active');
   const closingSoon = groups.open.filter(({ promo, reg }) => {
     const closes = reg.window?.closes_at ?? promo.end_date;
     return closes && daysUntil(closes, now()) <= SOON_DAYS;
@@ -409,6 +428,7 @@ async function start() {
     const [info, channels] = await Promise.all([getJson('cards.json'), getJson('channels.json')]);
     Object.assign(db, { cards: info.cards, banks: info.banks, channels });
     ui.channel = channels[0];
+    mine = loadMine();
     ui.pinned = new Set(mine);
 
     // 一家銀行讀取失敗時，其他家照常顯示。
@@ -436,7 +456,7 @@ async function start() {
 window.addEventListener('storage', (e) => {
   if (e.key !== REGISTERED_KEY && e.key !== MINE_KEY) return;
   registered = load(REGISTERED_KEY, {});
-  mine = new Set(load(MINE_KEY, []));
+  mine = loadMine();
   render();
 });
 

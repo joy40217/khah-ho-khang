@@ -1,98 +1,29 @@
 {
-  "demo": true,
-  "demo_now": "2026-12-28T09:00:00+08:00",
-  "updated_at": "2026-12-28T03:12:00+08:00",
+  "updated_at": "2026-12-28T20:56:16+08:00",
   "banks": [
     {
-      "id": "demo-a",
-      "name": "範例 A 銀行",
-      "link_note": null
-    },
-    {
-      "id": "demo-b",
-      "name": "範例 B 銀行",
-      "link_note": "這家銀行的網站條款限制建立連結，請自行到官網查詢。"
-    },
-    {
-      "id": "demo-c",
-      "name": "範例 C 銀行",
-      "link_note": null
+      "id": "sinopac",
+      "name": "永豐銀行",
+      "link_note": "永豐銀行的網站條款對使用連結有限制，本站不提供連結，請自行到官網查詢。"
     }
   ],
   "cards": [
     {
-      "id": "a-cash",
-      "bank": "demo-a",
-      "name": "現金回饋卡",
+      "id": "sinopac-insurance",
+      "bank": "sinopac",
+      "name": "保倍卡",
       "reward_unit": "現金",
-      "base_rates": {
-        "domestic": 1,
-        "overseas": 1,
-        "insurance": 0.5
-      },
-      "base_text": null,
-      "annual_fee": 2000,
-      "fee_waiver": "使用電子帳單，或一年刷滿 12 次",
-      "review_urls": [
-        "https://example.com/"
-      ],
-      "review_cycle": "quarter",
-      "checked_at": "2026-12-28"
-    },
-    {
-      "id": "b-pay",
-      "bank": "demo-b",
-      "name": "行動支付卡",
-      "reward_unit": "B 點",
-      "base_rates": {
-        "domestic": 0.5,
-        "overseas": 1.5,
-        "insurance": null
-      },
-      "base_text": null,
-      "annual_fee": 1800,
-      "fee_waiver": "綁定行動支付",
-      "review_urls": [],
-      "review_cycle": "month",
-      "checked_at": "2026-12-05"
-    },
-    {
-      "id": "c-mile",
-      "bank": "demo-c",
-      "name": "哩程卡",
-      "reward_unit": "哩程",
       "base_rates": {
         "domestic": null,
         "overseas": null,
-        "insurance": null
+        "insurance": 1.2
       },
-      "base_text": "國內 NT$25＝1 哩，海外 NT$20＝1 哩",
-      "annual_fee": 3600,
-      "fee_waiver": null,
-      "review_urls": [
-        "https://example.com/"
-      ],
-      "review_cycle": "half",
-      "checked_at": "2026-06-20"
-    },
-    {
-      "id": "c-travel",
-      "bank": "demo-c",
-      "name": "旅遊卡",
-      "reward_unit": "現金",
-      "base_rates": {
-        "domestic": 1,
-        "overseas": 3,
-        "insurance": 0.5
-      },
-      "base_text": null,
+      "base_text": "保費 1.2% 現金；一般消費 NT$30 得 1 點紅利",
       "annual_fee": 3000,
-      "fee_waiver": "首年免年費，次年起刷滿 NT$36,000",
-      "review_urls": [
-        "https://example.com/"
-      ],
-      "review_cycle": "quarter",
-      "checked_at": "2026-10-03"
+      "fee_waiver": "首年免。之後符合一項即可：電子帳單並取消紙本；代繳保費一次（年費說明只列指定壽險）；年刷 12 次，或滿 NT$36,000（白金 12,000、Visa 御璽 150,000）。白金卡年費 NT$1,500",
+      "review_urls": [],
+      "review_cycle": "half",
+      "checked_at": "2026-12-28"
     }
   ]
 }

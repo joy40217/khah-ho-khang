@@ -74,17 +74,22 @@ test('哩程等無法換算的回饋不參與排序', () => {
   const view = L.channelView(
     [promo({ id: 'mile', reward_text: 'NT$15＝1 哩' }), promo({ id: 'low', components: [part(2)] }),
       promo({ id: 'high', components: [part(5)] }), promo({ id: 'later', start_date: '2026-12-30', components: [part(20)] })],
-    [card], mine, '網購', {}, at('2026-12-28T09:00:00'),
+    [card], '網購', {}, at('2026-12-28T09:00:00'),
   );
   assert.deepEqual(view.ranked.map((m) => m.promo.id), ['high', 'low']);
   assert.deepEqual(view.unranked.map((m) => m.promo.id), ['mile']);
   assert.deepEqual(view.upcoming.map((m) => m.promo.id), ['later']);
 });
 
-test('新戶優惠不出現在已持有的卡', () => {
-  const p = promo({ audience: 'new' });
-  assert.equal(L.appliesToCard(p, card, mine), false);
-  assert.equal(L.appliesToCard(p, card, new Set()), true);
+test('新戶與新卡優惠：卡片頁和搜尋看得到，待處理和通路比較不列', () => {
+  const p = promo({ audience: 'new', title: '首刷禮', merchants: [], regions: [], payment_methods: [] });
+  const now = at('2026-12-28T09:00:00');
+  assert.equal(L.appliesToCard(p, card), true);
+  assert.equal(L.search('首刷禮', { cards: [card], banks: [], promos: [p] }, now).promos.length, 1);
+  const pending = L.pendingGroups([p], [card], mine, {}, now);
+  assert.equal(Object.values(pending).flat().length, 0);
+  const view = L.channelView([p], [card], '網購', {}, now);
+  assert.equal(view.ranked.length + view.unranked.length + view.upcoming.length, 0);
 });
 
 test('待處理只列訪客勾選的卡', () => {
@@ -110,7 +115,7 @@ test('搜尋卡片、銀行與優惠', () => {
     promos: [promo({ title: '外送加碼', merchants: ['甲外送'], regions: [], payment_methods: [] })],
   };
   const find = (q) => {
-    const r = L.search(q, db, mine, at('2026-12-28T09:00:00'));
+    const r = L.search(q, db, at('2026-12-28T09:00:00'));
     return [r.cards.length, r.promos.length];
   };
   assert.deepEqual(find('臺灣'), [1, 0]);
