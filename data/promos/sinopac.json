@@ -1281,7 +1281,7 @@
     "audience": "existing",
     "reward_unit": "贈品",
     "components": [],
-    "reward_text": "收納袋、電烤盤或吹風機",
+    "reward_text": "收納袋或電烤盤",
     "is_max_rate": false,
     "channels": [
       "百貨"
@@ -1293,19 +1293,56 @@
     "payment_methods": [],
     "requirements": [
       "當日單筆滿 NT$2,000 送旅行收納袋，滿 NT$25,000 送電烤盤，二擇一",
-      "1/1–1/3 當日累計滿 NT$35,000 送吹風機",
       "憑聯名卡、發票、銷貨明細和簽單到 1F 服務中心兌換",
-      "每人每檔期限一份"
+      "每人限一份"
     ],
     "min_spend": 2000,
-    "quota": "收納袋 120 個、電烤盤 8 台、吹風機 8 台",
+    "quota": "收納袋 120 個、電烤盤 8 台",
     "exclusions": [],
     "stacking": null,
     "start_date": "2026-12-18",
     "end_date": "2027-01-04",
     "registration": null,
     "evidence": {},
-    "updated_at": "2026-12-28T21:07:41+08:00"
+    "updated_at": "2026-12-28T22:15:25+08:00"
+  },
+  {
+    "id": "sinopac-2027-mop-newyear-gift-taichung",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-mitsui-outlet"
+    ],
+    "tiers": null,
+    "title": "三井 OUTLET 台中港新年滿額贈",
+    "source_url": null,
+    "kind": "limited",
+    "audience": "existing",
+    "reward_unit": "贈品",
+    "components": [],
+    "reward_text": "吹風機",
+    "is_max_rate": false,
+    "channels": [
+      "百貨"
+    ],
+    "merchants": [
+      "MITSUI OUTLET PARK 台中港"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "當日累計滿 NT$35,000",
+      "憑聯名卡、發票、銷貨明細和簽單到 1F 服務中心兌換",
+      "每人限一台"
+    ],
+    "min_spend": 35000,
+    "quota": "8 台",
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-01-03",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-28T22:15:25+08:00"
   },
   {
     "id": "sinopac-2027-mop-newyear-gift-tainan",
