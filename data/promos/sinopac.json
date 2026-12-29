@@ -740,15 +740,21 @@
     "end_date": "2027-06-30",
     "registration": {
       "frequency": null,
-      "windows": [],
+      "windows": [
+        {
+          "opens_at": "2027-01-01",
+          "closes_at": null
+        }
+      ],
       "quota": null,
       "method": "永豐銀行網站",
       "url": null
     },
     "evidence": {
-      "components": "7%刷卡金回饋，每期帳單回饋上限100元"
+      "components": "7%刷卡金回饋，每期帳單回饋上限100元",
+      "registration": "登錄頁顯示尚未開始登錄"
     },
-    "updated_at": "2026-12-28T21:02:49+08:00"
+    "updated_at": "2026-12-30T01:23:12+08:00"
   },
   {
     "id": "sinopac-2026h2-mop-jcb-asia",
