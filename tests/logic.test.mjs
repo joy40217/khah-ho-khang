@@ -110,6 +110,8 @@ test('禮遇、限量活動和帳戶活動：不列入通路比較，要登錄�
     assert.equal(L.pendingGroups([promo({ kind, registration })], [card], mine, {}, now).open.length, 1);
   }
   assert.equal(L.pendingGroups([promo()], [card], mine, {}, now).ending.length, 1);
+  const account = promo({ kind: 'account', audience: 'new', registration });
+  assert.equal(L.pendingGroups([account], [card], mine, {}, now).open.length, 1);
 });
 
 test('待處理只列訪客勾選的卡', () => {

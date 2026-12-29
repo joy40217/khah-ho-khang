@@ -240,7 +240,7 @@ function promoCard(promo, { cards, badge } = {}) {
       outdated && h('li', { class: 'warn' }, '可能不是最新'),
       upcoming && h('li', { class: 'mark' }, `${dateText(promo.start_date)} 開始`),
       KIND[promo.kind] && h('li', { class: 'mark' }, KIND[promo.kind]),
-      isNewOnly(promo) && h('li', { class: 'mark' }, isAccount(promo) ? '限帳戶新戶' : '限新戶或新卡'),
+      promo.audience === 'new' && h('li', { class: 'mark' }, isAccount(promo) ? '限帳戶新戶' : '限新戶或新卡'),
       promo.audience === 'payroll' && h('li', { class: 'mark' }, '限薪轉戶'),
       h('li', {}, periodText(promo)),
       !isAccount(promo) && promo.channels.map((c) => h('li', {}, c)),
@@ -407,9 +407,9 @@ function fold(key, label, content) {
 // 消費回饋直接列出，禮遇、限量活動、帳戶活動、新戶與新卡優惠依序收合在後面。
 // 帳戶活動不必持有卡片，就算限新戶也放在自己那一區。
 function promoList(promos, options, key) {
-  const forNew = promos.filter((p) => isNewOnly(p) && !isAccount(p));
+  const forNew = promos.filter(isNewOnly);
   const cards = (items) => items.map((p) => promoCard(p, options));
-  const others = promos.filter((p) => !forNew.includes(p));
+  const others = promos.filter((p) => !isNewOnly(p));
   return [
     ...cards(others.filter(isReward)),
     ...Object.entries(KIND).map(([kind, name]) => {

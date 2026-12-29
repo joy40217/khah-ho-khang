@@ -89,7 +89,8 @@ export function attainableRate(promo, regState) {
 export const appliesToCard = (promo, card) => promo.cards.includes(card.id);
 
 // 新戶和新卡優惠：不列入待處理和通路比較，在卡片頁和搜尋結果收合顯示。
-export const isNewOnly = (promo) => promo.audience === 'new';
+// 帳戶活動例外：持卡人也可能是帳戶新戶，照一般優惠處理。
+export const isNewOnly = (promo) => promo.audience === 'new' && !isAccount(promo);
 
 // 卡片禮遇和限量活動不參與回饋比較，在卡片頁和搜尋結果收合顯示。
 export const isReward = (promo) => promo.kind === 'reward';
