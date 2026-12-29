@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T04:13:34+08:00",
+  "updated_at": "2026-12-30T04:40:14+08:00",
   "banks": [
     {
       "id": "sinopac",
@@ -100,9 +100,9 @@
       "base_rates": {
         "domestic": 1,
         "overseas": 2,
-        "insurance": 1.2
+        "insurance": null
       },
-      "base_text": "國內 1%、國外 2%、保費 1.2% 現金，無上限；國外回饋存入外幣帳戶（美元、日圓或歐元）",
+      "base_text": "國內 1%、國外 2% 現金無上限；國外消費須由永豐外幣帳戶自動扣繳，回饋存入外幣帳戶（美元、日圓或歐元）",
       "base_exclusions": [
         { "channel": "超商", "merchants": [] },
         { "channel": "量販", "merchants": ["全聯", "大全聯"] }
