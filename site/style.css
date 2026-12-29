@@ -159,6 +159,8 @@ details summary { min-height: 32px; padding: 4px 0; color: var(--muted); font-si
   font-size: 13px;
 }
 .promo-foot .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.report summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: var(--accent); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.report[open] { flex-basis: 100%; }
 .checks { display: flex; flex-wrap: wrap; gap: 0 16px; }
 .promo-foot a { display: inline-flex; align-items: center; min-height: 44px; }
 .status { font-weight: 500; color: var(--muted); }

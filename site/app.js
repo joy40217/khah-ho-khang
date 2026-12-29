@@ -9,6 +9,12 @@ const REGISTERED_KEY = 'khah-ho-khang.registered';
 const MINE_KEY = 'khah-ho-khang.my-cards';
 const SEEN_KEY = 'khah-ho-khang.seen';
 const REPORT_URL = 'https://github.com/joy40217/khah-ho-khang/issues/new';
+// entry 編號對應 Google 表單的題目，重建題目時要一起改，取得方式見 docs/google-form.md。
+const GOOGLE_FORM = {
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLSduU6EEIW3ba7LxkwC1U5Yzy25U1veMVhl4FybulHn-yS1aBQ/viewform',
+  type: 'entry.617288867',
+  target: 'entry.272634273',
+};
 const BASE_LIMIT = 5;
 const TABS = [['pending', '待處理'], ['channel', '依通路'], ['cards', '依卡片']];
 const PERIOD = { month: '每月', quarter: '每季', statement: '每期帳單', campaign: '活動期間' };
@@ -138,13 +144,21 @@ const isMine = (promo) => myCards().some((c) => appliesToCard(promo, c));
 // ---- 優惠卡片 ----
 
 // 只帶入公開的優惠名稱和 id，不帶訪客的勾選紀錄。
-function reportLink(promo, cards) {
+function reportMenu(promo, cards) {
   // 參數名稱對應 report-error.yml 的欄位 id。
   const target = `${cards.map(cardName).join('、')}｜${promo.title}`;
   const params = new URLSearchParams({
     template: 'report-error.yml', title: `[回報錯誤] ${target}`, target, promo_id: promo.id,
   });
-  return link(`${REPORT_URL}?${params}`, '回報錯誤', promo.title);
+  const formParams = new URLSearchParams([
+    ['usp', 'pp_url'], [GOOGLE_FORM.type, '回報錯誤'], [GOOGLE_FORM.target, `${target}（編號 ${promo.id}）`],
+  ]);
+  return h('details', { class: 'report' },
+    h('summary', { 'aria-label': `回報錯誤：${promo.title}` }, '回報錯誤'),
+    h('div', { class: 'links' },
+      link(`${REPORT_URL}?${params}`, '用 GitHub 回報', promo.title),
+      link(`${GOOGLE_FORM.url}?${formParams}`, '匿名回報（Google 表單）', promo.title)),
+    h('p', { class: 'muted' }, 'GitHub 需要帳號。Google 表單不用登入，但處理較慢。'));
 }
 
 function downloadCalendar(promo, cards) {
@@ -261,7 +275,7 @@ function promoCard(promo, { cards, badge } = {}) {
           type: 'button', class: 'text-button', 'data-focus': `ics:${promo.id}`,
           'aria-label': `加入行事曆：${promo.title}`, onclick: () => downloadCalendar(promo, shownCards),
         }, '加入行事曆'),
-        reportLink(promo, shownCards)),
+        reportMenu(promo, shownCards)),
       (checkbox || canSkip) && h('div', { class: 'checks' },
         canSkip && h('label', { class: 'check' },
           h('input', {

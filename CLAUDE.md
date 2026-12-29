@@ -136,7 +136,7 @@ py -3.13 -m venv .venv          # 只需做一次
 - 示範資料（`demo`）只有手動執行才會產生清單，定時執行會略過。
 - 查過但內容沒變，也要更新 `checked_at`。官網還沒公布下一期時不更新，下週會繼續提醒。
 - 網頁自行標示「可能不是最新」，不依賴提醒是否正常執行。條件是距離 `checked_at` 超過一個 `review_cycle`（`logic.js` 的 `isOutdated`），比提醒晚，留時間給擁有者查核。
-- 「回報錯誤」連到 GitHub 新 issue，網址寫在 `app.js` 的 `REPORT_URL`。使用 `report-error.yml`，只能帶入公開的優惠資料，不帶訪客的勾選紀錄。
+- 「回報錯誤」讓訪客選擇 GitHub 或 Google 表單（匿名）。網址寫在 `app.js` 的 `REPORT_URL`（使用 `report-error.yml`）和 `GOOGLE_FORM`，兩者都只能帶入公開的優惠資料，不帶訪客的勾選紀錄。
 - 公開 repo 連續 60 天沒有活動時，GitHub 會停用定時 workflow，需要手動重新開啟。
 
 ## 查看銀行優惠頁的做法
