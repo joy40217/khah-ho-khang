@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T22:15:25+08:00",
+  "updated_at": "2026-12-29T23:56:06+08:00",
   "banks": [
     {
       "id": "sinopac",
@@ -41,6 +41,23 @@
       "review_urls": [],
       "review_cycle": "quarter",
       "checked_at": "2026-12-28"
+    },
+    {
+      "id": "sinopac-dawho-debit",
+      "bank": "sinopac",
+      "name": "DAWHO 現金回饋簽帳金融卡",
+      "reward_unit": "現金",
+      "base_rates": {
+        "domestic": 0.6,
+        "overseas": 1.5,
+        "insurance": 1.1
+      },
+      "base_text": "國內 0.6%、海外 1.5%（限外幣交易）、保費 1.1% 現金，無上限",
+      "annual_fee": 0,
+      "fee_waiver": "終身免年費",
+      "review_urls": [],
+      "review_cycle": "half",
+      "checked_at": "2026-12-29"
     }
   ]
 }
