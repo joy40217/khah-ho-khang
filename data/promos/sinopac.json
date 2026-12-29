@@ -159,7 +159,8 @@
     "cards": [
       "sinopac-insurance",
       "sinopac-mitsui-outlet",
-      "sinopac-dawho-credit"
+      "sinopac-dawho-credit",
+      "sinopac-dual-currency"
     ],
     "tiers": null,
     "title": "薪轉新戶行動支付加碼",
@@ -362,7 +363,8 @@
     "cards": [
       "sinopac-insurance",
       "sinopac-mitsui-outlet",
-      "sinopac-dawho-credit"
+      "sinopac-dawho-credit",
+      "sinopac-dual-currency"
     ],
     "tiers": null,
     "title": "薪轉新戶行動支付加碼",
@@ -411,7 +413,8 @@
     "cards": [
       "sinopac-insurance",
       "sinopac-mitsui-outlet",
-      "sinopac-dawho-credit"
+      "sinopac-dawho-credit",
+      "sinopac-dual-currency"
     ],
     "tiers": null,
     "title": "薪轉戶刷卡抽刷卡金",
@@ -622,6 +625,147 @@
     "registration": null,
     "evidence": {},
     "updated_at": "2026-12-28T03:46:18+08:00"
+  },
+  {
+    "id": "sinopac-2027-travel-insurance",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance",
+      "sinopac-mitsui-outlet",
+      "sinopac-dawho-credit",
+      "sinopac-dual-currency"
+    ],
+    "tiers": null,
+    "title": "刷卡付機票或團費享旅平險和不便險",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "保險",
+    "components": [],
+    "reward_text": "旅平險 2,000 萬",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "出發前用這張卡付大眾運輸全額票款，或 80% 以上團費",
+      "搭乘大眾運輸期間的意外身故或失能最高 2,000 萬，傷害醫療最高 30 萬",
+      "班機延誤 4 小時以上或行李延誤 6 小時以上，每人各最高 NT$10,000；行李遺失最高 NT$30,000",
+      "旅行文件遺失最高 NT$10,000；劫機每日 NT$5,000",
+      "配偶和受扶養、未滿 25 歲的未婚子女也有保障；延誤和行李的保障另含父母"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "保倍卡的白金卡（保額較低，另列一則）",
+      "只刷機場稅、燃油費等附加費用",
+      "用折價券或兌換券抵付票款",
+      "單獨刷卡搭乘的國內捷運、公車、客運和纜車"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "商務御璽卡、御璽卡、鈦金商務卡、鈦金卡、晶緻卡：貳仟萬元整"
+    },
+    "updated_at": "2026-12-30T04:13:34+08:00"
+  },
+  {
+    "id": "sinopac-2027-travel-insurance-platinum",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance"
+    ],
+    "tiers": [
+      "白金卡"
+    ],
+    "title": "刷卡付機票或團費享旅平險和不便險（白金卡）",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "保險",
+    "components": [],
+    "reward_text": "旅平險 500 萬",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "出發前用這張卡付大眾運輸全額票款，或 80% 以上團費",
+      "搭乘大眾運輸期間的意外身故或失能最高 500 萬，傷害醫療最高 10 萬",
+      "班機延誤 4 小時以上或行李延誤 6 小時以上，每人各最高 NT$7,000；行李遺失最高 NT$20,000",
+      "配偶和受扶養、未滿 25 歲的未婚子女也有保障；延誤和行李的保障另含父母"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "旅行文件遺失和劫機（沒有這兩項保障）",
+      "只刷機場稅、燃油費等附加費用",
+      "用折價券或兌換券抵付票款",
+      "單獨刷卡搭乘的國內捷運、公車、客運和纜車"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "白金卡、金卡、普卡：伍佰萬元整"
+    },
+    "updated_at": "2026-12-30T04:13:34+08:00"
+  },
+  {
+    "id": "sinopac-2027-airport-parking",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance",
+      "sinopac-mitsui-outlet",
+      "sinopac-dawho-debit",
+      "sinopac-dawho-credit",
+      "sinopac-dual-currency"
+    ],
+    "tiers": null,
+    "title": "機場外圍免費停車",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "停車",
+    "components": [],
+    "reward_text": "一年 2 次，每次最多 5 天",
+    "is_max_rate": false,
+    "channels": [
+      "交通",
+      "旅遊"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "用這張卡付本人出國機票全額，或 80% 以上團費，單筆滿 NT$20,000",
+      "刷卡後 90 天內使用，且店家已請款入帳",
+      "進出場都要用同一張實體卡過卡，不能用 Apple Pay 或 Google Pay",
+      "桃園機場：大園、連統停車場；小港機場：大程停車場。車位停滿為止"
+    ],
+    "min_spend": 20000,
+    "quota": null,
+    "exclusions": [
+      "超過 5 天的停車費",
+      "連統停車場不留車鑰匙時，每天另收 NT$100 現金"
+    ],
+    "stacking": "正附卡的次數合併計算；每次停車只能用一張卡",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "一年2次，每次最長5天免費停車服務"
+    },
+    "updated_at": "2026-12-30T04:13:34+08:00"
   },
   {
     "id": "sinopac-2027h1-mop-jcb-asia",
@@ -1952,7 +2096,8 @@
     "id": "sinopac-2027h1-dawho-exchange",
     "bank": "sinopac",
     "cards": [
-      "sinopac-dawho-debit"
+      "sinopac-dawho-debit",
+      "sinopac-dual-currency"
     ],
     "tiers": null,
     "title": "線上換匯減分",
@@ -2033,7 +2178,8 @@
       "sinopac-insurance",
       "sinopac-mitsui-outlet",
       "sinopac-dawho-debit",
-      "sinopac-dawho-credit"
+      "sinopac-dawho-credit",
+      "sinopac-dual-currency"
     ],
     "tiers": null,
     "title": "DAWHO 新朋友首登禮",
@@ -2083,10 +2229,55 @@
     "updated_at": "2026-12-30T02:40:27+08:00"
   },
   {
+    "id": "sinopac-2027-travel-insurance-debit",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-debit"
+    ],
+    "tiers": null,
+    "title": "刷卡付機票或團費享旅平險和不便險（簽帳金融卡）",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "保險",
+    "components": [],
+    "reward_text": "旅平險 500 萬",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "出發前用這張卡付大眾運輸全額票款，或 80% 以上團費",
+      "搭乘大眾運輸期間的意外身故或失能最高 500 萬，傷害醫療最高 30 萬",
+      "班機延誤 4 小時以上或行李延誤 6 小時以上，每人各最高 NT$7,000；行李遺失最高 NT$20,000",
+      "配偶和受扶養、未滿 25 歲的未婚子女也有保障"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "旅行文件遺失和劫機（沒有這兩項保障）",
+      "只刷機場稅、燃油費等附加費用",
+      "用折價券或兌換券抵付票款",
+      "單獨刷卡搭乘的國內捷運、公車、客運和纜車"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "簽帳金融卡(Debit Card)：伍佰萬元整"
+    },
+    "updated_at": "2026-12-30T04:13:34+08:00"
+  },
+  {
     "id": "sinopac-2026q4-dawho-ootoya",
     "bank": "sinopac",
     "cards": [
-      "sinopac-dawho-credit"
+      "sinopac-dawho-credit",
+      "sinopac-dual-currency"
     ],
     "tiers": null,
     "title": "刷卡抽大戶屋餐券",
@@ -2527,5 +2718,569 @@
       "components": "大戶等級回饋3%，回饋上限NT$100/月帳單週期"
     },
     "updated_at": "2026-12-30T03:39:52+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dual-select-overseas",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dual-currency"
+    ],
+    "tiers": null,
+    "title": "國外實體商店 6%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "國外基本回饋",
+        "rate": 2,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "精選通路加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 800,
+        "cap_period": "statement",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "海外"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "用永豐的新臺幣和外幣帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本",
+      "前一個月在永豐的平均資產滿 NT$100,000，或當月等級是大戶、大戶 Plus",
+      "在國外的實體店消費，且不是以新臺幣計價",
+      "加碼上限由國外實體、指定網購和旅遊通路共用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "在百貨公司或商場裡的店家",
+      "透過支付寶等第三方支付平台付款",
+      "帳單看不出實際店名的交易",
+      "保費",
+      "實體店用網路請款的交易，例如郵輪"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "加碼4%現金回饋（上限800元/帳單週期）"
+    },
+    "updated_at": "2026-12-30T03:58:41+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dual-select-online",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dual-currency"
+    ],
+    "tiers": null,
+    "title": "指定網購最高 6%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "國外基本回饋",
+        "rate": 2,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "精選通路加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 800,
+        "cap_period": "statement",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購"
+    ],
+    "merchants": [
+      "SUICA、PASMO、ICOCA 儲值",
+      "大國藥妝",
+      "Sugi 藥妝",
+      "Rakuten",
+      "Mercari",
+      "Amazon",
+      "iHerb",
+      "Selfridges",
+      "eBay",
+      "淘寶",
+      "Gmarket",
+      "Olive Young"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "用永豐的新臺幣和外幣帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本",
+      "前一個月在永豐的平均資產滿 NT$100,000，或當月等級是大戶、大戶 Plus",
+      "由國內銀行收單的交易，基本回饋是 1%，合計 5%",
+      "加碼上限由國外實體、指定網購和旅遊通路共用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "在百貨公司或商場裡的店家",
+      "透過支付寶等第三方支付平台付款",
+      "帳單看不出實際店名的交易",
+      "保費"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "加碼4%現金回饋（上限800元/帳單週期）"
+    },
+    "updated_at": "2026-12-30T03:58:41+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dual-select-travel",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dual-currency"
+    ],
+    "tiers": null,
+    "title": "旅遊通路最高 6%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "國外基本回饋",
+        "rate": 2,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "精選通路加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 800,
+        "cap_period": "statement",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "航空公司",
+      "旅行社",
+      "Booking.com",
+      "Agoda",
+      "Hotels.com",
+      "Expedia",
+      "Trip.com",
+      "Airbnb",
+      "Klook",
+      "KKday",
+      "Trivago",
+      "AsiaYo",
+      "歐特儀松山機場停車"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "用永豐的新臺幣和外幣帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本",
+      "前一個月在永豐的平均資產滿 NT$100,000，或當月等級是大戶、大戶 Plus",
+      "由國內銀行收單的交易，基本回饋是 1%，合計 5%",
+      "加碼上限由國外實體、指定網購和旅遊通路共用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "在百貨公司或商場裡的店家",
+      "透過支付寶等第三方支付平台付款",
+      "帳單看不出實際店名的交易",
+      "保費"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "加碼4%現金回饋（上限800元/帳單週期）"
+    },
+    "updated_at": "2026-12-30T03:58:41+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dual-newcard-mobile",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dual-currency"
+    ],
+    "tiers": null,
+    "title": "新申辦海外行動支付最高 8%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "new",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "國外基本回饋",
+        "rate": 2,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "精選通路加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 800,
+        "cap_period": "statement",
+        "needs_registration": false
+      },
+      {
+        "label": "新申辦行動支付加碼",
+        "rate": 2,
+        "cap_type": "amount",
+        "cap": 200,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "行動支付",
+      "海外"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [
+      "Apple Pay",
+      "Google Pay"
+    ],
+    "requirements": [
+      "2027/1/1–6/30 申辦幣倍卡；已有永豐卡，或加辦另一種幣別也算",
+      "一般消費都有 2% 加碼；國內基本回饋是 1%",
+      "4% 只限精選通路，並要完成自動扣繳、電子帳單，以及資產或大戶等級的條件",
+      "三種幣別的消費和上限合併計算"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "保費",
+      "用電腦或手機網頁自動帶入卡號的 Google 付款"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "Apple Pay、Google Pay加碼2%（上限200元/消費月份）"
+    },
+    "updated_at": "2026-12-30T03:58:41+08:00"
+  },
+  {
+    "id": "sinopac-2026-dual-carnival-draw",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dual-currency"
+    ],
+    "tiers": null,
+    "title": "海外消費抽刷卡金",
+    "source_url": null,
+    "kind": "limited",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [],
+    "reward_text": "抽最高 NT$20,000 刷卡金",
+    "is_max_rate": false,
+    "channels": [
+      "海外"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "海外消費每累計滿 NT$5,000 有一次抽獎機會",
+      "2027/1/27 抽獎，2/4 前公布得獎名單"
+    ],
+    "min_spend": 5000,
+    "quota": "13 名（20,000 元 3 名、5,000 元 10 名）",
+    "exclusions": [
+      "由臺灣的銀行收單的交易"
+    ],
+    "stacking": null,
+    "start_date": "2026-09-01",
+    "end_date": "2026-12-31",
+    "registration": null,
+    "evidence": {
+      "min_spend": "每滿5千元，即可獲得一次抽獎機會"
+    },
+    "updated_at": "2026-12-30T03:58:41+08:00"
+  },
+  {
+    "id": "sinopac-2026-dual-carnival-spend",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dual-currency"
+    ],
+    "tiers": null,
+    "title": "海外單月滿額送刷卡金",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [],
+    "reward_text": "最高 NT$1,000 刷卡金",
+    "is_max_rate": false,
+    "channels": [
+      "海外"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "單月海外消費滿 NT$30,000 送 500、滿 50,000 送 1,000",
+      "登錄一次即可，不用每月登錄",
+      "活動期間限回饋一次，以金額最高的月份計算"
+    ],
+    "min_spend": 30000,
+    "quota": null,
+    "exclusions": [
+      "由臺灣的銀行收單的交易"
+    ],
+    "stacking": null,
+    "start_date": "2026-09-01",
+    "end_date": "2026-12-31",
+    "registration": {
+      "frequency": "once",
+      "windows": [
+        {
+          "opens_at": "2026-12-16T15:00:00+08:00",
+          "closes_at": "2026-12-31"
+        }
+      ],
+      "quota": "10/16 和 12/16 各開放 4,000 名",
+      "method": "永豐銀行網站",
+      "url": null
+    },
+    "evidence": {
+      "registration": "10/16、12/16的15:00開放登錄，共2次"
+    },
+    "updated_at": "2026-12-30T03:58:41+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dual-newcard-20",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dual-currency"
+    ],
+    "tiers": null,
+    "title": "新戶指定行動支付最高 20%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "new",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "新戶刷卡金",
+        "rate": 20,
+        "cap_type": "amount",
+        "cap": 500,
+        "cap_period": "campaign",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "行動支付"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [
+      "LINE Pay",
+      "Apple Pay",
+      "Google Pay",
+      "Samsung Pay",
+      "全支付",
+      "55688 APP",
+      "Mitsui Shopping Park Pay"
+    ],
+    "requirements": [
+      "從未持有永豐信用卡，或已停卡滿 6 個月",
+      "申請期間至 2027/6/30，2027/7/15 前核卡",
+      "核卡後 30 日內消費，且核卡後 60 日內請款",
+      "依請款時間排序，額滿提前結束"
+    ],
+    "min_spend": null,
+    "quota": "卡片頁寫 1,900 名，辦卡活動頁寫 3,800 名",
+    "exclusions": [
+      "外送平台內建的 LINE Pay 結帳"
+    ],
+    "stacking": "不能和永豐其他新戶活動重複領取",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "最高20%刷卡金回饋(回饋上限500元)",
+      "quota": "幣倍卡1,900戶"
+    },
+    "updated_at": "2026-12-30T03:58:41+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dual-insurance",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dual-currency"
+    ],
+    "tiers": null,
+    "title": "保費現金回饋",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "保費回饋",
+        "rate": 1.2,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "保費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "法國巴黎、安聯等特定行銷專案的保費",
+      "玉山人壽（含原三商美邦人壽）的非傳統型壽險",
+      "分期的保費"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "代繳保費享1.2%現金回饋無上限"
+    },
+    "updated_at": "2026-12-30T03:58:41+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dual-atm",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dual-currency"
+    ],
+    "tiers": [
+      "幣倍金融信用卡"
+    ],
+    "title": "ATM 跨行免手續費 8 次",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "手續費",
+    "components": [],
+    "reward_text": "每月 8 次",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "核卡當月直接享有",
+      "之後每月用這張卡在國內刷一筆，不限金額，次月就有 8 次；要在次月 14 日前請款",
+      "每月 16 日到次月 15 日為一期"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "跨行繳費",
+      "跨行存款",
+      "國外提款"
+    ],
+    "stacking": "和永豐其他跨行優惠不累加，以次數最多的計算",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "requirements": "核卡當月立享8次ATM跨行交易免手續費"
+    },
+    "updated_at": "2026-12-30T03:58:41+08:00"
+  },
+  {
+    "id": "sinopac-2027-dual-lounge",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dual-currency"
+    ],
+    "tiers": null,
+    "title": "全球機場貴賓室或機場餐廳",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "貴賓室",
+    "components": [],
+    "reward_text": "一年 4 次免費",
+    "is_max_rate": false,
+    "channels": [
+      "海外",
+      "旅遊"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "前一年用幣倍卡、世界卡、財富無限卡或美安聯名卡等指定卡，合計消費滿 NT$300,000",
+      "用幣倍卡付本人出國機票全額或 80% 以上團費，單筆滿 NT$30,000",
+      "刷卡後 90 天內使用，每次出國最多 2 次",
+      "使用前 3 個工作天申請 U.First 電子票卡"
+    ],
+    "min_spend": 30000,
+    "quota": null,
+    "exclusions": [
+      "同行親友，每人每次 NT$900"
+    ],
+    "stacking": "三種幣別和正附卡合併計算次數",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "全年度免費使用上限4次"
+    },
+    "updated_at": "2026-12-30T03:58:41+08:00"
   }
 ]
