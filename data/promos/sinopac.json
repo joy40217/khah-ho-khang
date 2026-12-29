@@ -2030,12 +2030,15 @@
     "id": "sinopac-2026-dawho-first-login",
     "bank": "sinopac",
     "cards": [
+      "sinopac-insurance",
+      "sinopac-mitsui-outlet",
+      "sinopac-dawho-debit",
       "sinopac-dawho-credit"
     ],
     "tiers": null,
     "title": "DAWHO 新朋友首登禮",
     "source_url": null,
-    "kind": "limited",
+    "kind": "account",
     "audience": "new",
     "reward_unit": "現金",
     "components": [],
@@ -2048,6 +2051,7 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
+      "需有 DAWHO 帳戶，不必持有此卡",
       "第一次登入 DAWHO APP，並到活動頁登錄",
       "限從未登入過 DAWHO APP 的本國國民",
       "依首次登入時間排序，額滿提前結束；額滿後 60 個工作天內回饋到 DAWHO 帳戶"

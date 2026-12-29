@@ -100,10 +100,10 @@ test('新戶與新卡優惠：卡片頁和搜尋看得到，待處理和通路�
   assert.equal(view.ranked.length + view.unranked.length + view.upcoming.length, 0);
 });
 
-test('禮遇和限量活動：不列入通路比較，要登錄的才列入待處理', () => {
+test('禮遇、限量活動和帳戶活動：不列入通路比較，要登錄的才列入待處理', () => {
   const now = at('2026-12-28T09:00:00');
   const registration = { frequency: 'once', windows: [] };
-  for (const kind of ['perk', 'limited']) {
+  for (const kind of ['perk', 'limited', 'account']) {
     const view = L.channelView([promo({ kind, components: [part(5)] })], [card], '網購', {}, now);
     assert.equal(view.ranked.length + view.unranked.length + view.upcoming.length, 0);
     assert.equal(Object.values(L.pendingGroups([promo({ kind })], [card], mine, {}, now)).flat().length, 0);

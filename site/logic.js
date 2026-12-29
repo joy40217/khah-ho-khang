@@ -94,6 +94,9 @@ export const isNewOnly = (promo) => promo.audience === 'new';
 // 卡片禮遇和限量活動不參與回饋比較，在卡片頁和搜尋結果收合顯示。
 export const isReward = (promo) => promo.kind === 'reward';
 
+// 有銀行帳戶就能參加，不必持有卡片。
+export const isAccount = (promo) => promo.kind === 'account';
+
 const byKey = (key) => (a, b) => key(a) - key(b);
 
 export function pendingGroups(promos, cards, mine, registered, now) {

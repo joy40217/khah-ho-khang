@@ -1,6 +1,6 @@
 import {
   SOON_DAYS, appliesToCard, attainableRate, calendarEvents, calendarFile, channelView, daysUntil, findUpdates, fullRate,
-  isNewOnly, isOutdated, isReward, markSeen, pendingGroups, promoStatus, registrationKey, registrationState, search, skipKey, twDate,
+  isAccount, isNewOnly, isOutdated, isReward, markSeen, pendingGroups, promoStatus, registrationKey, registrationState, search, skipKey, twDate,
 } from './logic.js';
 
 // 本機從 repo 根目錄開 /site/；部署時 data/ 會放在網站根目錄底下。
@@ -18,7 +18,7 @@ const GOOGLE_FORM = {
 const BASE_LIMIT = 5;
 const TABS = [['pending', '待處理'], ['channel', '依通路'], ['cards', '依卡片']];
 const PERIOD = { month: '每月', quarter: '每季', statement: '每期帳單', campaign: '活動期間' };
-const KIND = { perk: '卡片禮遇', limited: '限量活動' };
+const KIND = { perk: '卡片禮遇', limited: '限量活動', account: '帳戶活動' };
 const FREQUENCY = { month: '每月登錄', quarter: '每季登錄' };
 
 const app = document.getElementById('app');
@@ -209,7 +209,7 @@ function promoCard(promo, { cards, badge } = {}) {
   const canSkip = promo.registration && isMine(promo) && ['open', 'waiting', 'skipped'].includes(reg.state);
   const key = registrationKey(promo, now());
   const missed = reg.state === 'skipped' ? '你不符合登錄資格' : '已錯過登錄';
-  const limited = promo.kind === 'limited';
+  const showQuota = promo.kind === 'limited' || isAccount(promo);
 
   const limits = [
     ...promo.regions,
@@ -240,10 +240,10 @@ function promoCard(promo, { cards, badge } = {}) {
       outdated && h('li', { class: 'warn' }, '可能不是最新'),
       upcoming && h('li', { class: 'mark' }, `${dateText(promo.start_date)} 開始`),
       KIND[promo.kind] && h('li', { class: 'mark' }, KIND[promo.kind]),
-      isNewOnly(promo) && h('li', { class: 'mark' }, '限新戶或新卡'),
+      isNewOnly(promo) && h('li', { class: 'mark' }, isAccount(promo) ? '限帳戶新戶' : '限新戶或新卡'),
       promo.audience === 'payroll' && h('li', { class: 'mark' }, '限薪轉戶'),
       h('li', {}, periodText(promo)),
-      promo.channels.map((c) => h('li', {}, c)),
+      !isAccount(promo) && promo.channels.map((c) => h('li', {}, c)),
       limits.map((c) => h('li', {}, c)),
       promo.tiers?.map((t) => h('li', {}, `限${t}`))),
 
@@ -251,15 +251,15 @@ function promoCard(promo, { cards, badge } = {}) {
       ['指定商店', promo.merchants.join('、')],
       ['條件', promo.requirements.join('、')],
       ['最低消費', promo.min_spend !== null && money(promo.min_spend)],
-      ['名額', limited && promo.quota],
+      ['名額', showQuota && promo.quota],
     ]),
 
-    (promo.exclusions.length > 0 || promo.stacking || (promo.quota && !limited)) && h('details', {},
+    (promo.exclusions.length > 0 || promo.stacking || (promo.quota && !showQuota)) && h('details', {},
       h('summary', {}, '排除項目與其他限制'),
       facts([
         ['不適用', promo.exclusions.join('、')],
         ['疊加', promo.stacking],
-        ['回饋名額', !limited && promo.quota],
+        ['回饋名額', !showQuota && promo.quota],
       ])),
 
     note && h('p', { class: 'muted' }, note),
@@ -404,11 +404,12 @@ function fold(key, label, content) {
   open && h('div', { class: 'group' }, content()));
 }
 
-// 消費回饋直接列出，禮遇、限量活動、新戶與新卡優惠依序收合在後面。
+// 消費回饋直接列出，禮遇、限量活動、帳戶活動、新戶與新卡優惠依序收合在後面。
+// 帳戶活動不必持有卡片，就算限新戶也放在自己那一區。
 function promoList(promos, options, key) {
-  const forNew = promos.filter(isNewOnly);
+  const forNew = promos.filter((p) => isNewOnly(p) && !isAccount(p));
   const cards = (items) => items.map((p) => promoCard(p, options));
-  const others = promos.filter((p) => !isNewOnly(p));
+  const others = promos.filter((p) => !forNew.includes(p));
   return [
     ...cards(others.filter(isReward)),
     ...Object.entries(KIND).map(([kind, name]) => {
