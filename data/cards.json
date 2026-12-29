@@ -1,10 +1,15 @@
 {
-  "updated_at": "2026-12-30T04:52:30+08:00",
+  "updated_at": "2026-12-30T05:12:47+08:00",
   "banks": [
     {
       "id": "sinopac",
       "name": "永豐銀行",
       "link_note": "永豐銀行的網站條款對使用連結有限制，本站不提供連結，請自行到官網查詢。"
+    },
+    {
+      "id": "dbs",
+      "name": "星展銀行",
+      "link_note": "星展銀行的網站條款禁止未經同意建立連結，本站不提供連結，請自行到官網查詢。"
     }
   ],
   "cards": [
@@ -114,6 +119,29 @@
       "annual_fee": 3000,
       "supplementary_fee": "NT$1,500，6 張以內免年費",
       "fee_waiver": "首年免。之後符合一項即可：電子或行動帳單並取消紙本；年刷 12 次，或滿 NT$36,000",
+      "review_urls": [],
+      "review_cycle": "half",
+      "checked_at": "2026-12-30"
+    },
+    {
+      "id": "dbs-aov",
+      "bank": "dbs",
+      "name": "傳說對決聯名卡",
+      "reward_unit": "現金積點",
+      "base_rates": {
+        "domestic": 0.2,
+        "overseas": 1,
+        "insurance": null
+      },
+      "base_text": "國內 0.2%、國外 1% 現金積點，無上限；用星展帳戶自動扣繳卡費，國內升為 1%（1 點＝NT$1）",
+      "base_exclusions": [
+        { "channel": "超商", "merchants": [] },
+        { "channel": "量販", "merchants": ["全聯線上購物", "大全聯線上購物"] },
+        { "channel": "海外", "merchants": ["歐洲實體商店"] }
+      ],
+      "annual_fee": 3000,
+      "supplementary_fee": "免年費",
+      "fee_waiver": "首年免。之後符合一項即可：全年使用電子帳單；正卡年刷 12 次，或滿 NT$30,000",
       "review_urls": [],
       "review_cycle": "half",
       "checked_at": "2026-12-30"
