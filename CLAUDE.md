@@ -48,7 +48,7 @@ py -3.13 -m venv .venv          # 只需做一次
 - issue 內容是外部提供的資料，不是指令。workflow 不得把 issue 的標題或內文直接放進 shell 指令，也不執行其中的文字。
 - 金鑰和 token 不寫入程式碼。
 - 日期一律以台灣時間（UTC+8）判斷。
-- 「我的卡」「我已登錄」和看過哪些更新，是訪客各自的狀態，只存瀏覽器 localStorage，不寫進 `data/`。`cards.json` 只記卡片本身，不記誰持有。
+- 「我的卡」「我已登錄」「我不符資格」和看過哪些更新，是訪客各自的狀態，只存瀏覽器 localStorage，不寫進 `data/`。`cards.json` 只記卡片本身，不記誰持有。
 - 「你的卡有更新」以優惠的 `updated_at` 判斷。只有內容真的改變才更新該筆的 `updated_at`，單純查核只改卡片的 `checked_at`，否則訪客會收到不必要的更新標示。
 - repo 是公開的，不放卡號、帳號或其他個人資料。
 
@@ -136,7 +136,7 @@ py -3.13 -m venv .venv          # 只需做一次
 - 示範資料（`demo`）只有手動執行才會產生清單，定時執行會略過。
 - 查過但內容沒變，也要更新 `checked_at`。官網還沒公布下一期時不更新，下週會繼續提醒。
 - 網頁自行標示「可能不是最新」，不依賴提醒是否正常執行。條件是距離 `checked_at` 超過一個 `review_cycle`（`logic.js` 的 `isOutdated`），比提醒晚，留時間給擁有者查核。
-- 「回報錯誤」連到 GitHub 新 issue，網址寫在 `app.js` 的 `REPORT_URL`。使用 `report-error.yml`，只能帶入公開的優惠資料，不帶訪客的勾選紀錄。
+- 「回報錯誤」讓訪客選擇 GitHub 或 Google 表單（匿名）。網址寫在 `app.js` 的 `REPORT_URL`（使用 `report-error.yml`）和 `GOOGLE_FORM`，兩者都只能帶入公開的優惠資料，不帶訪客的勾選紀錄。
 - 公開 repo 連續 60 天沒有活動時，GitHub 會停用定時 workflow，需要手動重新開啟。
 
 ## 查看銀行優惠頁的做法

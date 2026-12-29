@@ -83,9 +83,15 @@
 >
 > 查看處理進度：https://github.com/joy40217/khah-ho-khang/issues
 
+## 網站帶入的資料
+
+網站的「回報錯誤」選 Google 表單時，會自動選好「回報錯誤」，並填入「卡片與優惠名稱」（含優惠編號）。訪客按「下一步」就會看到填好的內容。
+
+題目編號寫在 `site/app.js` 的 `GOOGLE_FORM`。刪除並重建這兩題，或換一份表單時，編號會改變，要一起更新：在表單編輯畫面選「取得預先填入的連結」，填好後複製連結，就能看到 `entry.` 開頭的編號。
+
 ## 收到回覆後
 
-表單連結放在 `README.md`、網站頁尾，以及 `.github/ISSUE_TEMPLATE/config.yml` 的 `contact_links`。換網址時三處一起改，並保留「處理速度較慢」的說明。
+表單連結放在 `README.md`、網站頁尾，`.github/ISSUE_TEMPLATE/config.yml` 的 `contact_links`，以及 `site/app.js` 的 `GOOGLE_FORM`（完整網址）。換網址時四處一起改，並保留「處理速度較慢」的說明。
 
 1. 收到回覆後，先刪掉個人資料和官網原文，再手動用對應的 issue 表單建立 issue，方便記錄。送出後留言註明「訪客透過 Google 表單提供」，並加上「Google 表單」標籤。不要自動轉。明顯是廣告或無關的內容不用建立。
 2. 之後和其他 issue 一樣，對照官網後加上「已核准」，或說明原因後關閉。

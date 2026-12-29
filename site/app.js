@@ -1,6 +1,6 @@
 import {
   SOON_DAYS, appliesToCard, attainableRate, calendarEvents, calendarFile, channelView, daysUntil, findUpdates, fullRate,
-  isNewOnly, isOutdated, isReward, markSeen, pendingGroups, promoStatus, registrationKey, registrationState, search, twDate,
+  isNewOnly, isOutdated, isReward, markSeen, pendingGroups, promoStatus, registrationKey, registrationState, search, skipKey, twDate,
 } from './logic.js';
 
 // 本機從 repo 根目錄開 /site/；部署時 data/ 會放在網站根目錄底下。
@@ -9,6 +9,12 @@ const REGISTERED_KEY = 'khah-ho-khang.registered';
 const MINE_KEY = 'khah-ho-khang.my-cards';
 const SEEN_KEY = 'khah-ho-khang.seen';
 const REPORT_URL = 'https://github.com/joy40217/khah-ho-khang/issues/new';
+// entry 編號對應 Google 表單的題目，重建題目時要一起改，取得方式見 docs/google-form.md。
+const GOOGLE_FORM = {
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLSduU6EEIW3ba7LxkwC1U5Yzy25U1veMVhl4FybulHn-yS1aBQ/viewform',
+  type: 'entry.617288867',
+  target: 'entry.272634273',
+};
 const BASE_LIMIT = 5;
 const TABS = [['pending', '待處理'], ['channel', '依通路'], ['cards', '依卡片']];
 const PERIOD = { month: '每月', quarter: '每季', statement: '每期帳單', campaign: '活動期間' };
@@ -138,13 +144,21 @@ const isMine = (promo) => myCards().some((c) => appliesToCard(promo, c));
 // ---- 優惠卡片 ----
 
 // 只帶入公開的優惠名稱和 id，不帶訪客的勾選紀錄。
-function reportLink(promo, cards) {
+function reportMenu(promo, cards) {
   // 參數名稱對應 report-error.yml 的欄位 id。
   const target = `${cards.map(cardName).join('、')}｜${promo.title}`;
   const params = new URLSearchParams({
     template: 'report-error.yml', title: `[回報錯誤] ${target}`, target, promo_id: promo.id,
   });
-  return link(`${REPORT_URL}?${params}`, '回報錯誤', promo.title);
+  const formParams = new URLSearchParams([
+    ['usp', 'pp_url'], [GOOGLE_FORM.type, '回報錯誤'], [GOOGLE_FORM.target, `${target}（編號 ${promo.id}）`],
+  ]);
+  return h('details', { class: 'report' },
+    h('summary', { 'aria-label': `回報錯誤：${promo.title}` }, '回報錯誤'),
+    h('div', { class: 'links' },
+      link(`${REPORT_URL}?${params}`, '用 GitHub 回報', promo.title),
+      link(`${GOOGLE_FORM.url}?${formParams}`, '匿名回報（Google 表單）', promo.title)),
+    h('p', { class: 'muted' }, 'GitHub 需要帳號。Google 表單不用登入，但處理較慢。'));
 }
 
 function downloadCalendar(promo, cards) {
@@ -166,6 +180,7 @@ function registrationText(promo, { state, window }) {
   switch (state) {
     case 'none': return { text: '免登錄' };
     case 'done': return { text: '已完成登錄', tone: 'done' };
+    case 'skipped': return { text: '不符資格' };
     case 'closed': return { text: '登錄已截止' };
     case 'waiting':
       return { text: `${dateText(window.opens_at)} 開放登錄・${daysText(window.opens_at).replace('剩', '還有')}`, tone: soon(window.opens_at) && 'urgent' };
@@ -191,7 +206,9 @@ function promoCard(promo, { cards, badge } = {}) {
   const outdated = shownCards.some((c) => isOutdated(c, now()));
   const note = linkNote(promo.bank);
   const checkbox = promo.registration && isMine(promo) && ['open', 'done'].includes(reg.state);
+  const canSkip = promo.registration && isMine(promo) && ['open', 'waiting', 'skipped'].includes(reg.state);
   const key = registrationKey(promo, now());
+  const missed = reg.state === 'skipped' ? '你不符合登錄資格' : '已錯過登錄';
   const limited = promo.kind === 'limited';
 
   const limits = [
@@ -215,8 +232,8 @@ function promoCard(promo, { cards, badge } = {}) {
 
     reduced && h('p', { class: 'notice' },
       attainableRate(promo, reg.state) > 0
-        ? `已錯過登錄，目前只能拿到 ${attainableRate(promo, reg.state)}%。`
-        : '已錯過登錄，拿不到這項回饋。'),
+        ? `${missed}，目前只能拿到 ${attainableRate(promo, reg.state)}%。`
+        : `${missed}，拿不到這項回饋。`),
 
     h('ul', { class: 'chips' },
       badge && h('li', { class: 'mark' }, badge),
@@ -258,13 +275,20 @@ function promoCard(promo, { cards, badge } = {}) {
           type: 'button', class: 'text-button', 'data-focus': `ics:${promo.id}`,
           'aria-label': `加入行事曆：${promo.title}`, onclick: () => downloadCalendar(promo, shownCards),
         }, '加入行事曆'),
-        reportLink(promo, shownCards)),
-      checkbox && h('label', { class: 'check' },
-        h('input', {
-          type: 'checkbox', checked: reg.state === 'done', 'data-focus': `reg:${promo.id}`,
-          'aria-label': `我已登錄：${promo.title}`,
-          onchange: (e) => setRegistered(key, e.target.checked),
-        }), '我已登錄')));
+        reportMenu(promo, shownCards)),
+      (checkbox || canSkip) && h('div', { class: 'checks' },
+        canSkip && h('label', { class: 'check' },
+          h('input', {
+            type: 'checkbox', checked: reg.state === 'skipped', 'data-focus': `skip:${promo.id}`,
+            'aria-label': `我不符資格：${promo.title}`,
+            onchange: (e) => setRegistered(skipKey(promo), e.target.checked),
+          }), '我不符資格'),
+        checkbox && h('label', { class: 'check' },
+          h('input', {
+            type: 'checkbox', checked: reg.state === 'done', 'data-focus': `reg:${promo.id}`,
+            'aria-label': `我已登錄：${promo.title}`,
+            onchange: (e) => setRegistered(key, e.target.checked),
+          }), '我已登錄'))));
 }
 
 // ---- 三種檢視 ----
@@ -299,7 +323,9 @@ function pendingPage(groups) {
       groups.open.length > 0 ? cards(groups.open) : h('p', { class: 'empty' }, '目前沒有要登錄的優惠')),
     groups.waiting.length > 0 && group(`即將開放登錄（${groups.waiting.length}）`, cards(groups.waiting)),
     groups.ending.length > 0 && group(`${SOON_DAYS} 天內結束（${groups.ending.length}）`, cards(groups.ending), '這些優惠免登錄，記得在結束前使用。'),
-    groups.done.length > 0 && group(`已登錄（${groups.done.length}）`, cards(groups.done)));
+    groups.done.length > 0 && group(`已登錄（${groups.done.length}）`, cards(groups.done)),
+    groups.skipped.length > 0 && h('section', { class: 'group' },
+      fold('skipped', `不符資格（${groups.skipped.length}）`, () => cards(groups.skipped))));
 }
 
 function channelLead(best, base, cards) {
