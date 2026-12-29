@@ -1682,5 +1682,336 @@
     "registration": null,
     "evidence": {},
     "updated_at": "2026-12-28T21:07:41+08:00"
+  },
+  {
+    "id": "sinopac-2026h2-dawho-new-member",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-debit"
+    ],
+    "tiers": null,
+    "title": "DAWHO 新會員國內消費 10%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "new",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "國內基本回饋",
+        "rate": 0.6,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "新會員加碼",
+        "rate": 9.4,
+        "cap_type": "amount",
+        "cap": 300,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "2026/7/1–12/31 成為 DAWHO 網銀會員，以前加入的不適用",
+      "每個月都看當月等級，是大戶或大戶 Plus 才有加碼",
+      "依入帳日計入當月額度，次月 6 日回饋"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "國外消費"
+    ],
+    "stacking": null,
+    "start_date": "2026-07-01",
+    "end_date": "2026-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "原0.6%無上限、9.4%部分上限300元/月"
+    },
+    "updated_at": "2026-12-29T23:56:06+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dawho-new-member",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-debit"
+    ],
+    "tiers": null,
+    "title": "DAWHO 新會員國內消費 10%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "new",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "國內基本回饋",
+        "rate": 0.6,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "新會員加碼",
+        "rate": 9.4,
+        "cap_type": "amount",
+        "cap": 300,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "2027/1/1–6/30 成為 DAWHO 網銀會員，以前加入的不適用",
+      "每個月都看當月等級，是大戶或大戶 Plus 才有加碼",
+      "依入帳日計入當月額度，次月 6 日回饋"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "國外消費"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "原0.6%無上限、9.4%部分上限300元/月"
+    },
+    "updated_at": "2026-12-29T23:56:06+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dawho-foreign-currency",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-debit"
+    ],
+    "tiers": null,
+    "title": "12 種外幣消費最高 2.5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "海外基本回饋",
+        "rate": 1.5,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "外幣加碼（最高）",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "海外"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "以美元、日圓、歐元、英鎊、港幣、加幣、瑞士法郎、瑞典克朗、新加坡幣、澳幣、紐幣或南非幣消費",
+      "從同幣別的外幣帳戶扣款，餘額至少要有消費金額的 105%",
+      "2021/9/1 起申辦的卡，並開啟多幣別功能",
+      "卡號前 6 碼為 536268"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "保費",
+      "改從新臺幣帳戶扣款的消費（沒有加碼）"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "外幣加碼現金回饋最高1%，合計最高2.5%"
+    },
+    "updated_at": "2026-12-29T23:55:13+08:00"
+  },
+  {
+    "id": "sinopac-2026-dawho-isic",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-debit"
+    ],
+    "tiers": null,
+    "title": "DAWHO × ISIC 開戶禮",
+    "source_url": null,
+    "kind": "limited",
+    "audience": "new",
+    "reward_unit": "現金",
+    "components": [],
+    "reward_text": "NT$300",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "申請 DAWHO 數位帳戶時，推薦代碼填 ISIC26 或 ISICDW",
+      "開戶當月首次登入 DAWHO APP",
+      "限居住在臺澎金馬的本國國民",
+      "依首次登入時間排序，額滿提前結束；次月起 60 個工作天內回饋"
+    ],
+    "min_spend": null,
+    "quota": "800 名",
+    "exclusions": [
+      "永豐金控及子公司員工"
+    ],
+    "stacking": "不能和其他通路、專案或活動併用，每人限一次",
+    "start_date": "2026-03-02",
+    "end_date": "2027-01-31",
+    "registration": null,
+    "evidence": {
+      "end_date": "2026年3月2日至2027年1月31日"
+    },
+    "updated_at": "2026-12-29T23:56:06+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dawho-overseas-atm",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-debit"
+    ],
+    "tiers": null,
+    "title": "海外提款免手續費",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "手續費",
+    "components": [],
+    "reward_text": "每月 3 次",
+    "is_max_rate": false,
+    "channels": [
+      "海外",
+      "旅遊"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "發卡當月直接享有；之後要在前一個月用這張卡消費滿 NT$1，並在月底前入帳",
+      "2021/9/1 起申辦的卡，並開啟多幣別功能",
+      "從同幣別的外幣帳戶扣款",
+      "先開通國際提款功能和理財密碼",
+      "每戶每月限 3 次"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "部分國外 ATM 機台另外收取的手續費",
+      "以前辦過永豐簽帳金融卡並用過發卡當月優惠的人，重新辦卡時不再享有發卡當月的 3 次"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-29T23:55:13+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dawho-exchange",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-debit"
+    ],
+    "tiers": null,
+    "title": "線上換匯減分",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "換匯",
+    "components": [],
+    "reward_text": "最高減 6 分",
+    "is_max_rate": false,
+    "channels": [
+      "海外",
+      "旅遊"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "用新臺幣在 MMA 金融交易網、行動銀行或 DAWHO APP 買外幣",
+      "歐元減 6 分、美元 3 分、港幣 0.9 分、人民幣 0.63 分、日圓 0.06 分"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-29T23:55:13+08:00"
+  },
+  {
+    "id": "sinopac-dawho-domestic-transfer",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-debit"
+    ],
+    "tiers": null,
+    "title": "跨行提款與轉帳免手續費",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "手續費",
+    "components": [],
+    "reward_text": "每月最多 30 次",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "大戶每月最多 20 次，大戶 Plus 最多 30 次",
+      "提款和轉帳合併計算",
+      "每月 16 日到次月 15 日為一期"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "繳費",
+      "跨行存款"
+    ],
+    "stacking": null,
+    "start_date": null,
+    "end_date": null,
+    "registration": null,
+    "evidence": {},
+    "updated_at": "2026-12-29T23:55:13+08:00"
   }
 ]

@@ -10,7 +10,7 @@
 - 欄位已鎖定在 `schema/promo.schema.json`（2026-12-28 使用者確認）。
 - 2026-12-28 決定不做爬蟲，改為人工維護。
 - 階段 2（人工維護工具）：檔案都已完成。`main` 的保護規則在 GitHub 設定，不在 repo 內。已完成卡片查核欄位與格式檢查、網頁標示、issue 表單、Google 表單、每週查核提醒、PR 自動檢查。
-- 階段 3（真實資料與公開）：進行中。已整理永豐保倍卡、三井 OUTLET 聯名卡。repo 已公開，網站由 `deploy.yml` 部署到 <https://joy40217.github.io/khah-ho-khang/>。
+- 階段 3（真實資料與公開）：進行中。已整理永豐保倍卡、三井 OUTLET 聯名卡、DAWHO 簽帳金融卡。repo 已公開，網站由 `deploy.yml` 部署到 <https://joy40217.github.io/khah-ho-khang/>。
 - 階段 4（試跑一季後檢討）：尚未開始。
 
 ## 指令
