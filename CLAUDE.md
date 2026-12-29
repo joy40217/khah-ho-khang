@@ -80,7 +80,7 @@ py -3.13 -m venv .venv          # 只需做一次
 
 `components` 的 `rate` 是各段相加的關係。官網寫「最高 10%（含原 1%）」要拆成 1% 和 9%，不可寫成 1% 和 10%。
 
-卡片（`data/cards.json`）：`base_rates`（國內、海外、保費）、`base_text`（無法換成百分比時）、`base_exclusions`（沒有基本回饋的通路，每項有 `channel`、`merchants`；`merchants` 空陣列＝整個通路都沒有，否則只有列出的商店沒有）、`annual_fee`、`fee_waiver`，以及查核用的欄位：
+卡片（`data/cards.json`）：`base_rates`（國內、海外、保費）、`base_text`（無法換成百分比時）、`base_exclusions`（沒有基本回饋的通路，每項有 `channel`、`merchants`；`merchants` 空陣列＝整個通路都沒有，否則只有列出的商店沒有）、`annual_fee`（正卡年費）、`supplementary_fee`（附卡年費，用文字寫；不能申辦附卡就寫「不提供附卡」，官網沒寫填 `null`）、`fee_waiver`，以及查核用的欄位：
 
 | 欄位 | 說明 |
 |---|---|

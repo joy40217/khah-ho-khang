@@ -32,10 +32,10 @@ body:
     id: basics
     attributes:
       label: 基本回饋與年費
-      description: 沒有優惠活動時的回饋，以及年費和免年費條件。
+      description: 沒有優惠活動時的回饋，以及正卡、附卡的年費和免年費條件。
       placeholder: |
         國內 1%、海外 2%
-        年費 NT$2,000，使用電子帳單免年費
+        正卡年費 NT$2,000、附卡 NT$1,000，使用電子帳單免年費
   - type: textarea
     id: promos
     attributes:

@@ -157,6 +157,7 @@ export function channelView(promos, cards, channel, registered, now) {
 
 // 記下每張卡片和每則優惠的版本，下次開啟時比對，就知道哪些有更新。
 const cardKey = (card) => `card:${card.id}`;
+// 附卡年費是後來補上的欄位，沒有放進來，否則所有訪客都會看到更新提示。
 const cardVersion = (c) => JSON.stringify([c.reward_unit, c.base_rates, c.base_text, c.base_exclusions, c.annual_fee, c.fee_waiver]);
 
 // seen 為 null 代表第一次使用，全部當作看過。
