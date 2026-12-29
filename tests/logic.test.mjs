@@ -111,6 +111,21 @@ test('待處理只列訪客勾選的卡', () => {
   assert.equal(L.pendingGroups([p], [card], new Set(), {}, at1228).open.length, 0);
 });
 
+test('不符資格：移出尚未登錄，換期後仍有效，取消後恢復', () => {
+  const now = at('2026-12-28T09:00:00');
+  const p = promo({ registration: { frequency: 'month', windows: [] }, components: [part(1), part(9, true)] });
+  const skipped = { [L.skipKey(p)]: true };
+  const groups = L.pendingGroups([p], [card], mine, skipped, now);
+  assert.deepEqual([groups.open.length, groups.done.length, groups.skipped.length], [0, 0, 1]);
+  assert.equal(L.registrationState(p, skipped, at('2026-11-28T09:00:00')).state, 'skipped');
+  assert.equal(L.channelView([p], [card], '網購', skipped, now).ranked[0].rate, 1);
+  assert.equal(L.pendingGroups([p], [card], mine, {}, now).open.length, 1);
+
+  const window = (opens_at, closes_at) => promo({ registration: { frequency: 'once', windows: [{ opens_at, closes_at }] } });
+  assert.equal(L.registrationState(window('2026-12-30', null), skipped, now).state, 'skipped');
+  assert.equal(L.registrationState(window(null, '2026-12-27'), skipped, now).state, 'closed');
+});
+
 test('超過一個更新週期沒查核才算過時', () => {
   const outdated = (review_cycle, checked_at, now) => L.isOutdated({ review_cycle, checked_at }, at(now));
   assert.equal(outdated('quarter', '2026-10-03', '2027-01-03T23:59:00'), false);

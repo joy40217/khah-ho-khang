@@ -43,18 +43,24 @@ export function registrationKey(promo, now) {
   return promo.id;
 }
 
-// state: none 免登錄 / done 已登錄 / open 可登錄 / waiting 尚未開放 / closed 已截止
+// 不符資格的勾選跟著整個活動，不會每月、每季失效。新檔期是新的 id，會重新列出。
+export const skipKey = (promo) => `skip:${promo.id}`;
+
+// state: none 免登錄 / done 已登錄 / skipped 不符資格 / open 可登錄 / waiting 尚未開放 / closed 已截止
 // window 為 null 且 state 是 open，代表官網沒寫登錄時間。
 export function registrationState(promo, registered, now) {
   const reg = promo.registration;
   if (!reg) return { state: 'none', window: null };
   if (registered[registrationKey(promo, now)]) return { state: 'done', window: null };
-  if (reg.windows.length === 0) return { state: 'open', window: null };
+  const skipped = registered[skipKey(promo)] === true;
+  if (reg.windows.length === 0) return { state: skipped ? 'skipped' : 'open', window: null };
 
   const remaining = reg.windows
     .filter((w) => !w.closes_at || now <= endMs(w.closes_at))
     .sort((a, b) => (a.opens_at ? startMs(a.opens_at) : 0) - (b.opens_at ? startMs(b.opens_at) : 0));
   if (remaining.length === 0) return { state: 'closed', window: null };
+
+  if (skipped) return { state: 'skipped', window: null };
 
   const window = remaining[0];
   const waiting = window.opens_at && now < startMs(window.opens_at);
@@ -70,10 +76,10 @@ export function fullRate(promo) {
   return sum(promo.components);
 }
 
-// 現在還拿得到的回饋率：錯過登錄時，只剩不需登錄的部分。
+// 現在還拿得到的回饋率：錯過登錄或不符資格時，只剩不需登錄的部分。
 export function attainableRate(promo, regState) {
   const full = fullRate(promo);
-  if (full === null || regState !== 'closed') return full;
+  if (full === null || !['closed', 'skipped'].includes(regState)) return full;
   if (promo.components.some((c) => c.needs_registration)) {
     return sum(promo.components.filter((c) => !c.needs_registration));
   }
@@ -106,6 +112,7 @@ export function pendingGroups(promos, cards, mine, registered, now) {
       .filter(({ promo }) => isReward(promo) && promo.end_date && daysUntil(promo.end_date, now) <= SOON_DAYS)
       .sort(byKey(endsAt)),
     done: inState('done').sort(byKey(endsAt)),
+    skipped: inState('skipped').sort(byKey(endsAt)),
   };
 }
 
