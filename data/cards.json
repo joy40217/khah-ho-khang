@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T03:39:52+08:00",
+  "updated_at": "2026-12-30T04:45:11+08:00",
   "banks": [
     {
       "id": "sinopac",
@@ -88,6 +88,27 @@
       ],
       "annual_fee": 3000,
       "fee_waiver": "首年免。之後符合一項即可：電子或行動帳單並取消紙本；年刷 12 次，或滿 NT$150,000",
+      "review_urls": [],
+      "review_cycle": "half",
+      "checked_at": "2026-12-30"
+    },
+    {
+      "id": "sinopac-dual-currency",
+      "bank": "sinopac",
+      "name": "幣倍卡",
+      "reward_unit": "現金",
+      "base_rates": {
+        "domestic": 1,
+        "overseas": 2,
+        "insurance": 1.2
+      },
+      "base_text": "國內 1%、國外 2%、保費 1.2% 現金，無上限；國外消費須由永豐外幣帳戶自動扣繳，回饋存入外幣帳戶（美元、日圓或歐元）",
+      "base_exclusions": [
+        { "channel": "超商", "merchants": [] },
+        { "channel": "量販", "merchants": ["全聯", "大全聯"] }
+      ],
+      "annual_fee": 3000,
+      "fee_waiver": "首年免。之後符合一項即可：電子或行動帳單並取消紙本；年刷 12 次，或滿 NT$36,000",
       "review_urls": [],
       "review_cycle": "half",
       "checked_at": "2026-12-30"
