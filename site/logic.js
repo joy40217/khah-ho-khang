@@ -89,10 +89,14 @@ export function attainableRate(promo, regState) {
 export const appliesToCard = (promo, card) => promo.cards.includes(card.id);
 
 // 新戶和新卡優惠：不列入待處理和通路比較，在卡片頁和搜尋結果收合顯示。
-export const isNewOnly = (promo) => promo.audience === 'new';
+// 帳戶活動例外：持卡人也可能是帳戶新戶，照一般優惠處理。
+export const isNewOnly = (promo) => promo.audience === 'new' && !isAccount(promo);
 
 // 卡片禮遇和限量活動不參與回饋比較，在卡片頁和搜尋結果收合顯示。
 export const isReward = (promo) => promo.kind === 'reward';
+
+// 有銀行帳戶就能參加，不必持有卡片。
+export const isAccount = (promo) => promo.kind === 'account';
 
 const byKey = (key) => (a, b) => key(a) - key(b);
 
@@ -127,7 +131,14 @@ export function channelView(promos, cards, channel, registered, now) {
     });
   const kind = BASE_KIND[channel] ?? 'domestic';
   const base = cards
-    .map((card) => ({ card, rate: card.base_rates[kind], text: card.base_text ?? null }))
+    .map((card) => {
+      const exclusion = card.base_exclusions?.find((e) => e.channel === channel);
+      const excluded = exclusion !== undefined && exclusion.merchants.length === 0;
+      return {
+        card, excluded, exceptions: exclusion?.merchants ?? [],
+        rate: excluded ? 0 : card.base_rates[kind], text: card.base_text ?? null,
+      };
+    })
     .sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1));
 
   return {
@@ -146,7 +157,7 @@ export function channelView(promos, cards, channel, registered, now) {
 
 // 記下每張卡片和每則優惠的版本，下次開啟時比對，就知道哪些有更新。
 const cardKey = (card) => `card:${card.id}`;
-const cardVersion = (c) => JSON.stringify([c.reward_unit, c.base_rates, c.base_text, c.annual_fee, c.fee_waiver]);
+const cardVersion = (c) => JSON.stringify([c.reward_unit, c.base_rates, c.base_text, c.base_exclusions, c.annual_fee, c.fee_waiver]);
 
 // seen 為 null 代表第一次使用，全部當作看過。
 // 已結束和限新戶的優惠不提醒。

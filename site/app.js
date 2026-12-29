@@ -1,6 +1,6 @@
 import {
   SOON_DAYS, appliesToCard, attainableRate, calendarEvents, calendarFile, channelView, daysUntil, findUpdates, fullRate,
-  isNewOnly, isOutdated, isReward, markSeen, pendingGroups, promoStatus, registrationKey, registrationState, search, skipKey, twDate,
+  isAccount, isNewOnly, isOutdated, isReward, markSeen, pendingGroups, promoStatus, registrationKey, registrationState, search, skipKey, twDate,
 } from './logic.js';
 
 // 本機從 repo 根目錄開 /site/；部署時 data/ 會放在網站根目錄底下。
@@ -18,7 +18,7 @@ const GOOGLE_FORM = {
 const BASE_LIMIT = 5;
 const TABS = [['pending', '待處理'], ['channel', '依通路'], ['cards', '依卡片']];
 const PERIOD = { month: '每月', quarter: '每季', statement: '每期帳單', campaign: '活動期間' };
-const KIND = { perk: '卡片禮遇', limited: '限量活動' };
+const KIND = { perk: '卡片禮遇', limited: '限量活動', account: '帳戶活動' };
 const FREQUENCY = { month: '每月登錄', quarter: '每季登錄' };
 
 const app = document.getElementById('app');
@@ -209,7 +209,7 @@ function promoCard(promo, { cards, badge } = {}) {
   const canSkip = promo.registration && isMine(promo) && ['open', 'waiting', 'skipped'].includes(reg.state);
   const key = registrationKey(promo, now());
   const missed = reg.state === 'skipped' ? '你不符合登錄資格' : '已錯過登錄';
-  const limited = promo.kind === 'limited';
+  const showQuota = promo.kind === 'limited' || isAccount(promo);
 
   const limits = [
     ...promo.regions,
@@ -240,10 +240,10 @@ function promoCard(promo, { cards, badge } = {}) {
       outdated && h('li', { class: 'warn' }, '可能不是最新'),
       upcoming && h('li', { class: 'mark' }, `${dateText(promo.start_date)} 開始`),
       KIND[promo.kind] && h('li', { class: 'mark' }, KIND[promo.kind]),
-      isNewOnly(promo) && h('li', { class: 'mark' }, '限新戶或新卡'),
+      promo.audience === 'new' && h('li', { class: 'mark' }, isAccount(promo) ? '限帳戶新戶' : '限新戶或新卡'),
       promo.audience === 'payroll' && h('li', { class: 'mark' }, '限薪轉戶'),
       h('li', {}, periodText(promo)),
-      promo.channels.map((c) => h('li', {}, c)),
+      !isAccount(promo) && promo.channels.map((c) => h('li', {}, c)),
       limits.map((c) => h('li', {}, c)),
       promo.tiers?.map((t) => h('li', {}, `限${t}`))),
 
@@ -251,15 +251,15 @@ function promoCard(promo, { cards, badge } = {}) {
       ['指定商店', promo.merchants.join('、')],
       ['條件', promo.requirements.join('、')],
       ['最低消費', promo.min_spend !== null && money(promo.min_spend)],
-      ['名額', limited && promo.quota],
+      ['名額', showQuota && promo.quota],
     ]),
 
-    (promo.exclusions.length > 0 || promo.stacking || (promo.quota && !limited)) && h('details', {},
+    (promo.exclusions.length > 0 || promo.stacking || (promo.quota && !showQuota)) && h('details', {},
       h('summary', {}, '排除項目與其他限制'),
       facts([
         ['不適用', promo.exclusions.join('、')],
         ['疊加', promo.stacking],
-        ['回饋名額', !limited && promo.quota],
+        ['回饋名額', !showQuota && promo.quota],
       ])),
 
     note && h('p', { class: 'muted' }, note),
@@ -343,7 +343,8 @@ function channelLead(best, base, cards) {
     ].filter(Boolean);
     return `「${ui.channel}」目前最高是 ${cardName(card)}，${best.rate}%${notes.length ? `（${notes.join('、')}）` : ''}。`;
   }
-  if (base?.rate) return `「${ui.channel}」目前以 ${cardName(base.card)} 的基本回饋 ${base.rate}% 最高。`;
+  if (base?.rate) return `「${ui.channel}」目前以 ${cardName(base.card)} 的基本回饋 ${base.rate}% 最高${base.exceptions.length ? `（${base.exceptions.join('、')}沒有回饋）` : ''}。`;
+  if (base?.excluded) return `「${ui.channel}」目前沒有可以比較的回饋率，列出的卡片也沒有基本回饋。`;
   return `「${ui.channel}」目前沒有可以比較的回饋率。`;
 }
 
@@ -369,10 +370,15 @@ function channelPage() {
       show(view.ranked, true)),
     view.unranked.length > 0 && group('無法直接比較', show(view.unranked), '哩程或滿額禮，沒有換算成回饋率。'),
     view.upcoming.length > 0 && group('即將開始', show(view.upcoming)),
-    group('沒有優惠時的基本回饋', h('ul', { class: 'base-list' }, view.base.slice(0, BASE_LIMIT).map(({ card, rate, text }) =>
-      h('li', {}, h('span', {}, cardName(card)),
-        h('span', {}, rate === null ? text ?? '未載明' : `${rate}% ${card.reward_unit}`)))),
+    group('沒有優惠時的基本回饋', h('ul', { class: 'base-list' }, view.base.slice(0, BASE_LIMIT).map((item) =>
+      h('li', {}, h('span', {}, cardName(item.card)), h('span', {}, baseRateText(item))))),
     view.base.length > BASE_LIMIT && `只列出最高的 ${BASE_LIMIT} 張。`));
+}
+
+function baseRateText({ card, rate, text, excluded, exceptions }) {
+  if (excluded) return '沒有回饋';
+  const base = rate === null ? text ?? '未載明' : `${rate}% ${card.reward_unit}`;
+  return exceptions.length > 0 ? `${base}（${exceptions.join('、')}沒有回饋）` : base;
 }
 
 function baseText(card) {
@@ -398,7 +404,8 @@ function fold(key, label, content) {
   open && h('div', { class: 'group' }, content()));
 }
 
-// 消費回饋直接列出，禮遇、限量活動、新戶與新卡優惠依序收合在後面。
+// 消費回饋直接列出，禮遇、限量活動、帳戶活動、新戶與新卡優惠依序收合在後面。
+// 帳戶活動不必持有卡片，就算限新戶也放在自己那一區。
 function promoList(promos, options, key) {
   const forNew = promos.filter(isNewOnly);
   const cards = (items) => items.map((p) => promoCard(p, options));
@@ -430,6 +437,8 @@ function cardItem(card) {
     fold(card.id, `${promos.length} 則優惠與卡片資料`, () => [
       facts([
         ['基本回饋', baseText(card)],
+        ['沒有基本回饋', card.base_exclusions
+          ?.map((e) => (e.merchants.length > 0 ? e.merchants.join('、') : e.channel)).join('、')],
         ['年費', card.annual_fee === null ? '未載明' : money(card.annual_fee)],
         ['免年費', card.fee_waiver ?? '未載明'],
       ]),

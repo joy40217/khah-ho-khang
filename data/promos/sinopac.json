@@ -158,7 +158,8 @@
     "bank": "sinopac",
     "cards": [
       "sinopac-insurance",
-      "sinopac-mitsui-outlet"
+      "sinopac-mitsui-outlet",
+      "sinopac-dawho-credit"
     ],
     "tiers": null,
     "title": "薪轉新戶行動支付加碼",
@@ -360,7 +361,8 @@
     "bank": "sinopac",
     "cards": [
       "sinopac-insurance",
-      "sinopac-mitsui-outlet"
+      "sinopac-mitsui-outlet",
+      "sinopac-dawho-credit"
     ],
     "tiers": null,
     "title": "薪轉新戶行動支付加碼",
@@ -408,7 +410,8 @@
     "bank": "sinopac",
     "cards": [
       "sinopac-insurance",
-      "sinopac-mitsui-outlet"
+      "sinopac-mitsui-outlet",
+      "sinopac-dawho-credit"
     ],
     "tiers": null,
     "title": "薪轉戶刷卡抽刷卡金",
@@ -2022,5 +2025,504 @@
       "start_date": "適用期間：2027年1月1日至2027年6月30日"
     },
     "updated_at": "2026-12-30T01:27:31+08:00"
+  },
+  {
+    "id": "sinopac-2026-dawho-first-login",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-insurance",
+      "sinopac-mitsui-outlet",
+      "sinopac-dawho-debit",
+      "sinopac-dawho-credit"
+    ],
+    "tiers": null,
+    "title": "DAWHO 新朋友首登禮",
+    "source_url": null,
+    "kind": "account",
+    "audience": "new",
+    "reward_unit": "現金",
+    "components": [],
+    "reward_text": "NT$500",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "需有 DAWHO 帳戶，不必持有此卡",
+      "第一次登入 DAWHO APP，並到活動頁登錄",
+      "限從未登入過 DAWHO APP 的本國國民",
+      "依首次登入時間排序，額滿提前結束；額滿後 60 個工作天內回饋到 DAWHO 帳戶"
+    ],
+    "min_spend": null,
+    "quota": "2,800 名",
+    "exclusions": [
+      "永豐銀行員工"
+    ],
+    "stacking": "不能和其他 DAWHO APP 首次登入活動併用，每人限一次",
+    "start_date": "2026-07-01",
+    "end_date": "2027-01-31",
+    "registration": {
+      "frequency": "once",
+      "windows": [
+        {
+          "opens_at": null,
+          "closes_at": "2027-01-31"
+        }
+      ],
+      "quota": null,
+      "method": "DAWHO 活動頁",
+      "url": null
+    },
+    "evidence": {
+      "quota": "共2,800名",
+      "end_date": "2026年7月1日至2027年1月31日"
+    },
+    "updated_at": "2026-12-30T02:40:27+08:00"
+  },
+  {
+    "id": "sinopac-2026q4-dawho-ootoya",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-credit"
+    ],
+    "tiers": null,
+    "title": "刷卡抽大戶屋餐券",
+    "source_url": null,
+    "kind": "limited",
+    "audience": "existing",
+    "reward_unit": "餐券",
+    "components": [],
+    "reward_text": "抽最高 NT$8,000 餐券",
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "每累計滿 NT$8,000 有一次抽獎機會",
+      "登錄前後的消費都算；7/24–9/30 登錄過的不用再登錄",
+      "要有享聚卡 APP 會員，登錄時填邀請碼",
+      "2027 年 2 月底前公布得獎名單"
+    ],
+    "min_spend": 8000,
+    "quota": "705 名（8,000 元 5 名、800 元 100 名、300 元 600 名）",
+    "exclusions": [],
+    "stacking": "每人限中獎一次",
+    "start_date": "2026-10-01",
+    "end_date": "2026-12-31",
+    "registration": {
+      "frequency": "once",
+      "windows": [
+        {
+          "opens_at": null,
+          "closes_at": "2026-12-31"
+        }
+      ],
+      "quota": null,
+      "method": "DAWHO 活動頁",
+      "url": null
+    },
+    "evidence": {
+      "min_spend": "滿新臺幣8,000元，即可獲1次抽獎機會"
+    },
+    "updated_at": "2026-12-30T02:40:27+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dawho-credit-newcard-mobile",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-credit"
+    ],
+    "tiers": null,
+    "title": "新戶指定行動支付最高 20%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "new",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "新戶刷卡金",
+        "rate": 20,
+        "cap_type": "amount",
+        "cap": 500,
+        "cap_period": "campaign",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "行動支付"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [
+      "LINE Pay",
+      "Apple Pay",
+      "Google Pay",
+      "Samsung Pay",
+      "全支付",
+      "55688 APP",
+      "Mitsui Shopping Park Pay"
+    ],
+    "requirements": [
+      "從未持有永豐信用卡，或已停卡滿 6 個月",
+      "申請期間至 2027/6/30，2027/7/15 前核卡",
+      "核卡後 30 日內消費，且核卡後 60 日內請款",
+      "依請款時間排序，額滿提前結束"
+    ],
+    "min_spend": null,
+    "quota": "卡片頁寫 6,500 名，辦卡活動頁寫 13,000 名",
+    "exclusions": [
+      "外送平台內建的 LINE Pay 結帳"
+    ],
+    "stacking": "不能和永豐其他新戶活動重複領取",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "最高20%刷卡金回饋(回饋上限500元)",
+      "quota": "DAWHO現金回饋卡6,500戶"
+    },
+    "updated_at": "2026-12-30T02:40:27+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dawho-credit-plus-domestic",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-credit"
+    ],
+    "tiers": null,
+    "title": "大戶 Plus 國內消費 5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "國內基本回饋",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "大戶 Plus 加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 1000,
+        "cap_period": "statement",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "當月等級是大戶 Plus：前一個月平均財富滿 NT$1,000,000，並單筆換匯滿 NT$5,000 或成交一筆台股",
+      "用本人的 DAWHO 數位帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本，兩項都要完成",
+      "加碼上限由國內和國外消費共用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "全聯、大全聯、便利商店，包含線上購物、外送和行動支付",
+      "分期交易",
+      "保費（沒有加碼）"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "大戶Plus等級加碼4%，回饋上限NT$1,000/月帳單週期"
+    },
+    "updated_at": "2026-12-30T02:40:27+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dawho-credit-plus-overseas",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-credit"
+    ],
+    "tiers": null,
+    "title": "大戶 Plus 國外消費 6%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "國外基本回饋",
+        "rate": 2,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "大戶 Plus 加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 1000,
+        "cap_period": "statement",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "海外"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "當月等級是大戶 Plus：前一個月平均財富滿 NT$1,000,000，並單筆換匯滿 NT$5,000 或成交一筆台股",
+      "用本人的 DAWHO 數位帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本，兩項都要完成",
+      "商店在國外且以外幣計價才算國外消費",
+      "加碼上限由國內和國外消費共用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "全聯、大全聯、便利商店，包含線上購物、外送和行動支付",
+      "分期交易",
+      "保費（沒有加碼）",
+      "在國外或國外網站刷新臺幣"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "大戶Plus等級加碼4%，回饋上限NT$1,000/月帳單週期"
+    },
+    "updated_at": "2026-12-30T02:40:27+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dawho-credit-dahu-domestic",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-credit"
+    ],
+    "tiers": null,
+    "title": "大戶國內消費 3.5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "國內基本回饋",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "大戶加碼",
+        "rate": 2.5,
+        "cap_type": "amount",
+        "cap": 400,
+        "cap_period": "statement",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "當月等級是大戶：前一個月平均財富滿 NT$300,000，或單筆換匯滿 NT$5,000 等，符合一項即可；新開戶到次月底前也算大戶",
+      "用本人的 DAWHO 數位帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本，兩項都要完成",
+      "加碼上限由國內和國外消費共用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "全聯、大全聯、便利商店，包含線上購物、外送和行動支付",
+      "分期交易",
+      "保費（沒有加碼）"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "大戶等級加碼2.5%，回饋上限NT$400/月帳單週期"
+    },
+    "updated_at": "2026-12-30T02:40:27+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dawho-credit-dahu-overseas",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-credit"
+    ],
+    "tiers": null,
+    "title": "大戶國外消費 4.5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "國外基本回饋",
+        "rate": 2,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "大戶加碼",
+        "rate": 2.5,
+        "cap_type": "amount",
+        "cap": 400,
+        "cap_period": "statement",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "海外"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "當月等級是大戶：前一個月平均財富滿 NT$300,000，或單筆換匯滿 NT$5,000 等，符合一項即可；新開戶到次月底前也算大戶",
+      "用本人的 DAWHO 數位帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本，兩項都要完成",
+      "商店在國外且以外幣計價才算國外消費",
+      "加碼上限由國內和國外消費共用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "全聯、大全聯、便利商店，包含線上購物、外送和行動支付",
+      "分期交易",
+      "保費（沒有加碼）",
+      "在國外或國外網站刷新臺幣"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "大戶等級加碼2.5%，回饋上限NT$400/月帳單週期"
+    },
+    "updated_at": "2026-12-30T02:40:27+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dawho-credit-plus-easycard",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-credit"
+    ],
+    "tiers": null,
+    "title": "大戶 Plus 悠遊卡自動加值 5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "自動加值回饋",
+        "rate": 5,
+        "cap_type": "amount",
+        "cap": 500,
+        "cap_period": "statement",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "交通"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "當月等級是大戶 Plus：前一個月平均財富滿 NT$1,000,000，並單筆換匯滿 NT$5,000 或成交一筆台股",
+      "用本人的 DAWHO 數位帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本，兩項都要完成",
+      "限有悠遊卡功能的卡片"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": "不再另計基本回饋和加碼",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "大戶Plus等級回饋5%，回饋上限NT$500/月帳單週期"
+    },
+    "updated_at": "2026-12-30T02:40:27+08:00"
+  },
+  {
+    "id": "sinopac-2027h1-dawho-credit-dahu-easycard",
+    "bank": "sinopac",
+    "cards": [
+      "sinopac-dawho-credit"
+    ],
+    "tiers": null,
+    "title": "大戶悠遊卡自動加值 3%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "現金",
+    "components": [
+      {
+        "label": "自動加值回饋",
+        "rate": 3,
+        "cap_type": "amount",
+        "cap": 100,
+        "cap_period": "statement",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "交通"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "當月等級是大戶：前一個月平均財富滿 NT$300,000，或單筆換匯滿 NT$5,000 等，符合一項即可；新開戶到次月底前也算大戶",
+      "用本人的 DAWHO 數位帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本，兩項都要完成",
+      "限有悠遊卡功能的卡片"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": "不再另計基本回饋和加碼",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "大戶等級回饋3%，回饋上限NT$100/月帳單週期"
+    },
+    "updated_at": "2026-12-30T02:40:27+08:00"
   }
 ]

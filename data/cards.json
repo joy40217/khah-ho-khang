@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T23:56:06+08:00",
+  "updated_at": "2026-12-30T02:40:27+08:00",
   "banks": [
     {
       "id": "sinopac",
@@ -19,6 +19,10 @@
         "insurance": 1.2
       },
       "base_text": "保費 1.2% 現金；一般消費 NT$30 得 1 點紅利",
+      "base_exclusions": [
+        { "channel": "超商", "merchants": [] },
+        { "channel": "量販", "merchants": ["全聯", "大全聯"] }
+      ],
       "annual_fee": 3000,
       "fee_waiver": "首年免。之後符合一項即可：電子帳單並取消紙本；代繳保費一次（年費說明只列指定壽險）；年刷 12 次，或滿 NT$36,000（白金 12,000、Visa 御璽 150,000）。白金卡年費 NT$1,500",
       "review_urls": [],
@@ -36,6 +40,10 @@
         "insurance": null
       },
       "base_text": "館外 0.3% 豐點；三井 OUTLET 館內 0.5%，每期帳單累計滿 NT$30,000 為 1%（1 豐點＝NT$1）",
+      "base_exclusions": [
+        { "channel": "超商", "merchants": [] },
+        { "channel": "量販", "merchants": ["全聯", "大全聯"] }
+      ],
       "annual_fee": 3000,
       "fee_waiver": "首年免。之後符合一項即可：電子帳單並取消紙本；Mastercard 鈦金商務卡、JCB 晶緻卡年刷 12 次或滿 NT$36,000（Visa 御璽卡的消費條件官網未載明）",
       "review_urls": [],
@@ -53,11 +61,36 @@
         "insurance": 1.1
       },
       "base_text": "國內 0.6%、海外 1.5%（限外幣交易）、保費 1.1% 現金，無上限",
+      "base_exclusions": [
+        { "channel": "超商", "merchants": [] },
+        { "channel": "量販", "merchants": ["全聯", "大全聯"] }
+      ],
       "annual_fee": 0,
       "fee_waiver": "終身免年費",
       "review_urls": [],
       "review_cycle": "half",
       "checked_at": "2026-12-29"
+    },
+    {
+      "id": "sinopac-dawho-credit",
+      "bank": "sinopac",
+      "name": "DAWHO 現金回饋信用卡",
+      "reward_unit": "現金",
+      "base_rates": {
+        "domestic": 1,
+        "overseas": 2,
+        "insurance": null
+      },
+      "base_text": "國內 1%、國外 2%（限外幣交易）現金，無上限",
+      "base_exclusions": [
+        { "channel": "超商", "merchants": [] },
+        { "channel": "量販", "merchants": ["全聯", "大全聯"] }
+      ],
+      "annual_fee": 3000,
+      "fee_waiver": "首年免。之後符合一項即可：電子或行動帳單並取消紙本；年刷 12 次，或滿 NT$150,000",
+      "review_urls": [],
+      "review_cycle": "half",
+      "checked_at": "2026-12-30"
     }
   ]
 }

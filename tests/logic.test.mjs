@@ -81,6 +81,14 @@ test('哩程等無法換算的回饋不參與排序', () => {
   assert.deepEqual(view.upcoming.map((m) => m.promo.id), ['later']);
 });
 
+test('沒有基本回饋的通路不參與基本回饋排名', () => {
+  const excluded = { ...card, id: 'c2', base_rates: { ...card.base_rates, domestic: 3 },
+    base_exclusions: [{ channel: '超商', merchants: [] }, { channel: '量販', merchants: ['全聯'] }] };
+  const base = (channel) => L.channelView([], [excluded, card], channel, {}, at('2026-12-28T09:00:00')).base;
+  assert.deepEqual(base('超商').map((b) => [b.card.id, b.rate]), [['c1', 1], ['c2', 0]]);
+  assert.deepEqual(base('量販').map((b) => [b.card.id, b.rate, b.exceptions]), [['c2', 3, ['全聯']], ['c1', 1, []]]);
+});
+
 test('新戶與新卡優惠：卡片頁和搜尋看得到，待處理和通路比較不列', () => {
   const p = promo({ audience: 'new', title: '首刷禮', merchants: [], regions: [], payment_methods: [] });
   const now = at('2026-12-28T09:00:00');
@@ -92,16 +100,18 @@ test('新戶與新卡優惠：卡片頁和搜尋看得到，待處理和通路�
   assert.equal(view.ranked.length + view.unranked.length + view.upcoming.length, 0);
 });
 
-test('禮遇和限量活動：不列入通路比較，要登錄的才列入待處理', () => {
+test('禮遇、限量活動和帳戶活動：不列入通路比較，要登錄的才列入待處理', () => {
   const now = at('2026-12-28T09:00:00');
   const registration = { frequency: 'once', windows: [] };
-  for (const kind of ['perk', 'limited']) {
+  for (const kind of ['perk', 'limited', 'account']) {
     const view = L.channelView([promo({ kind, components: [part(5)] })], [card], '網購', {}, now);
     assert.equal(view.ranked.length + view.unranked.length + view.upcoming.length, 0);
     assert.equal(Object.values(L.pendingGroups([promo({ kind })], [card], mine, {}, now)).flat().length, 0);
     assert.equal(L.pendingGroups([promo({ kind, registration })], [card], mine, {}, now).open.length, 1);
   }
   assert.equal(L.pendingGroups([promo()], [card], mine, {}, now).ending.length, 1);
+  const account = promo({ kind: 'account', audience: 'new', registration });
+  assert.equal(L.pendingGroups([account], [card], mine, {}, now).open.length, 1);
 });
 
 test('待處理只列訪客勾選的卡', () => {

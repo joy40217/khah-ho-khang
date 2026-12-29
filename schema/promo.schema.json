@@ -87,7 +87,7 @@
           "description": "只有銀行限制連結（cards.json 的 link_note 有值）時才填 null，測試會檢查。",
           "anyOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }]
         },
-        "kind": { "description": "消費回饋／卡片禮遇／限量活動。", "enum": ["reward", "perk", "limited"] },
+        "kind": { "description": "消費回饋／卡片禮遇／限量活動／帳戶活動。", "enum": ["reward", "perk", "limited", "account"] },
         "audience": { "enum": ["existing", "new", "payroll"] },
         "reward_unit": { "$ref": "#/$defs/text" },
         "components": { "type": "array", "items": { "$ref": "#/$defs/component" } },

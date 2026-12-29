@@ -10,7 +10,7 @@
 - 欄位已鎖定在 `schema/promo.schema.json`（2026-12-28 使用者確認）。
 - 2026-12-28 決定不做爬蟲，改為人工維護。
 - 階段 2（人工維護工具）：檔案都已完成。`main` 的保護規則在 GitHub 設定，不在 repo 內。已完成卡片查核欄位與格式檢查、網頁標示、issue 表單、Google 表單、每週查核提醒、PR 自動檢查。
-- 階段 3（真實資料與公開）：進行中。已整理永豐保倍卡、三井 OUTLET 聯名卡、DAWHO 簽帳金融卡。repo 已公開，網站由 `deploy.yml` 部署到 <https://joy40217.github.io/khah-ho-khang/>。
+- 階段 3（真實資料與公開）：進行中。已整理永豐保倍卡、三井 OUTLET 聯名卡、DAWHO 簽帳金融卡、DAWHO 信用卡。repo 已公開，網站由 `deploy.yml` 部署到 <https://joy40217.github.io/khah-ho-khang/>。
 - 階段 4（試跑一季後檢討）：尚未開始。
 
 ## 指令
@@ -32,7 +32,7 @@ py -3.13 -m venv .venv          # 只需做一次
 - `site/`：純靜態 HTML/JS，沒有建置步驟。`logic.js` 是不碰畫面的判斷邏輯，`app.js` 負責畫面。`manifest.webmanifest`、`icons/` 和 `sw.js` 讓網站可以加到手機主畫面並離線開啟；`sw.js` 一律先抓最新內容，連不上網路才用快取。
 - `data/cards.json`：卡片清單。`data/channels.json`：通路固定詞彙。`data/promos/<bank>.json`：各銀行優惠。
 - `schema/cards.schema.json`：銀行與卡片的檢查規則。
-- `schema/promo.schema.json`：優惠資料的檢查規則。通路詞彙和 `channels.json` 各有一份，要一起改，測試會比對。
+- `schema/promo.schema.json`：優惠資料的檢查規則。通路詞彙在兩份 schema 和 `channels.json` 各有一份，要一起改，測試會比對。
 - `.github/ISSUE_TEMPLATE/`：三份 issue 表單。欄位 `id` 不要隨意改名，`app.js` 的「回報錯誤」會用 `report-error.yml` 的 `id` 帶入資料，測試會檢查。
 - `docs/google-form.md`：Google 表單的設定、題目和說明，與 issue 表單一起改。
 - `scripts/review_due.py`：算出該查核的卡片，產生提醒內文。`scripts/review_reminder.sh` 負責開或更新 issue，由 `.github/workflows/review-reminder.yml` 執行。
@@ -63,7 +63,7 @@ py -3.13 -m venv .venv          # 只需做一次
 | `id` | 銀行代碼＋活動代碼。新檔期用新的 id |
 | `bank`、`cards`、`tiers` | 銀行、適用卡片 id、適用卡等（`null`＝未區分） |
 | `title`、`source_url` | 自己改寫的標題、官網連結（只有銀行限制連結時才填 `null`） |
-| `kind` | 優惠類型：`reward` 消費回饋（含折扣、分期、滿額禮）／`perk` 卡片禮遇（持卡可用的服務或優惠價，例如停車、住宿）／`limited` 限量活動（限量贈品、抽獎） |
+| `kind` | 優惠類型：`reward` 消費回饋（含折扣、分期、滿額禮）／`perk` 卡片禮遇（持卡可用的服務或優惠價，例如停車、住宿）／`limited` 限量活動（限量贈品、抽獎）／`account` 帳戶活動（有銀行帳戶就能參加，不必持有卡片） |
 | `audience` | `existing` 既有卡友／`new` 新戶或新卡（實際條件寫在 `requirements`）／`payroll` 薪轉戶 |
 | `reward_unit` | 回饋單位，例如現金、LINE POINTS、哩程 |
 | `components[]` | 回饋組成。每段有 `label`、`rate`、`cap_type`（`amount`／`none`／`unknown`）、`cap`、`cap_period`（`month`／`quarter`／`statement`／`campaign`）、`needs_registration` |
@@ -79,7 +79,7 @@ py -3.13 -m venv .venv          # 只需做一次
 
 `components` 的 `rate` 是各段相加的關係。官網寫「最高 10%（含原 1%）」要拆成 1% 和 9%，不可寫成 1% 和 10%。
 
-卡片（`data/cards.json`）：`base_rates`（國內、海外、保費）、`base_text`（無法換成百分比時）、`annual_fee`、`fee_waiver`，以及查核用的欄位：
+卡片（`data/cards.json`）：`base_rates`（國內、海外、保費）、`base_text`（無法換成百分比時）、`base_exclusions`（沒有基本回饋的通路，每項有 `channel`、`merchants`；`merchants` 空陣列＝整個通路都沒有，否則只有列出的商店沒有）、`annual_fee`、`fee_waiver`，以及查核用的欄位：
 
 | 欄位 | 說明 |
 |---|---|
@@ -91,13 +91,13 @@ py -3.13 -m venv .venv          # 只需做一次
 
 新戶與新卡優惠在「依卡片」和搜尋結果收合顯示，不依訪客勾選的卡片自動隱藏；「待處理」和「依通路」不列。
 
-卡片禮遇和限量活動在「依卡片」和搜尋結果各自收合成一區，不列入「依通路」。只有需要登錄的才列入「待處理」。
+卡片禮遇、限量活動和帳戶活動在「依卡片」和搜尋結果各自收合成一區，不列入「依通路」。只有需要登錄的才列入「待處理」。帳戶活動就算限新戶，也放在自己那一區並列入「待處理」，因為持卡人可能還沒開過這個帳戶；不符合的人可以勾「我不符資格」移開。
 
 內容完全相同的優惠共用一筆，用 `cards` 列出適用卡片；贈品、門檻或期間有任何不同就各自獨立。
 
 優惠檔裡的順序照官網頁面由上到下（分頁由左到右）排列，審核時才容易對照。同一家銀行有多張卡時，依收錄先後一張接一張排，共用的優惠留在第一張卡的位置。PR 說明依同樣順序附上對照表，列出期間、回饋、上限、門檻、名額和登錄。
 
-限量贈品依館別和檔期分開，一檔一筆，只列還沒結束的檔期。商場 APP 會員的抽獎和扣點活動、不需持有該卡的優惠不收錄。國際組織（例如 JCB）自己辦、各銀行都適用的活動，之後另外規劃，先不收錄。
+限量贈品依館別和檔期分開，一檔一筆，只列還沒結束的檔期。商場 APP 會員的抽獎和扣點活動不收錄。不需持有該卡的優惠，只有出現在卡片介紹頁時才收錄，類型填 `account`，`cards` 列出該銀行所有可能用到這個帳戶的卡片，並在 `requirements` 寫明需要哪個帳戶、不必持有此卡。國際組織（例如 JCB）自己辦、各銀行都適用的活動，之後另外規劃，先不收錄。
 
 ## 人工維護
 
