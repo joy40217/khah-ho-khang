@@ -1997,7 +1997,7 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
-      "大戶每月最多 20 次，大戶 Plus 最多 30 次",
+      "大大每月最多 5 次，大戶最多 20 次，大戶 Plus 最多 30 次",
       "提款和轉帳合併計算",
       "每月 16 日到次月 15 日為一期"
     ],
@@ -2008,10 +2008,13 @@
       "跨行存款"
     ],
     "stacking": null,
-    "start_date": null,
-    "end_date": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
     "registration": null,
-    "evidence": {},
-    "updated_at": "2026-12-29T23:55:13+08:00"
+    "evidence": {
+      "requirements": "大大5次、大戶20次、大戶Plus30次",
+      "start_date": "優惠期間2027年1月1日至6月30日"
+    },
+    "updated_at": "2026-12-30T01:19:33+08:00"
   }
 ]
