@@ -81,12 +81,13 @@ function setRegistered(key, value) {
 const loadMine = (fallback = []) =>
   new Set(load(MINE_KEY, fallback).filter((id) => db.cards.some((c) => c.id === id)));
 
-function setMine(id, value, acknowledgeNewCard = false) {
+function setMine(id, value) {
   mine = loadMine([...mine]);
   if (value) mine.add(id);
   else mine.delete(id);
   save(MINE_KEY, [...mine]);
-  if (value && acknowledgeNewCard) rememberSeen(currentUpdates());
+  // 勾選過就算看過，之後取消勾選也不會再提示新收錄。
+  if (value) rememberSeen(currentUpdates());
   render();
 }
 
@@ -313,7 +314,7 @@ function newCardsBox({ newCards }) {
     h('label', { class: 'check' },
       h('input', {
         type: 'checkbox', checked: false, 'data-focus': `new-mine:${c.id}`, 'aria-label': `我有這張卡：${cardName(c)}`,
-        onchange: (e) => setMine(c.id, e.target.checked, true),
+        onchange: (e) => setMine(c.id, e.target.checked),
       }), '我有這張卡'))));
   return h('section', { class: 'updates' },
     newCards.length > NEW_CARDS_LIMIT ? fold('new-cards', title, list) : [h('h2', {}, title), list()],
