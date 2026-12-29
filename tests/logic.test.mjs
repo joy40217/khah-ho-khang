@@ -183,6 +183,8 @@ test('新收錄的卡片：第一次使用不提示，標為已讀或勾選後�
   const unread = L.markSeen(after, seen, found);
   assert.deepEqual(L.findUpdates(after, mine, unread, now), found, '沒有標為已讀就繼續提醒');
   assert.deepEqual(L.findUpdates(after, new Set(['c1', 'c2']), unread, now), none, '勾選後不再提示，也不把它的優惠當成更新');
+  const selectedSeen = L.markSeen(after, unread, L.findUpdates(after, new Set(['c1', 'c2']), unread, now));
+  assert.deepEqual(L.findUpdates(after, mine, selectedSeen, now).newCards, [], '取消勾選後仍不會重新提示');
   assert.deepEqual(L.findUpdates(after, mine, L.markSeen(after, unread, none), now), none);
 });
 
