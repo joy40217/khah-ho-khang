@@ -32,7 +32,7 @@ py -3.13 -m venv .venv          # 只需做一次
 - `site/`：純靜態 HTML/JS，沒有建置步驟。`logic.js` 是不碰畫面的判斷邏輯，`app.js` 負責畫面。`manifest.webmanifest`、`icons/` 和 `sw.js` 讓網站可以加到手機主畫面並離線開啟；`sw.js` 一律先抓最新內容，連不上網路才用快取。
 - `data/cards.json`：卡片清單。`data/channels.json`：通路固定詞彙。`data/promos/<bank>.json`：各銀行優惠。
 - `schema/cards.schema.json`：銀行與卡片的檢查規則。
-- `schema/promo.schema.json`：優惠資料的檢查規則。通路詞彙和 `channels.json` 各有一份，要一起改，測試會比對。
+- `schema/promo.schema.json`：優惠資料的檢查規則。通路詞彙在兩份 schema 和 `channels.json` 各有一份，要一起改，測試會比對。
 - `.github/ISSUE_TEMPLATE/`：三份 issue 表單。欄位 `id` 不要隨意改名，`app.js` 的「回報錯誤」會用 `report-error.yml` 的 `id` 帶入資料，測試會檢查。
 - `docs/google-form.md`：Google 表單的設定、題目和說明，與 issue 表單一起改。
 - `scripts/review_due.py`：算出該查核的卡片，產生提醒內文。`scripts/review_reminder.sh` 負責開或更新 issue，由 `.github/workflows/review-reminder.yml` 執行。
@@ -79,7 +79,7 @@ py -3.13 -m venv .venv          # 只需做一次
 
 `components` 的 `rate` 是各段相加的關係。官網寫「最高 10%（含原 1%）」要拆成 1% 和 9%，不可寫成 1% 和 10%。
 
-卡片（`data/cards.json`）：`base_rates`（國內、海外、保費）、`base_text`（無法換成百分比時）、`annual_fee`、`fee_waiver`，以及查核用的欄位：
+卡片（`data/cards.json`）：`base_rates`（國內、海外、保費）、`base_text`（無法換成百分比時）、`base_exclusions`（沒有基本回饋的通路，每項有 `channel`、`merchants`；`merchants` 空陣列＝整個通路都沒有，否則只有列出的商店沒有）、`annual_fee`、`fee_waiver`，以及查核用的欄位：
 
 | 欄位 | 說明 |
 |---|---|

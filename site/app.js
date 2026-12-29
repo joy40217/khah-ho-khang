@@ -343,7 +343,8 @@ function channelLead(best, base, cards) {
     ].filter(Boolean);
     return `「${ui.channel}」目前最高是 ${cardName(card)}，${best.rate}%${notes.length ? `（${notes.join('、')}）` : ''}。`;
   }
-  if (base?.rate) return `「${ui.channel}」目前以 ${cardName(base.card)} 的基本回饋 ${base.rate}% 最高。`;
+  if (base?.rate) return `「${ui.channel}」目前以 ${cardName(base.card)} 的基本回饋 ${base.rate}% 最高${base.exceptions.length ? `（${base.exceptions.join('、')}沒有回饋）` : ''}。`;
+  if (base?.excluded) return `「${ui.channel}」目前沒有可以比較的回饋率，列出的卡片也沒有基本回饋。`;
   return `「${ui.channel}」目前沒有可以比較的回饋率。`;
 }
 
@@ -369,10 +370,15 @@ function channelPage() {
       show(view.ranked, true)),
     view.unranked.length > 0 && group('無法直接比較', show(view.unranked), '哩程或滿額禮，沒有換算成回饋率。'),
     view.upcoming.length > 0 && group('即將開始', show(view.upcoming)),
-    group('沒有優惠時的基本回饋', h('ul', { class: 'base-list' }, view.base.slice(0, BASE_LIMIT).map(({ card, rate, text }) =>
-      h('li', {}, h('span', {}, cardName(card)),
-        h('span', {}, rate === null ? text ?? '未載明' : `${rate}% ${card.reward_unit}`)))),
+    group('沒有優惠時的基本回饋', h('ul', { class: 'base-list' }, view.base.slice(0, BASE_LIMIT).map((item) =>
+      h('li', {}, h('span', {}, cardName(item.card)), h('span', {}, baseRateText(item))))),
     view.base.length > BASE_LIMIT && `只列出最高的 ${BASE_LIMIT} 張。`));
+}
+
+function baseRateText({ card, rate, text, excluded, exceptions }) {
+  if (excluded) return '沒有回饋';
+  const base = rate === null ? text ?? '未載明' : `${rate}% ${card.reward_unit}`;
+  return exceptions.length > 0 ? `${base}（${exceptions.join('、')}沒有回饋）` : base;
 }
 
 function baseText(card) {
@@ -430,6 +436,8 @@ function cardItem(card) {
     fold(card.id, `${promos.length} 則優惠與卡片資料`, () => [
       facts([
         ['基本回饋', baseText(card)],
+        ['沒有基本回饋', card.base_exclusions
+          ?.map((e) => (e.merchants.length > 0 ? e.merchants.join('、') : e.channel)).join('、')],
         ['年費', card.annual_fee === null ? '未載明' : money(card.annual_fee)],
         ['免年費', card.fee_waiver ?? '未載明'],
       ]),

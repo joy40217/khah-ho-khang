@@ -81,6 +81,14 @@ test('哩程等無法換算的回饋不參與排序', () => {
   assert.deepEqual(view.upcoming.map((m) => m.promo.id), ['later']);
 });
 
+test('沒有基本回饋的通路不參與基本回饋排名', () => {
+  const excluded = { ...card, id: 'c2', base_rates: { ...card.base_rates, domestic: 3 },
+    base_exclusions: [{ channel: '超商', merchants: [] }, { channel: '量販', merchants: ['全聯'] }] };
+  const base = (channel) => L.channelView([], [excluded, card], channel, {}, at('2026-12-28T09:00:00')).base;
+  assert.deepEqual(base('超商').map((b) => [b.card.id, b.rate]), [['c1', 1], ['c2', 0]]);
+  assert.deepEqual(base('量販').map((b) => [b.card.id, b.rate, b.exceptions]), [['c2', 3, ['全聯']], ['c1', 1, []]]);
+});
+
 test('新戶與新卡優惠：卡片頁和搜尋看得到，待處理和通路比較不列', () => {
   const p = promo({ audience: 'new', title: '首刷禮', merchants: [], regions: [], payment_methods: [] });
   const now = at('2026-12-28T09:00:00');

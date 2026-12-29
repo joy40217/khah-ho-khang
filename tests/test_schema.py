@@ -31,7 +31,7 @@ PROMO = {
 BANK = {"id": "x", "name": "測試銀行", "link_note": None}
 CARD = {
     "id": "x-card", "bank": "x", "name": "測試卡", "reward_unit": "現金",
-    "base_rates": {"domestic": 1, "overseas": None, "insurance": 0}, "base_text": None, "annual_fee": 0, "fee_waiver": None,
+    "base_rates": {"domestic": 1, "overseas": None, "insurance": 0}, "base_text": None, "base_exclusions": [], "annual_fee": 0, "fee_waiver": None,
     "review_urls": ["https://example.com/"], "review_cycle": "quarter", "checked_at": "2026-12-28",
 }
 
@@ -104,6 +104,7 @@ class SchemaTest(unittest.TestCase):
             "查核日不存在": info(card={"checked_at": "2026-02-30"}),
             "查核頁不是網址": info(card={"review_urls": ["官網"]}),
             "多出未定義的欄位": info(card={"owner": "x"}),
+            "沒有基本回饋的通路不在固定詞彙": info(card={"base_exclusions": [{"channel": "便利商店", "merchants": []}]}),
             "年費是文字": info(card={"annual_fee": "免年費"}),
             "連結說明是空字串": info(bank={"link_note": ""}),
             "示範資料缺固定日期": info(demo=True),
@@ -141,6 +142,8 @@ class SchemaTest(unittest.TestCase):
     def test_channels_match(self):
         enum = SCHEMA["$defs"]["promo"]["properties"]["channels"]["items"]["enum"]
         self.assertEqual(enum, read("data/channels.json"))
+        card = read("schema/cards.schema.json")["$defs"]["card"]["properties"]
+        self.assertEqual(card["base_exclusions"]["items"]["properties"]["channel"]["enum"], enum)
 
     def test_accepts(self):
         cases = {
