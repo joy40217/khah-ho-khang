@@ -3078,6 +3078,10 @@
       "frequency": "once",
       "windows": [
         {
+          "opens_at": "2026-10-16T15:00:00+08:00",
+          "closes_at": null
+        },
+        {
           "opens_at": "2026-12-16T15:00:00+08:00",
           "closes_at": "2026-12-31"
         }

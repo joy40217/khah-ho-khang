@@ -49,6 +49,21 @@ test('錯過一次登錄後，改看下一次', () => {
   assert.equal(result.window.opens_at, '2026-12-20');
 });
 
+test('未載明截止時間的舊登錄時段不會蓋過較新的時段', () => {
+  const p = promo({
+    registration: {
+      frequency: 'once',
+      windows: [
+        { opens_at: '2026-10-16T15:00:00+08:00', closes_at: null },
+        { opens_at: '2026-12-16T15:00:00+08:00', closes_at: '2026-12-31' },
+      ],
+    },
+  });
+  const result = L.registrationState(p, {}, at('2026-12-20T12:00:00'));
+  assert.equal(result.state, 'open');
+  assert.equal(result.window.opens_at, '2026-12-16T15:00:00+08:00');
+});
+
 test('每月、每季登錄的勾選換期後失效', () => {
   const monthly = promo({ registration: { frequency: 'month', windows: [] } });
   const quarterly = promo({ registration: { frequency: 'quarter', windows: [] } });
