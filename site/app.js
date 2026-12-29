@@ -8,6 +8,7 @@ const DATA = location.pathname.includes('/site/') ? '../data/' : 'data/';
 const REGISTERED_KEY = 'khah-ho-khang.registered';
 const MINE_KEY = 'khah-ho-khang.my-cards';
 const SEEN_KEY = 'khah-ho-khang.seen';
+const NEW_CARDS_LIMIT = 3; // 新收錄的卡片超過這個數量就收合
 const REPORT_URL = 'https://github.com/joy40217/khah-ho-khang/issues/new';
 // entry 編號對應 Google 表單的題目，重建題目時要一起改，取得方式見 docs/google-form.md。
 const GOOGLE_FORM = {
@@ -85,6 +86,8 @@ function setMine(id, value) {
   if (value) mine.add(id);
   else mine.delete(id);
   save(MINE_KEY, [...mine]);
+  // 勾選過就算看過，之後取消勾選也不會再提示新收錄。
+  if (value) rememberSeen(currentUpdates());
   render();
 }
 
@@ -96,8 +99,15 @@ function rememberSeen(updates) {
   save(SEEN_KEY, seen, true);
 }
 
+// 兩種提示各自標為已讀，不影響另一種。
+function dismissNewCards() {
+  rememberSeen({ ...currentUpdates(), newCards: [] });
+  ui.open.delete('new-cards');
+  render();
+}
+
 function dismissUpdates() {
-  rememberSeen({ cards: [], promos: [] });
+  rememberSeen({ ...currentUpdates(), cards: [], promos: [] });
   ui.open.delete('updates');
   render();
 }
@@ -297,8 +307,22 @@ function group(title, items, note) {
   return h('section', { class: 'group' }, h('h2', {}, title), note && h('p', { class: 'muted' }, note), items);
 }
 
-function updatesBox() {
-  const updates = currentUpdates();
+function newCardsBox({ newCards }) {
+  if (newCards.length === 0) return null;
+  const title = `新收錄 ${newCards.length} 張卡`;
+  const list = () => h('ul', { class: 'new-cards' }, newCards.map((c) => h('li', {}, h('span', {}, cardName(c)),
+    h('label', { class: 'check' },
+      h('input', {
+        type: 'checkbox', checked: false, 'data-focus': `new-mine:${c.id}`, 'aria-label': `我有這張卡：${cardName(c)}`,
+        onchange: (e) => setMine(c.id, e.target.checked),
+      }), '我有這張卡'))));
+  return h('section', { class: 'updates' },
+    newCards.length > NEW_CARDS_LIMIT ? fold('new-cards', title, list) : [h('h2', {}, title), list()],
+    h('div', { class: 'buttons' },
+      h('button', { type: 'button', 'data-focus': 'new-cards-read', onclick: dismissNewCards }, '標為已讀')));
+}
+
+function updatesBox(updates) {
   const count = updates.cards.length + updates.promos.length;
   if (count === 0) return null;
   return h('section', { class: 'updates' },
@@ -481,6 +505,7 @@ function render() {
   const stat = (name, value, urgent) =>
     h('div', {}, h('dt', {}, name), h('dd', { class: urgent && value > 0 && 'urgent' }, String(value)));
 
+  const updates = currentUpdates();
   const pages = { pending: () => pendingPage(groups), channel: channelPage, cards: cardsPage };
   if (!query) searchStatus.textContent = '';
   app.replaceChildren(...[
@@ -488,7 +513,8 @@ function render() {
       stat('尚未登錄', groups.open.length, true),
       stat(`${SOON_DAYS} 天內截止`, closingSoon.length + groups.ending.length),
       stat('進行中優惠', active.length)),
-    !query && updatesBox(),
+    !query && newCardsBox(updates),
+    !query && updatesBox(updates),
     h('nav', { class: 'buttons tabs', 'aria-label': '檢視方式' }, TABS.map(([key, label]) =>
       h('button', {
         type: 'button', 'aria-pressed': String(!query && key === ui.tab), 'data-focus': `tab:${key}`,

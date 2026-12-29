@@ -151,7 +151,7 @@ test('只提醒我的卡有哪些更新，標為已讀後不再出現', () => {
   const other = { ...card, id: 'c2' };
   const a = promo({ id: 'a', updated_at: '1' });
   const b = promo({ id: 'b', updated_at: '1', cards: ['c2'] });
-  const none = { cards: [], promos: [] };
+  const none = { newCards: [], cards: [], promos: [] };
   const before = { promos: [a, b], cards: [card, other] };
   assert.deepEqual(L.findUpdates(before, mine, null, now), none);
   let seen = L.markSeen(before, null, none);
@@ -171,10 +171,27 @@ test('只提醒我的卡有哪些更新，標為已讀後不再出現', () => {
   assert.deepEqual(L.findUpdates(after, mine, L.markSeen(after, seen, none), now), none);
 });
 
+test('新收錄的卡片：第一次使用不提示，標為已讀或勾選後不再提示', () => {
+  const now = at('2026-12-28T09:00:00');
+  const none = { newCards: [], cards: [], promos: [] };
+  const added = { ...card, id: 'c2' };
+  const after = { promos: [promo({ id: 'n', cards: ['c2'] })], cards: [card, added] };
+  assert.deepEqual(L.findUpdates(after, mine, null, now), none);
+  const seen = L.markSeen({ promos: [], cards: [card] }, null, none);
+  const found = L.findUpdates(after, mine, seen, now);
+  assert.deepEqual(found, { ...none, newCards: [added] });
+  const unread = L.markSeen(after, seen, found);
+  assert.deepEqual(L.findUpdates(after, mine, unread, now), found, '沒有標為已讀就繼續提醒');
+  assert.deepEqual(L.findUpdates(after, new Set(['c1', 'c2']), unread, now), none, '勾選後不再提示，也不把它的優惠當成更新');
+  const selectedSeen = L.markSeen(after, unread, L.findUpdates(after, new Set(['c1', 'c2']), unread, now));
+  assert.deepEqual(L.findUpdates(after, mine, selectedSeen, now).newCards, [], '取消勾選後仍不會重新提示');
+  assert.deepEqual(L.findUpdates(after, mine, L.markSeen(after, unread, none), now), none);
+});
+
 test('有銀行讀取失敗時，不會把原有優惠當成新的', () => {
   const now = at('2026-12-28T09:00:00');
   const all = { promos: [promo({ updated_at: '1' })], cards: [card] };
-  const none = { cards: [], promos: [] };
+  const none = { newCards: [], cards: [], promos: [] };
   const seen = L.markSeen({ promos: [], cards: [card] }, L.markSeen(all, null, none), none, true);
   assert.deepEqual(L.findUpdates(all, mine, seen, now), none);
 });

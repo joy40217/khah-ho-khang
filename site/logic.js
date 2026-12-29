@@ -162,9 +162,11 @@ const cardVersion = (c) => JSON.stringify([c.reward_unit, c.base_rates, c.base_t
 // seen 為 null 代表第一次使用，全部當作看過。
 // 已結束和限新戶的優惠不提醒。
 export function findUpdates({ promos, cards }, mine, seen, now) {
-  if (!seen) return { cards: [], promos: [] };
+  if (!seen) return { newCards: [], cards: [], promos: [] };
   const myCards = cards.filter((c) => mine.has(c.id));
   return {
+    // 網站新收錄的卡片。已勾選的不用再提示。
+    newCards: cards.filter((c) => !(cardKey(c) in seen) && !mine.has(c.id)),
     cards: myCards.filter((c) => cardKey(c) in seen && seen[cardKey(c)] !== cardVersion(c)),
     promos: promos
       .filter((p) => seen[p.id] !== p.updated_at && !isNewOnly(p) && promoStatus(p, now) !== 'ended'
@@ -179,7 +181,7 @@ export function markSeen({ promos, cards }, seen, updates, keepMissing = false) 
   const next = keepMissing ? { ...seen } : {};
   for (const card of cards) next[cardKey(card)] = cardVersion(card);
   for (const promo of promos) next[promo.id] = promo.updated_at;
-  for (const id of [...updates.cards.map(cardKey), ...updates.promos.map(({ promo }) => promo.id)]) {
+  for (const id of [...[...updates.newCards, ...updates.cards].map(cardKey), ...updates.promos.map(({ promo }) => promo.id)]) {
     if (seen && id in seen) next[id] = seen[id];
     else delete next[id];
   }
