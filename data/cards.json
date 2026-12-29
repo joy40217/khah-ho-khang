@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T23:56:06+08:00",
+  "updated_at": "2026-12-30T02:40:27+08:00",
   "banks": [
     {
       "id": "sinopac",
@@ -58,6 +58,23 @@
       "review_urls": [],
       "review_cycle": "half",
       "checked_at": "2026-12-29"
+    },
+    {
+      "id": "sinopac-dawho-credit",
+      "bank": "sinopac",
+      "name": "DAWHO 現金回饋信用卡",
+      "reward_unit": "現金",
+      "base_rates": {
+        "domestic": 1,
+        "overseas": 2,
+        "insurance": null
+      },
+      "base_text": "國內 1%、國外 2%（限外幣交易）現金，無上限；全聯、大全聯、便利商店沒有回饋",
+      "annual_fee": 3000,
+      "fee_waiver": "首年免。之後符合一項即可：電子或行動帳單並取消紙本；年刷 12 次，或滿 NT$150,000",
+      "review_urls": [],
+      "review_cycle": "half",
+      "checked_at": "2026-12-30"
     }
   ]
 }
