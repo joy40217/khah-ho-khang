@@ -1,0 +1,417 @@
+[
+  {
+    "id": "dbs-2027h1-aov-select",
+    "bank": "dbs",
+    "cards": [
+      "dbs-aov"
+    ],
+    "tiers": null,
+    "title": "網購、外送、影音、遊戲等精選通路 10%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "現金積點",
+    "components": [
+      {
+        "label": "一般消費（含自動扣繳升級）",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "精選通路加碼",
+        "rate": 9,
+        "cap_type": "amount",
+        "cap": 500,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購",
+      "外送",
+      "餐飲",
+      "娛樂"
+    ],
+    "merchants": [
+      "蝦皮",
+      "淘寶",
+      "Uber Eats",
+      "foodpanda",
+      "麥當勞",
+      "肯德基",
+      "摩斯漢堡",
+      "拿坡里",
+      "Pizza Hut",
+      "Netflix",
+      "Disney+",
+      "YouTube Premium",
+      "Twitch",
+      "TikTok",
+      "愛奇藝",
+      "CATCHPLAY",
+      "KKTV",
+      "LiTV",
+      "Spotify",
+      "KKBOX",
+      "App Store",
+      "Google Play",
+      "Garena",
+      "GASH",
+      "MyCard",
+      "Nintendo",
+      "PlayStation",
+      "Steam",
+      "巴哈姆特",
+      "Logitech",
+      "NOVA",
+      "三創生活園區",
+      "寬宏售票",
+      "KKTIX",
+      "年代售票",
+      "拓元售票",
+      "Animate",
+      "野獸國",
+      "POPMART",
+      "鼎美玩具",
+      "KHTOY",
+      "TOYSNAP",
+      "東海模型"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "用指定的星展台幣帳戶自動扣繳卡費，從設定完成當月起適用",
+      "帳單明細要看得出是指定店家",
+      "當月消費要在次月 15 日前入帳；沒用完的上限不能留到下個月",
+      "正附卡與多張傳說對決卡的上限合併計算"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "百貨或複合店內、帳單沒顯示店名的消費",
+      "被歸為小額支付的消費沒有 1%，只有加碼 9%"
+    ],
+    "stacking": null,
+    "start_date": null,
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "1%現金積點無上限＋加碼9%（每人上限500點／月）",
+      "end_date": "即日起～2027/06/30",
+      "requirements": "以指定星展帳戶設定信用卡自動轉帳付款"
+    },
+    "updated_at": "2026-12-30T05:12:47+08:00"
+  },
+  {
+    "id": "dbs-2027h1-aov-overseas",
+    "bank": "dbs",
+    "cards": [
+      "dbs-aov"
+    ],
+    "tiers": null,
+    "title": "日韓泰、新加坡、美洲、歐洲實體消費 5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "現金積點",
+    "components": [
+      {
+        "label": "國外基本回饋",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "指定地區加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 500,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "海外"
+    ],
+    "merchants": [],
+    "regions": [
+      "日本",
+      "韓國",
+      "泰國",
+      "新加坡",
+      "美洲",
+      "歐洲"
+    ],
+    "payment_methods": [
+      "實體卡",
+      "Apple Pay",
+      "Samsung Pay"
+    ],
+    "requirements": [
+      "用指定的星展台幣帳戶自動扣繳卡費，從設定完成當月起適用",
+      "在當地實體店面消費，以外幣結帳且帳單有國外交易手續費",
+      "當月消費要在次月 15 日前入帳；沒用完的上限不能留到下個月",
+      "歐洲沒有 1% 基本回饋，5% 全靠這項活動",
+      "正附卡與多張傳說對決卡的上限合併計算"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "交通票卡儲值，例如 Suica、PASMO",
+      "郵輪上的消費與儲值"
+    ],
+    "stacking": null,
+    "start_date": null,
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "1%現金積點無上限+加碼4%（每人上限500點／月）",
+      "end_date": "即日起～2027/06/30",
+      "regions": "日本/韓國/泰國/新加坡/美洲/歐洲"
+    },
+    "updated_at": "2026-12-30T05:12:47+08:00"
+  },
+  {
+    "id": "dbs-2027h1-aov-domestic",
+    "bank": "dbs",
+    "cards": [
+      "dbs-aov"
+    ],
+    "tiers": null,
+    "title": "自動扣繳卡費，國內消費 1%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "現金積點",
+    "components": [
+      {
+        "label": "國內基本回饋",
+        "rate": 0.2,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "自動扣繳升級",
+        "rate": 0.8,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [
+      "台灣"
+    ],
+    "payment_methods": [],
+    "requirements": [
+      "用指定的星展台幣帳戶自動扣繳卡費，從設定完成當月起適用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "超商與速食店小額支付",
+      "全支付、PX Pay",
+      "全聯線上購物",
+      "稅費、公用事業費、停車費、學費、醫療費",
+      "分期付款"
+    ],
+    "stacking": null,
+    "start_date": null,
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "國內一般消費1%現金積點回饋（含基本回饋0.2%）",
+      "end_date": "即日起～2027/06/30"
+    },
+    "updated_at": "2026-12-30T05:12:47+08:00"
+  },
+  {
+    "id": "dbs-2027h1-aov-game",
+    "bank": "dbs",
+    "cards": [
+      "dbs-aov"
+    ],
+    "tiers": null,
+    "title": "新辦卡送傳說對決造型與頭像框",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "new",
+    "reward_unit": "遊戲獎勵",
+    "components": [],
+    "reward_text": "頭像框＋造型 5 選 1",
+    "is_max_rate": false,
+    "channels": [
+      "娛樂"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "活動期間申辦正卡並開卡，在遊戲內開通聯名卡友身分",
+      "登入活動 1 天送專屬頭像框，登入 2 天送造型 5 選 1",
+      "邀請 3 位好友也開通卡友身分，再送稀世造型 5 選 1",
+      "每項任務限領一次；獎勵由 Garena 提供"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": null,
+    "start_date": null,
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "reward_text": "登入活動兩天：造型5選1選擇卡",
+      "end_date": "即日起～2027/06/30"
+    },
+    "updated_at": "2026-12-30T05:12:47+08:00"
+  },
+  {
+    "id": "dbs-2027-aov-gcs",
+    "bank": "dbs",
+    "cards": [
+      "dbs-aov"
+    ],
+    "tiers": null,
+    "title": "GCS 職業聯賽觀賽禮遇",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "觀賽禮遇",
+    "components": [],
+    "reward_text": "優先購票與入場",
+    "is_max_rate": false,
+    "channels": [
+      "娛樂"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "正附卡都適用",
+      "總決賽可優先購票",
+      "線下例行賽可優先入場，並送限量小禮",
+      "實際內容以每次賽事公布為準"
+    ],
+    "min_spend": null,
+    "quota": "入場與小禮限量，名額未載明",
+    "exclusions": [],
+    "stacking": null,
+    "start_date": null,
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "總決賽門票搶先購、線下例行賽快速通關",
+      "end_date": "即日起～2027/12/31"
+    },
+    "updated_at": "2026-12-30T05:12:47+08:00"
+  },
+  {
+    "id": "dbs-2027-aov-vieshow",
+    "bank": "dbs",
+    "cards": [
+      "dbs-aov"
+    ],
+    "tiers": null,
+    "title": "威秀影城購票 6 折起",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "6 折起",
+    "is_max_rate": false,
+    "channels": [
+      "娛樂"
+    ],
+    "merchants": [
+      "威秀影城",
+      "MUVIE CINEMAS"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "週一至週四：2D、TITAN SCREEN 6 折，每日 2 張；3D、IMAX 8 折，每日 4 張",
+      "週五至週日、國定假日與連假：85 折，每日 4 張",
+      "每卡每日限用一次",
+      "在現場、威秀官網或 APP 刷卡；現場要出示實體卡",
+      "威秀購票可加 NT$49 換小爆米花和中杯可樂；MUVIE 為 NT$120 中爆米花和中杯可樂"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "行動支付、超商機台、ezding",
+      "GOLD CLASS、MUCROWN、4DX、MAPPA、A+ 影廳",
+      "早場、優待票、特殊場次"
+    ],
+    "stacking": "不能和其他優惠併用",
+    "start_date": null,
+    "end_date": "2027-07-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "天天優惠6折起",
+      "end_date": "即日起～2027/07/31"
+    },
+    "updated_at": "2026-12-30T05:12:47+08:00"
+  },
+  {
+    "id": "dbs-2027-agoda",
+    "bank": "dbs",
+    "cards": [
+      "dbs-aov"
+    ],
+    "tiers": null,
+    "title": "Agoda 訂房 94 折",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "94 折",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Agoda"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從星展專屬的 Agoda 訂房頁進入，並刷星展信用卡預付全額",
+      "2028/3/31 前入住",
+      "折扣只算稅前房價；網站在國外，會收國外交易手續費",
+      "入住時要出示訂房用的信用卡"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "直接從 Agoda 網站或 APP 訂房"
+    ],
+    "stacking": "不能和其他優惠併用",
+    "start_date": "2026-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "年度優惠 天天享6%折扣",
+      "end_date": "訂房期間：2026/1/1～2027/12/31"
+    },
+    "updated_at": "2026-12-30T05:12:47+08:00"
+  }
+]

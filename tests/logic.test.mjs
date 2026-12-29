@@ -269,7 +269,7 @@ test('資料檔的銀行、卡片、通路、id 都對得起來', () => {
       ids.add(p.id);
       for (const id of p.cards) assert.ok(cards.some((c) => c.id === id && c.bank === bank.id), `${p.id} 的卡片 ${id}`);
       for (const c of p.channels) assert.ok(channels.includes(c), `${p.id} 的通路 ${c}`);
-      assert.ok(p.end_date >= p.start_date, `${p.id} 的日期`);
+      assert.ok(!p.start_date || !p.end_date || p.end_date >= p.start_date, `${p.id} 的日期`);
     }
   }
 });
