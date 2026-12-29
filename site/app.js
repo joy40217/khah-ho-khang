@@ -463,7 +463,8 @@ function cardItem(card) {
         ['基本回饋', baseText(card)],
         ['沒有基本回饋', card.base_exclusions
           ?.map((e) => (e.merchants.length > 0 ? e.merchants.join('、') : e.channel)).join('、')],
-        ['年費', card.annual_fee === null ? '未載明' : money(card.annual_fee)],
+        ['正卡年費', card.annual_fee === null ? '未載明' : money(card.annual_fee)],
+        ['附卡年費', card.supplementary_fee ?? '未載明'],
         ['免年費', card.fee_waiver ?? '未載明'],
       ]),
       promoList(promos, { cards: [card] }, card.id),

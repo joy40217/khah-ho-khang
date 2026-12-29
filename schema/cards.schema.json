@@ -42,7 +42,8 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "id", "bank", "name", "reward_unit", "base_rates", "base_text", "base_exclusions", "annual_fee", "fee_waiver",
+        "id", "bank", "name", "reward_unit", "base_rates", "base_text", "base_exclusions", "annual_fee", "supplementary_fee",
+        "fee_waiver",
         "review_urls", "review_cycle", "checked_at"
       ],
       "properties": {
@@ -75,6 +76,7 @@
           }
         },
         "annual_fee": { "type": ["number", "null"], "minimum": 0 },
+        "supplementary_fee": { "description": "附卡年費。null＝官網沒寫；不能申辦附卡就寫「不提供附卡」。", "$ref": "#/$defs/nullableText" },
         "fee_waiver": { "$ref": "#/$defs/nullableText" },
         "review_urls": {
           "description": "查核時要看的官網頁面。銀行限制連結時留空陣列。",

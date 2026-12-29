@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T04:45:11+08:00",
+  "updated_at": "2026-12-30T04:52:30+08:00",
   "banks": [
     {
       "id": "sinopac",
@@ -24,6 +24,7 @@
         { "channel": "量販", "merchants": ["全聯", "大全聯"] }
       ],
       "annual_fee": 3000,
+      "supplementary_fee": "NT$1,500（白金卡 NT$750），6 張以內免年費",
       "fee_waiver": "首年免。之後符合一項即可：電子帳單並取消紙本；代繳保費一次（年費說明只列指定壽險）；年刷 12 次，或滿 NT$36,000（白金 12,000、Visa 御璽 150,000）。白金卡年費 NT$1,500",
       "review_urls": [],
       "review_cycle": "half",
@@ -45,7 +46,8 @@
         { "channel": "量販", "merchants": ["全聯", "大全聯"] }
       ],
       "annual_fee": 3000,
-      "fee_waiver": "首年免。之後符合一項即可：電子帳單並取消紙本；Mastercard 鈦金商務卡、JCB 晶緻卡年刷 12 次或滿 NT$36,000（Visa 御璽卡的消費條件官網未載明）",
+      "supplementary_fee": "NT$1,500，6 張以內免年費",
+      "fee_waiver": "首年免。之後符合一項即可：電子帳單並取消紙本；年刷 12 次，或滿 NT$36,000（Visa 御璽卡 150,000）",
       "review_urls": [],
       "review_cycle": "quarter",
       "checked_at": "2026-12-28"
@@ -66,6 +68,7 @@
         { "channel": "量販", "merchants": ["全聯", "大全聯"] }
       ],
       "annual_fee": 0,
+      "supplementary_fee": null,
       "fee_waiver": "終身免年費",
       "review_urls": [],
       "review_cycle": "half",
@@ -87,6 +90,7 @@
         { "channel": "量販", "merchants": ["全聯", "大全聯"] }
       ],
       "annual_fee": 3000,
+      "supplementary_fee": "不提供附卡",
       "fee_waiver": "首年免。之後符合一項即可：電子或行動帳單並取消紙本；年刷 12 次，或滿 NT$150,000",
       "review_urls": [],
       "review_cycle": "half",
@@ -108,6 +112,7 @@
         { "channel": "量販", "merchants": ["全聯", "大全聯"] }
       ],
       "annual_fee": 3000,
+      "supplementary_fee": "NT$1,500，6 張以內免年費",
       "fee_waiver": "首年免。之後符合一項即可：電子或行動帳單並取消紙本；年刷 12 次，或滿 NT$36,000",
       "review_urls": [],
       "review_cycle": "half",
