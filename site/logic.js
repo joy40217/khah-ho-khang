@@ -62,8 +62,7 @@ export function registrationState(promo, registered, now) {
 
   if (skipped) return { state: 'skipped', window: null };
 
-  const started = remaining.filter((w) => !w.opens_at || now >= startMs(w.opens_at));
-  const window = started.at(-1) ?? remaining[0];
+  const window = remaining[0];
   const waiting = window.opens_at && now < startMs(window.opens_at);
   return { state: waiting ? 'waiting' : 'open', window };
 }

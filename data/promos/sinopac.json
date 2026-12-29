@@ -677,7 +677,7 @@
     "end_date": "2027-12-31",
     "registration": null,
     "evidence": {
-      "requirements": "於發生理賠時信用卡仍為有效卡",
+      "requirements": "於保險事故發生時信用卡仍為有效卡",
       "reward_text": "商務御璽卡、御璽卡、鈦金商務卡、鈦金卡、晶緻卡：貳仟萬元整"
     },
     "updated_at": "2026-12-30T04:40:14+08:00"
@@ -725,7 +725,7 @@
     "end_date": "2027-12-31",
     "registration": null,
     "evidence": {
-      "requirements": "於發生理賠時信用卡仍為有效卡",
+      "requirements": "於保險事故發生時信用卡仍為有效卡",
       "reward_text": "白金卡、金卡、普卡：伍佰萬元整"
     },
     "updated_at": "2026-12-30T04:40:14+08:00"
@@ -2279,7 +2279,7 @@
     "end_date": "2027-12-31",
     "registration": null,
     "evidence": {
-      "requirements": "於發生理賠時信用卡仍為有效卡",
+      "requirements": "於保險事故發生時信用卡仍為有效卡",
       "reward_text": "簽帳金融卡(Debit Card)：伍佰萬元整"
     },
     "updated_at": "2026-12-30T04:40:14+08:00"
@@ -3090,10 +3090,6 @@
     "registration": {
       "frequency": "once",
       "windows": [
-        {
-          "opens_at": "2026-10-16T15:00:00+08:00",
-          "closes_at": null
-        },
         {
           "opens_at": "2026-12-16T15:00:00+08:00",
           "closes_at": "2026-12-31"
