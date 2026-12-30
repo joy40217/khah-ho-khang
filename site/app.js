@@ -156,6 +156,21 @@ const isMine = (promo) => myCards().some((c) => appliesToCard(promo, c));
 
 // ---- 優惠卡片 ----
 
+// 記住展開狀態，勾選後重畫時才不會收合。內容少，展開時不用重畫；內容多的用 fold。
+function keepOpen(key, props, ...children) {
+  return h('details', {
+    ...props,
+    open: ui.open.has(key),
+    ontoggle: (e) => {
+      if (e.target.open) ui.open.add(key);
+      else ui.open.delete(key);
+    },
+  }, ...children);
+}
+
+// 整組的卡片用組名，勾選後組內第一家換人也不受影響。
+const openKey = (name, promo, grouped) => `${name}:${grouped ? `${promo.bank}:${promo.group}` : promo.id}`;
+
 // 只帶入公開的優惠名稱和 id，不帶訪客的勾選紀錄。
 function reportMenu(promo, cards, count = 1) {
   // 參數名稱對應 report-error.yml 的欄位 id。
@@ -167,8 +182,9 @@ function reportMenu(promo, cards, count = 1) {
   const formParams = new URLSearchParams([
     ['usp', 'pp_url'], [GOOGLE_FORM.type, '回報錯誤'], [GOOGLE_FORM.target, `${target}（編號 ${id}）`],
   ]);
-  return h('details', { class: 'report' },
-    h('summary', { 'aria-label': `回報錯誤：${promo.title}` }, '回報錯誤'),
+  const key = openKey('report', promo, count > 1);
+  return keepOpen(key, { class: 'report' },
+    h('summary', { 'data-focus': key, 'aria-label': `回報錯誤：${promo.title}` }, '回報錯誤'),
     h('div', { class: 'links' },
       link(`${REPORT_URL}?${params}`, '用 GitHub 回報', promo.title),
       link(`${GOOGLE_FORM.url}?${formParams}`, '匿名回報（Google 表單）', promo.title)),
@@ -290,6 +306,7 @@ function promoCard(promo, { cards, badge, members } = {}) {
   const skippable = ticks && !ignored ? states.filter((s) => canRegister(s.reg) || s.reg.state === 'skipped') : [];
   const checkbox = ticks && !members && !ignored && ['open', 'done'].includes(reg.state);
   const whole = members ? '整組' : '我';
+  const limitsKey = openKey('limits', promo, Boolean(members));
   const missed = reg.state === 'skipped' ? '你不符合登錄資格' : '已錯過登錄';
   const showQuota = promo.kind === 'limited' || isAccount(promo);
 
@@ -338,8 +355,8 @@ function promoCard(promo, { cards, badge, members } = {}) {
       ['名額', showQuota && promo.quota],
     ]),
 
-    (promo.exclusions.length > 0 || promo.stacking || (promo.quota && !showQuota)) && h('details', {},
-      h('summary', {}, '排除項目與其他限制'),
+    (promo.exclusions.length > 0 || promo.stacking || (promo.quota && !showQuota)) && keepOpen(limitsKey, {},
+      h('summary', { 'data-focus': limitsKey }, '排除項目與其他限制'),
       facts([
         ['不適用', lines(promo.exclusions)],
         ['疊加', promo.stacking],
