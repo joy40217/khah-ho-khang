@@ -288,8 +288,9 @@ function capText(part, unit) {
   return `${PERIOD[part.cap_period] ?? ''}上限 ${amount}`;
 }
 
+const partRate = (part) => part.rate_text ?? (part.rate === null ? '未載明' : `${part.rate}%`);
 const partText = (part, unit) =>
-  `${part.rate === null ? '未載明' : `${part.rate}%`} ${part.label}・${capText(part, unit)}${part.needs_registration ? '・需登錄' : ''}`;
+  `${partRate(part)} ${part.label}・${capText(part, unit)}${part.needs_registration ? '・需登錄' : ''}`;
 
 function registrationText(promo, { state, window }) {
   const soon = (s) => daysUntil(s, now()) <= SOON_DAYS;
@@ -318,6 +319,11 @@ function lines(items = []) {
   if (items.length < 2 || text.length <= 30) return text;
   return h('ul', { class: 'points' }, items.map((item) => h('li', {}, item)));
 }
+
+// 回饋率依商家而定時，商店名稱後面寫的是合計，要說明清楚。
+const merchantText = ({ components, merchants }) => (merchants.length > 0 && components.some((c) => c.rate_text)
+  ? [h('div', { class: 'muted' }, '數字是合計回饋率'), merchants.join('、')]
+  : merchants.join('、'));
 
 function tick(text, promo, key, checked, onchange) {
   return h('label', { class: 'check' },
@@ -417,7 +423,7 @@ function promoCard(promo, { cards, badge, members, showChanges } = {}) {
     showChanges && changesBox(promoChanges(members ?? [promo])),
 
     promo.components.length > 0 && h('ul', { class: 'parts' }, promo.components.map((part) =>
-      h('li', {}, h('b', {}, part.rate === null ? '未載明' : `${part.rate}%`),
+      h('li', {}, h('b', {}, partRate(part)),
         ` ${part.label}・${capText(part, promo.reward_unit)}${part.needs_registration ? '・需登錄' : ''}`))),
 
     reduced && h('p', { class: 'notice' },
@@ -438,7 +444,7 @@ function promoCard(promo, { cards, badge, members, showChanges } = {}) {
       promo.tiers?.map((t) => h('li', {}, `限${t}`))),
 
     facts([
-      ['指定商店', promo.merchants.join('、')],
+      ['指定商店', merchantText(promo)],
       ['條件', lines(promo.requirements)],
       ['最低消費', promo.min_spend !== null && money(promo.min_spend)],
       ['回饋用法', lines(promo.reward_usage)],
