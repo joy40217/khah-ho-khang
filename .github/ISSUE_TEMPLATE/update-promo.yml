@@ -34,6 +34,11 @@ body:
     validations:
       required: true
   - type: input
+    id: official-name
+    attributes:
+      label: 官網上的活動名稱
+      description: 只填活動名稱，不要貼整段說明。官網沒有名稱的話可以留空。
+  - type: input
     id: period
     attributes:
       label: 活動期間

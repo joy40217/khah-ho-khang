@@ -261,7 +261,7 @@ export function search(query, { cards, banks, promos }, now) {
     promos: promos.filter((p) => {
       const applicable = cards.filter((c) => appliesToCard(p, c));
       if (applicable.length === 0 || promoStatus(p, now) === 'ended') return false;
-      const own = normalize([p.title, ...p.channels, ...p.merchants, ...p.regions, ...p.payment_methods].join(' '));
+      const own = normalize([p.title, p.official_name ?? '', ...p.channels, ...p.merchants, ...p.regions, ...p.payment_methods].join(' '));
       return terms.some((t) => own.includes(t))
         && all(`${own} ${applicable.map((c) => names.get(c.id)).join(' ')}`);
     }),

@@ -230,7 +230,8 @@ function promoCard(promo, { cards, badge } = {}) {
     h('div', { class: 'promo-top' },
       h('div', {},
         h('div', { class: 'card-name' }, shownCards.map(cardName).join('、')),
-        h('h3', {}, promo.title)),
+        h('h3', {}, promo.title),
+        promo.official_name && h('p', { class: 'official-name muted' }, `官網名稱：${promo.official_name}`)),
       h('div', { class: `rate${rate === null ? ' text' : ''}` },
         promo.is_max_rate && rate !== null && h('small', {}, '最高'),
         h('strong', {}, promo.reward_text ?? (rate === null ? '未載明' : `${rate}%`)),
@@ -261,6 +262,7 @@ function promoCard(promo, { cards, badge } = {}) {
       ['指定商店', promo.merchants.join('、')],
       ['條件', promo.requirements.join('、')],
       ['最低消費', promo.min_spend !== null && money(promo.min_spend)],
+      ['回饋用法', promo.reward_usage?.length > 0 && promo.reward_usage.map((line) => h('div', {}, line))],
       ['名額', showQuota && promo.quota],
     ]),
 
