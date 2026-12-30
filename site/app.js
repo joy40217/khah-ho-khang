@@ -381,7 +381,7 @@ function promoCards(items, options = () => ({}), key) {
   });
 }
 
-function promoCard(promo, { cards, badge, members, showChanges } = {}) {
+function promoCard(promo, { cards, badge, flag, members, showChanges } = {}) {
   const states = (members ?? [promo]).map((p) => ({ promo: p, reg: registrationState(p, registered, now()) }));
   // 組內勾選不一致時，整組顯示還沒勾選的狀態，個別狀態寫在每家店。
   const reg = states.every((s) => s.reg.state === states[0].reg.state) ? states[0].reg : registrationState(promo, {}, now());
@@ -412,6 +412,7 @@ function promoCard(promo, { cards, badge, members, showChanges } = {}) {
   return h('article', { class: 'promo' },
     h('div', { class: 'promo-top' },
       h('div', {},
+        flag && h('p', { class: 'flag' }, flag),
         h('div', { class: 'card-name' }, shownCards.map(cardName).join('、')),
         h('h3', {}, promo.title),
         promo.official_name && h('p', { class: 'official-name muted' }, `官網名稱：${promo.official_name}`)),
@@ -514,7 +515,7 @@ function updatesBox(updates) {
   return h('section', { class: 'updates' },
     fold('updates', `你的卡有 ${count} 項更新`, () => [
       updates.cards.map(cardUpdate),
-      promoCards(updates.promos, ({ isNew }) => ({ badge: isNew ? '新優惠' : '內容有更新', showChanges: !isNew }), ({ isNew }) => isNew),
+      promoCards(updates.promos, ({ isNew }) => ({ flag: isNew ? '新優惠' : '內容有更新', showChanges: !isNew }), ({ isNew }) => isNew),
     ]),
     h('div', { class: 'buttons' },
       h('button', { type: 'button', 'data-focus': 'updates-read', onclick: dismissUpdates }, '全部標為已讀')));
@@ -779,3 +780,15 @@ showOffline();
 navigator.serviceWorker?.register('sw.js').catch((error) => console.warn(error));
 
 start();
+
+// 往下捲超過一個畫面才顯示。
+const toTop = document.getElementById('to-top');
+const showToTop = () => { toTop.hidden = window.scrollY < window.innerHeight; };
+window.addEventListener('scroll', showToTop, { passive: true });
+toTop.addEventListener('click', () => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 按鍵隨後會隱藏，先把焦點移到標題，鍵盤操作才不會中斷。
+  document.querySelector('h1').focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+});
+showToTop();
