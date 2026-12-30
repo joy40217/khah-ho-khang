@@ -17,7 +17,7 @@
 <body>
 <main>
   <header class="site-header">
-    <div class="brand"><h1>卡好康</h1><span>好康卡相報</span></div>
+    <div class="brand"><h1 tabindex="-1">卡好康</h1><span>好康卡相報</span></div>
     <p id="updated" class="muted"></p>
     <p id="offline" class="notice" role="status" hidden>目前沒有網路，以下是上次讀取的資料，可能不是最新。</p>
     <p id="demo" class="notice" hidden></p>
@@ -42,6 +42,9 @@
     </details>
   </footer>
 </main>
+<button id="to-top" class="to-top" type="button" aria-label="回到最上方" title="回到最上方" hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
 <noscript>這個網頁需要開啟 JavaScript。</noscript>
 <script type="module" src="app.js"></script>
 </body>
