@@ -314,3 +314,55 @@ test('資料檔的銀行、卡片、通路、id 都對得起來', () => {
     }
   }
 });
+
+test('記住我的卡看過的內容，還沒看過的更新保留舊內容', () => {
+  const now = at('2026-12-28T09:00:00');
+  const none = { newCards: [], cards: [], promos: [] };
+  const a = promo({ id: 'a', updated_at: '1', quota: '100 名' });
+  const b = promo({ id: 'b', updated_at: '1', cards: ['c2'] });
+  const before = { promos: [a, b], cards: [card, { ...card, id: 'c2' }] };
+  const seen = L.markSeen(before, null, none);
+  const old = L.takeSnapshots(before, mine, seen, {});
+  assert.deepEqual(Object.keys(old), ['a'], '只記我的卡');
+
+  const after = { ...before, promos: [{ ...a, updated_at: '2', quota: '200 名' }, b] };
+  const unread = L.markSeen(after, seen, L.findUpdates(after, mine, seen, now));
+  assert.equal(L.takeSnapshots(after, mine, unread, old).a.quota, '100 名');
+  assert.equal(L.takeSnapshots(after, mine, L.markSeen(after, unread, none), old).a.quota, '200 名', '標為已讀後記成新內容');
+  assert.deepEqual(L.takeSnapshots(after, mine, unread, {}), {}, '沒有舊內容就不記，避免把新內容當成舊的');
+
+  const failed = { ...before, promos: [] };
+  assert.deepEqual(L.takeSnapshots(failed, mine, seen, old, true), old, '讀取失敗時保留');
+  assert.deepEqual(L.takeSnapshots(failed, mine, seen, old), {}, '已下架的清掉');
+});
+
+test('看過的卡片內容可以還原，沒有紀錄時是 null', () => {
+  const none = { newCards: [], cards: [], promos: [] };
+  const seen = L.markSeen({ promos: [], cards: [{ ...card, annual_fee: 1800 }] }, null, none);
+  assert.equal(L.seenCard(card, seen).annual_fee, 1800);
+  assert.equal(L.seenCard(card, {}), null);
+});
+
+test('只列出有變動的項目', () => {
+  const before = [['上限', '100 點'], ['條件', ['甲', '乙']], ['名額', null], ['期間', '不變']];
+  const after = [['上限', '200 點'], ['條件', ['乙', '丙', '丁']], ['名額', '50 名'], ['期間', '不變']];
+  assert.deepEqual(L.diffRows(before, after), [
+    { label: '上限', removed: ['100 點'], added: ['200 點'] },
+    { label: '條件', removed: ['甲'], added: ['丙', '丁'] },
+    { label: '名額', removed: [], added: ['50 名'] },
+  ]);
+  assert.deepEqual(L.diffRows(before, before), []);
+});
+
+test('同一組的店合併相同的變動', () => {
+  const same = { label: '上限', removed: ['1'], added: ['2'] };
+  const own = { label: '條件', removed: [], added: ['儲值也算'] };
+  assert.deepEqual(L.mergeChanges([{ name: '甲', changes: [same, own] }, { name: '乙', changes: [same] }]), [
+    { ...same, names: [] }, { ...own, names: ['甲'] },
+  ]);
+  const added = (...items) => ({ label: '條件', removed: [], added: items });
+  assert.deepEqual(L.mergeChanges([{ name: '甲', changes: [added('共同', '儲值')] }, { name: '乙', changes: [added('共同')] }]), [
+    { ...added('共同'), names: [] }, { ...added('儲值'), names: ['甲'] },
+  ]);
+  assert.deepEqual(L.mergeChanges([{ name: '甲', changes: [added('丙', '丁')] }]), [{ ...added('丙', '丁'), names: [] }]);
+});

@@ -1,6 +1,6 @@
 import {
-  SOON_DAYS, appliesToCard, attainableRate, calendarEvents, calendarFile, channelView, daysUntil, findUpdates, fullRate, groupPromos,
-  ignoreKey, isAccount, isIgnored, isNewOnly, isOutdated, isReward, markSeen, mergeGroup, ownLists, pendingGroups, promoStatus, registrationKey, registrationState, search, skipKey, twDate,
+  SOON_DAYS, appliesToCard, attainableRate, calendarEvents, calendarFile, channelView, daysUntil, diffRows, findUpdates, fullRate, groupPromos,
+  ignoreKey, isAccount, isIgnored, isNewOnly, isOutdated, isReward, markSeen, mergeChanges, mergeGroup, ownLists, pendingGroups, promoStatus, registrationKey, registrationState, search, seenCard, skipKey, takeSnapshots, twDate,
 } from './logic.js';
 
 // 本機從 repo 根目錄開 /site/；部署時 data/ 會放在網站根目錄底下。
@@ -8,6 +8,7 @@ const DATA = location.pathname.includes('/site/') ? '../data/' : 'data/';
 const REGISTERED_KEY = 'khah-ho-khang.registered';
 const MINE_KEY = 'khah-ho-khang.my-cards';
 const SEEN_KEY = 'khah-ho-khang.seen';
+const SNAPSHOT_KEY = 'khah-ho-khang.snapshots'; // 看過的優惠內容，用來列出「這次更新」
 const NEW_CARDS_LIMIT = 3; // 新收錄的卡片超過這個數量就收合
 const REPORT_URL = 'https://github.com/joy40217/khah-ho-khang/issues/new';
 // entry 編號對應 Google 表單的題目，重建題目時要一起改，取得方式見 docs/google-form.md。
@@ -20,6 +21,7 @@ const BASE_LIMIT = 5;
 const TABS = [['pending', '待處理'], ['channel', '依通路'], ['cards', '依卡片']];
 const PERIOD = { month: '每月', quarter: '每季', statement: '每期帳單', campaign: '活動期間' };
 const KIND = { perk: '卡片禮遇', limited: '限量活動', account: '帳戶活動' };
+const AUDIENCE = { existing: '既有卡友', new: '新戶或新卡', payroll: '薪轉戶' };
 const FREQUENCY = { month: '每月登錄', quarter: '每季登錄' };
 
 const app = document.getElementById('app');
@@ -31,6 +33,7 @@ const db = { cards: [], banks: [], channels: [], promos: [], demoNow: null };
 let registered = load(REGISTERED_KEY, {});
 let mine = new Set();
 let seen = null;
+let snapshots = {};
 let incomplete = false;
 
 const now = () => db.demoNow ?? Date.now();
@@ -99,6 +102,8 @@ const currentUpdates = () => findUpdates(db, mine, seen, now());
 // 沒有未讀更新的項目記成目前的版本，之後才勾選的卡片不會把舊優惠當成更新。
 function rememberSeen(updates) {
   seen = markSeen(db, seen, updates, incomplete);
+  snapshots = takeSnapshots(db, mine, seen, snapshots, incomplete);
+  save(SNAPSHOT_KEY, snapshots, true);
   save(SEEN_KEY, seen, true);
 }
 
@@ -208,12 +213,83 @@ function downloadCalendar(promo, cards) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
+// 用畫面上的文字比對，訪客看到的才會和卡片內容一致。
+function promoRows(p) {
+  const reg = p.registration;
+  const rate = fullRate(p);
+  return [
+    ['標題', p.title],
+    ['類型', KIND[p.kind] ?? '消費回饋'],
+    ['對象', AUDIENCE[p.audience]],
+    ['適用卡等', p.tiers],
+    ['回饋', p.reward_text ?? (rate === null ? '未載明' : `${p.is_max_rate ? '最高 ' : ''}${rate}% ${p.reward_unit}`)],
+    ['回饋組成', p.components.map((part) => partText(part, p.reward_unit))],
+    ['活動期間', periodText(p)],
+    ['通路', p.channels],
+    ['指定商店', p.merchants],
+    ['地區', p.regions],
+    ['付款方式', p.payment_methods],
+    ['條件', p.requirements],
+    ['最低消費', p.min_spend !== null ? money(p.min_spend) : null],
+    ['回饋用法', p.reward_usage],
+    ['排除項目', p.exclusions],
+    ['疊加', p.stacking],
+    ['回饋名額', p.quota],
+    ['登錄', reg ? FREQUENCY[reg.frequency] ?? '需登錄' : '免登錄'],
+    ['登錄時間', reg?.windows.map(({ opens_at: opens, closes_at: closes }) =>
+      [opens && `${dateText(opens)} 開放`, closes && `${dateText(closes)} 截止`].filter(Boolean).join('、'))],
+    ['登錄名額', reg?.quota],
+    ['登錄方式', reg?.method],
+  ];
+}
+
+const cardRows = (card) => [
+  ['基本回饋', baseText(card)],
+  ['回饋單位', card.reward_unit],
+  ['沒有基本回饋', noBaseText(card)],
+  ['正卡年費', card.annual_fee === null ? '未載明' : money(card.annual_fee)],
+  ['免年費', card.fee_waiver ?? '未載明'],
+];
+
+// 一項換一項寫成「舊 → 新」，其他分成新增和移除。
+function changesBox(changes) {
+  if (changes.length === 0) return null;
+  const old = (text) => [h('span', { class: 'sr-only' }, '原本是'), h('del', {}, text)];
+  const line = (names, ...content) => h('li', {}, names.length > 0 && h('b', {}, `${names.join('、')}：`), ...content);
+  // 短的寫在同一行，長的一項一行。
+  const rows = (items) => (items.join('').length > 40 ? items : [items.join('、')]);
+  return h('div', { class: 'changes' }, h('b', {}, '這次更新'),
+    h('ul', { class: 'points' }, changes.map(({ label, removed, added, names }) =>
+      (removed.length === 1 && added.length === 1
+        ? line(names, `${label}：`, old(removed[0]), ' → ', added[0])
+        : [
+          removed.length > 0 && rows(removed).map((text) => line(names, `移除${label}：`, h('del', {}, text))),
+          added.length > 0 && rows(added).map((text) => line(names, `新增${label}：`, text)),
+        ]))));
+}
+
+// 沒有舊內容可以比對時不顯示，例如第一次使用這個功能。
+const promoChanges = (promos) => mergeChanges(promos.filter((p) => snapshots[p.id]).map((p) => ({
+  name: p.merchants.join('、') || p.title,
+  changes: diffRows(promoRows(snapshots[p.id]), promoRows(p)),
+})));
+
+function cardUpdate(card) {
+  const old = seenCard(card, seen);
+  const changes = old ? diffRows(cardRows(old), cardRows(card)).map((c) => ({ ...c, names: [] })) : [];
+  return h('div', { class: 'card-update' }, h('b', {}, cardName(card)),
+    changesBox(changes) ?? h('p', {}, '基本回饋或年費有變動，請到「依卡片」查看。'));
+}
+
 function capText(part, unit) {
   if (part.cap_type === 'none') return '無上限';
   if (part.cap_type !== 'amount') return '上限未載明';
   const amount = unit === '現金' ? money(part.cap) : `${part.cap.toLocaleString('en-US')} ${unit}`;
   return `${PERIOD[part.cap_period] ?? ''}上限 ${amount}`;
 }
+
+const partText = (part, unit) =>
+  `${part.rate === null ? '未載明' : `${part.rate}%`} ${part.label}・${capText(part, unit)}${part.needs_registration ? '・需登錄' : ''}`;
 
 function registrationText(promo, { state, window }) {
   const soon = (s) => daysUntil(s, now()) <= SOON_DAYS;
@@ -299,7 +375,7 @@ function promoCards(items, options = () => ({}), key) {
   });
 }
 
-function promoCard(promo, { cards, badge, members } = {}) {
+function promoCard(promo, { cards, badge, members, showChanges } = {}) {
   const states = (members ?? [promo]).map((p) => ({ promo: p, reg: registrationState(p, registered, now()) }));
   // 組內勾選不一致時，整組顯示還沒勾選的狀態，個別狀態寫在每家店。
   const reg = states.every((s) => s.reg.state === states[0].reg.state) ? states[0].reg : registrationState(promo, {}, now());
@@ -337,6 +413,8 @@ function promoCard(promo, { cards, badge, members } = {}) {
         promo.is_max_rate && rate !== null && h('small', {}, '最高'),
         h('strong', {}, promo.reward_text ?? (rate === null ? '未載明' : `${rate}%`)),
         promo.reward_unit !== '現金' && rate !== null && h('small', {}, promo.reward_unit))),
+
+    showChanges && changesBox(promoChanges(members ?? [promo])),
 
     promo.components.length > 0 && h('ul', { class: 'parts' }, promo.components.map((part) =>
       h('li', {}, h('b', {}, part.rate === null ? '未載明' : `${part.rate}%`),
@@ -425,12 +503,12 @@ function newCardsBox({ newCards }) {
 }
 
 function updatesBox(updates) {
-  const count = updates.cards.length + updates.promos.length;
+  const count = updates.cards.length + groupPromos(updates.promos, ({ isNew }) => isNew).length;
   if (count === 0) return null;
   return h('section', { class: 'updates' },
     fold('updates', `你的卡有 ${count} 項更新`, () => [
-      updates.cards.map((c) => h('p', {}, `${cardName(c)}：基本回饋或年費有變動，請到「依卡片」查看。`)),
-      promoCards(updates.promos, ({ isNew }) => ({ badge: isNew ? '新優惠' : '內容有更新' }), ({ isNew }) => isNew),
+      updates.cards.map(cardUpdate),
+      promoCards(updates.promos, ({ isNew }) => ({ badge: isNew ? '新優惠' : '內容有更新', showChanges: !isNew }), ({ isNew }) => isNew),
     ]),
     h('div', { class: 'buttons' },
       h('button', { type: 'button', 'data-focus': 'updates-read', onclick: dismissUpdates }, '全部標為已讀')));
@@ -516,6 +594,9 @@ function baseText(card) {
   return `國內 ${show(domestic)}、海外 ${show(overseas)}、保費 ${show(insurance)}`;
 }
 
+const noBaseText = (card) => card.base_exclusions
+  ?.map((e) => (e.merchants.length > 0 ? e.merchants.join('、') : e.channel)).join('、') || null;
+
 // 可收合的區塊。展開時才產生內容，卡片變多也不會拖慢畫面。
 function fold(key, label, content) {
   const open = ui.open.has(key);
@@ -565,8 +646,7 @@ function cardItem(card) {
     fold(card.id, `${countPromos(promos)} 則優惠與卡片資料`, () => [
       facts([
         ['基本回饋', baseText(card)],
-        ['沒有基本回饋', card.base_exclusions
-          ?.map((e) => (e.merchants.length > 0 ? e.merchants.join('、') : e.channel)).join('、')],
+        ['沒有基本回饋', noBaseText(card)],
         ['正卡年費', card.annual_fee === null ? '未載明' : money(card.annual_fee)],
         ['附卡年費', card.supplementary_fee ?? '未載明'],
         ['免年費', card.fee_waiver ?? '未載明'],
@@ -656,6 +736,7 @@ async function start() {
 
     incomplete = failed.length > 0;
     seen = load(SEEN_KEY, null);
+    snapshots = load(SNAPSHOT_KEY, {});
     rememberSeen(currentUpdates());
 
     if (info.demo) {
@@ -679,6 +760,7 @@ window.addEventListener('storage', (e) => {
   registered = load(REGISTERED_KEY, {});
   mine = loadMine();
   seen = load(SEEN_KEY, null);
+  snapshots = load(SNAPSHOT_KEY, {});
   render();
 });
 
