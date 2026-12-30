@@ -172,7 +172,7 @@ function keepOpen(key, props, ...children) {
 const openKey = (name, promo, grouped) => `${name}:${grouped ? `${promo.bank}:${promo.group}` : promo.id}`;
 
 // 只帶入公開的優惠名稱和 id，不帶訪客的勾選紀錄。
-function reportMenu(promo, cards, count = 1) {
+function reportPanel(promo, cards, count = 1) {
   // 參數名稱對應 report-error.yml 的欄位 id。
   const target = `${cards.map(cardName).join('、')}｜${promo.title}`;
   const id = count > 1 ? `${promo.id} 等 ${count} 筆` : promo.id;
@@ -182,13 +182,25 @@ function reportMenu(promo, cards, count = 1) {
   const formParams = new URLSearchParams([
     ['usp', 'pp_url'], [GOOGLE_FORM.type, '回報錯誤'], [GOOGLE_FORM.target, `${target}（編號 ${id}）`],
   ]);
-  const key = openKey('report', promo, count > 1);
-  return keepOpen(key, { class: 'report' },
-    h('summary', { 'data-focus': key, 'aria-label': `回報錯誤：${promo.title}` }, '回報錯誤'),
+  return h('div', { class: 'report', role: 'group', 'aria-label': `回報錯誤：${promo.title}` },
     h('div', { class: 'links' },
       link(`${REPORT_URL}?${params}`, '用 GitHub 回報', promo.title),
       link(`${GOOGLE_FORM.url}?${formParams}`, '匿名回報（Google 表單）', promo.title)),
     h('p', { class: 'muted' }, 'GitHub 需要帳號。Google 表單不用登入，但處理較慢。'));
+}
+
+// 按鈕留在原位，選項顯示在卡片最下方，才不會擠到旁邊的文字和勾選。
+function reportButton(promo, key) {
+  const open = ui.open.has(key);
+  return h('button', {
+    type: 'button', class: 'report-button', 'data-focus': key, 'aria-expanded': String(open),
+    'aria-label': `回報錯誤：${promo.title}`,
+    onclick: () => {
+      if (open) ui.open.delete(key);
+      else ui.open.add(key);
+      render();
+    },
+  }, `回報錯誤 ${open ? '▴' : '▾'}`);
 }
 
 function downloadCalendar(promo, cards) {
@@ -307,6 +319,7 @@ function promoCard(promo, { cards, badge, members } = {}) {
   const checkbox = ticks && !members && !ignored && ['open', 'done'].includes(reg.state);
   const whole = members ? '整組' : '我';
   const limitsKey = openKey('limits', promo, Boolean(members));
+  const reportKey = openKey('report', promo, Boolean(members));
   const missed = reg.state === 'skipped' ? '你不符合登錄資格' : '已錯過登錄';
   const showQuota = promo.kind === 'limited' || isAccount(promo);
 
@@ -378,14 +391,16 @@ function promoCard(promo, { cards, badge, members } = {}) {
           type: 'button', class: 'text-button', 'data-focus': `ics:${promo.id}`,
           'aria-label': `加入行事曆：${promo.title}`, onclick: () => downloadCalendar(members ? { ...promo, id: `${promo.id}-group` } : promo, shownCards),
         }, '加入行事曆'),
-        reportMenu(promo, shownCards, states.length)),
+        reportButton(promo, reportKey)),
       (checkbox || skippable.length > 0 || ignorable.length > 0) && h('div', { class: 'checks' },
         skippable.length > 0 && tick(`${whole}不符資格`, promo, `skip:${promo.id}`,
           skippable.every((s) => s.reg.state === 'skipped'),
           (value) => setRegistered(skippable.map((s) => skipKey(s.promo)), value)),
         ignorable.length > 0 && tick(`${whole}沒興趣`, promo, `ignore:${promo.id}`, ignored,
           (value) => setRegistered(ignorable.map((s) => ignoreKey(s.promo)), value)),
-        checkbox && doneTick(promo, reg))));
+        checkbox && doneTick(promo, reg))),
+
+    ui.open.has(reportKey) && reportPanel(promo, shownCards, states.length));
 }
 
 // ---- 三種檢視 ----
