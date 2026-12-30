@@ -1,0 +1,548 @@
+[
+  {
+    "id": "ctbc-2027-cpc-fuel-bonus",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-cpc"
+    ],
+    "tiers": [
+      "御璽卡"
+    ],
+    "title": "中油加油 3 倍紅利，約 0.8%",
+    "official_name": "一卡雙點數",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "紅利點數",
+    "components": [
+      {
+        "label": "加油紅利 NT$30＝3 點（含原本 1 點）",
+        "rate": 0.8,
+        "cap_type": "unknown",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "加油"
+    ],
+    "merchants": [
+      "台灣中油"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "在中信提供刷卡服務的中油直營站或加盟站加油",
+      "加油消費不受當月帳單滿 NT$3,000 才給點的限制",
+      "舊的白金卡為 NT$30＝2 點"
+    ],
+    "reward_usage": [
+      "100 點折 NT$8，折抵前要先告知站員；約 0.8% 是以折抵加油計算"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "在其他加油站加油（只有一般紅利）"
+    ],
+    "stacking": "可和中油會員點數同時累積",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "御璽卡30元3點、白金卡30元2點",
+      "reward_usage": "每100點可折抵NT8元加油金",
+      "start_date": "適用期間2027/1/1-2027/12/31"
+    },
+    "updated_at": "2026-12-30T05:59:36+08:00"
+  },
+  {
+    "id": "ctbc-2027-cpc-member-points",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-cpc"
+    ],
+    "tiers": null,
+    "title": "中油加油另外累積中油會員點數",
+    "official_name": "一卡雙點數",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "中油會員點數",
+    "components": [],
+    "reward_text": "汽油 NT$1＝1 點，柴油 NT$2＝1 點",
+    "is_max_rate": false,
+    "channels": [
+      "加油"
+    ],
+    "merchants": [
+      "台灣中油"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "單次加油滿 NT$50",
+      "在有「中油會員卡」標示的加油站刷卡"
+    ],
+    "reward_usage": [
+      "5,000 點折 NT$25 加油金，或 100 點折 NT$1 複合商店消費",
+      "點數每兩年到期歸零一次"
+    ],
+    "min_spend": 50,
+    "quota": null,
+    "exclusions": [
+      "自助加油機"
+    ],
+    "stacking": "可和中信紅利點數同時累積",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "汽油1元1點、柴油2元1點，每5,000點可折抵NT25元加油金",
+      "exclusions": "使用自助加油機加油時，恕無法享受積點回饋"
+    },
+    "updated_at": "2026-12-30T05:59:36+08:00"
+  },
+  {
+    "id": "ctbc-2027-cpc-roadside",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-cpc"
+    ],
+    "tiers": [
+      "御璽卡"
+    ],
+    "title": "免費道路救援一年 3 次",
+    "official_name": "免費道路救援",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "道路救援",
+    "components": [],
+    "reward_text": "每戶一年 3 次，每次最多 50 公里",
+    "is_max_rate": false,
+    "channels": [
+      "交通"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "上個月帳單新增消費滿 NT$3,000，或前 3 個月累計滿 NT$9,000（稅款、學費、公用事業費等不計）",
+      "名下所有中信卡合併計算次數，同一天同一輛車限一次",
+      "救援時持卡人要在現場出示卡片",
+      "限臺灣本島救援車能到的道路"
+    ],
+    "reward_usage": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "高速公路拖救的現場作業費、過路費和油費另計"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": {
+      "frequency": null,
+      "windows": [],
+      "quota": null,
+      "method": "要先登錄車號，沒登錄須自費；每卡 1 輛、每戶最多 2 輛",
+      "url": null
+    },
+    "evidence": {
+      "reward_text": "一年3次/每次最多50公里(限御璽卡)",
+      "registration": "若未登錄車號，必須照一般卡卡友自付費標準收費",
+      "end_date": "優惠期間至2027/12/31止",
+      "start_date": "優惠期間：116年1月1日至116年12月31日"
+    },
+    "updated_at": "2026-12-30T05:59:36+08:00"
+  },
+  {
+    "id": "ctbc-2027-cpc-travel-insurance",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-cpc"
+    ],
+    "tiers": null,
+    "title": "刷卡付交通票款或團費享旅平險和不便險",
+    "official_name": "旅平險",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "保險",
+    "components": [],
+    "reward_text": "旅平險 2,000 萬",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "用這張卡付大眾運輸全額票款，或 80% 以上團費",
+      "發生理賠時，卡片仍須有效",
+      "搭乘大眾運輸期間的意外身故或失能最高 2,000 萬",
+      "班機延誤 4 小時以上或行李延誤 6 小時以上，每人各最高 NT$10,000；行李遺失最高 NT$30,000",
+      "旅行文件遺失最高 NT$5,000；行程縮短最高 NT$30,000；劫機每日 NT$5,000（舊的白金卡沒有這三項）",
+      "配偶和受扶養、未滿 25 歲的未婚子女也有保障"
+    ],
+    "reward_usage": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "用折價券、點數等抵付票款",
+      "用悠遊卡、一卡通或 icash 2.0 付款",
+      "只刷機場稅等附加費用",
+      "傷害醫療（沒有這項保障）"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "旅平險：NT2,000萬元",
+      "end_date": "優惠期間至2027/12/31止",
+      "start_date": "有效期限自民國116年1月1日00時至民國117年1月1日00時止"
+    },
+    "updated_at": "2026-12-30T05:59:36+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-cpc-new-customer",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-cpc"
+    ],
+    "tiers": null,
+    "title": "新戶辦卡最高送 500 元刷卡金",
+    "official_name": "新戶/新卡滿額禮",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "new",
+    "reward_unit": "刷卡金",
+    "components": [],
+    "reward_text": "NT$500（中油 Pay）或 NT$300（非中油 Pay）",
+    "is_max_rate": true,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "申辦前 1 年內沒有持有中信信用卡正卡",
+      "2/28 前送件，3/15 前核卡",
+      "核卡後 30 天內刷任一筆",
+      "申請時填好禮代號 1 並用中油 Pay 儲值或掃碼付款，得 NT$500；選代號 2 或沒填，得 NT$300"
+    ],
+    "reward_usage": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "附卡"
+    ],
+    "stacking": "中信各卡的新戶活動只能參加一種",
+    "start_date": "2027-01-01",
+    "end_date": "2027-02-28",
+    "registration": null,
+    "evidence": {
+      "reward_text": "新戶500元刷卡金、300元刷卡金",
+      "requirements": "核卡日起30天內任刷一筆消費享好禮"
+    },
+    "updated_at": "2026-12-30T05:59:36+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-cpc-new-card",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-cpc"
+    ],
+    "tiers": null,
+    "title": "中信舊戶新辦此卡最高送 200 元刷卡金",
+    "official_name": "新戶/新卡滿額禮",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "new",
+    "reward_unit": "刷卡金",
+    "components": [],
+    "reward_text": "NT$200（中油 Pay）或 NT$100（非中油 Pay）",
+    "is_max_rate": true,
+    "channels": [
+      "一般消費"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "申請前 1 年內沒有申辦過中油聯名卡",
+      "2/28 前送件，3/15 前核卡",
+      "核卡後 30 天內刷任一筆",
+      "申請時填好禮代號 1 並用中油 Pay 儲值或掃碼付款，得 NT$200；選代號 2 或沒填，得 NT$100"
+    ],
+    "reward_usage": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "附卡"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-02-28",
+    "registration": null,
+    "evidence": {
+      "reward_text": "新卡200元刷卡金、100元刷卡金",
+      "requirements": "申請日前1年未曾申辦中油聯名卡任一卡別、卡種者"
+    },
+    "updated_at": "2026-12-30T05:59:36+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-cpc-first-bind",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-cpc"
+    ],
+    "tiers": null,
+    "title": "首次綁定中油 Pay 送 2 張儲值優惠券",
+    "official_name": "綁卡禮",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "儲值優惠券",
+    "components": [],
+    "reward_text": "儲值優惠券 2 張",
+    "is_max_rate": false,
+    "channels": [
+      "加油"
+    ],
+    "merchants": [
+      "台灣中油"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "中油 Pay"
+    ],
+    "requirements": [
+      "第一次在中油 Pay 綁定中油聯名卡",
+      "每個中油 Pay 帳號限一次"
+    ],
+    "reward_usage": [
+      "儲值優惠券：用中油聯名卡在中油 Pay 線上儲值捷利卡，單筆滿 NT$500，每張可換 1 張 NT$25 電子油券；從贈送次月起 2 個月內有效",
+      "電子油券：加油時折抵，加油金額要達到面額；3 個月內有效"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-02-28",
+    "registration": null,
+    "evidence": {
+      "reward_text": "每儲值500元贈送25元電子油券，共2張",
+      "requirements": "每中油Pay帳號限回饋一次"
+    },
+    "updated_at": "2026-12-30T05:59:36+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-cpc-topup",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-cpc"
+    ],
+    "tiers": null,
+    "title": "中油 Pay 儲值捷利卡最高 4%",
+    "official_name": "行動捷利卡線上儲值",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "捷利卡紅利金",
+    "components": [
+      {
+        "label": "單筆儲值滿 NT$500",
+        "rate": 2,
+        "cap_type": "unknown",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "週一單筆儲值滿 NT$3,000 加碼",
+        "rate": 2,
+        "cap_type": "unknown",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "加油"
+    ],
+    "merchants": [
+      "台灣中油"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "中油 Pay"
+    ],
+    "requirements": [
+      "在中油 Pay 綁定中油聯名卡，線上儲值行動捷利卡",
+      "每次以 NT$500 為單位，卡片餘額最多 NT$10,000",
+      "週一單筆滿 NT$3,000 才有加碼"
+    ],
+    "reward_usage": [],
+    "min_spend": 500,
+    "quota": null,
+    "exclusions": [
+      "用現金儲值"
+    ],
+    "stacking": "儲值另外累積中信紅利點數，御璽卡最高 3 倍（約 0.8%）、白金卡 2 倍",
+    "start_date": "2027-01-01",
+    "end_date": "2027-02-28",
+    "registration": null,
+    "evidence": {
+      "components": "天天享2%回饋；週一再加碼2%回饋",
+      "requirements": "儲值卡片餘額以新台幣10,000元為上限"
+    },
+    "updated_at": "2026-12-30T05:59:36+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-cpc-pay-points",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-cpc"
+    ],
+    "tiers": null,
+    "title": "中油 Pay 加油，中油會員點數 2 倍",
+    "official_name": "中油Pay加油消費",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "中油會員點數",
+    "components": [],
+    "reward_text": "汽油 NT$1＝2 點，柴油 NT$2＝2 點",
+    "is_max_rate": false,
+    "channels": [
+      "加油"
+    ],
+    "merchants": [
+      "台灣中油"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "中油 Pay"
+    ],
+    "requirements": [
+      "用中油 Pay 付款，單筆實付滿 NT$50",
+      "用行動會員卡積點"
+    ],
+    "reward_usage": [
+      "5,000 點折 NT$25 加油金，或 100 點折 NT$1 複合商店消費"
+    ],
+    "min_spend": 50,
+    "quota": null,
+    "exclusions": [
+      "自助加油機"
+    ],
+    "stacking": "2 倍包含原本的 1 倍；可和中信紅利點數同時累積",
+    "start_date": "2027-01-01",
+    "end_date": "2027-02-28",
+    "registration": null,
+    "evidence": {
+      "reward_text": "汽油1元2點、柴油2元2點",
+      "stacking": "中油VIP點數2倍回饋含原1倍積點"
+    },
+    "updated_at": "2026-12-30T05:59:36+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-cpc-monday-mall",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-cpc"
+    ],
+    "tiers": null,
+    "title": "週一中油行動商城，會員點數 2 倍",
+    "official_name": "週一會員日",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "中油會員點數",
+    "components": [],
+    "reward_text": "中油會員點數 2 倍",
+    "is_max_rate": false,
+    "channels": [
+      "網購"
+    ],
+    "merchants": [
+      "中油行動商城"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "週一在中油行動商城刷中油聯名卡，不限金額"
+    ],
+    "reward_usage": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-02-28",
+    "registration": null,
+    "evidence": {
+      "reward_text": "週一行動商城會員日，刷卡享不限金額VIP點數2倍回饋"
+    },
+    "updated_at": "2026-12-30T05:59:36+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-cpc-friday",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-cpc"
+    ],
+    "tiers": null,
+    "title": "週五中油 Pay 加油滿 500 元送儲值優惠券",
+    "official_name": "週五加油日",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "儲值優惠券",
+    "components": [],
+    "reward_text": "儲值優惠券 1 張",
+    "is_max_rate": false,
+    "channels": [
+      "加油"
+    ],
+    "merchants": [
+      "台灣中油"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "中油 Pay"
+    ],
+    "requirements": [
+      "週五用中油 Pay 綁定中油聯名卡加油，單筆實付滿 NT$500",
+      "每個中油 Pay 帳號每天限一次"
+    ],
+    "reward_usage": [
+      "儲值優惠券：用中油聯名卡在中油 Pay 線上儲值捷利卡，單筆滿 NT$500，可換 1 張 NT$10 電子油券；7 天內有效",
+      "電子油券：加油時折抵，加油金額要達到面額；3 個月內有效"
+    ],
+    "min_spend": 500,
+    "quota": null,
+    "exclusions": [
+      "捷利卡儲值或加油",
+      "行動商城消費"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-02-28",
+    "registration": null,
+    "evidence": {
+      "reward_text": "儲值500元贈10元油券，不含捷利卡/行動商城交易"
+    },
+    "updated_at": "2026-12-30T05:59:36+08:00"
+  }
+]

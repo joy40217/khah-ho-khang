@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T05:12:47+08:00",
+  "updated_at": "2026-12-30T05:59:36+08:00",
   "banks": [
     {
       "id": "sinopac",
@@ -10,6 +10,11 @@
       "id": "dbs",
       "name": "星展銀行",
       "link_note": "星展銀行的網站條款禁止未經同意建立連結，本站不提供連結，請自行到官網查詢。"
+    },
+    {
+      "id": "ctbc",
+      "name": "中國信託（中信）",
+      "link_note": "中國信託的網站條款對使用連結有限制，本站不提供連結，請自行到官網查詢。"
     }
   ],
   "cards": [
@@ -144,6 +149,29 @@
       "fee_waiver": "首年免。之後符合一項即可：全年使用電子帳單；正卡年刷 12 次，或滿 NT$30,000",
       "review_urls": [],
       "review_cycle": "half",
+      "checked_at": "2026-12-30"
+    },
+    {
+      "id": "ctbc-cpc",
+      "bank": "ctbc",
+      "name": "中油聯名卡",
+      "reward_unit": "紅利點數",
+      "base_rates": {
+        "domestic": null,
+        "overseas": null,
+        "insurance": null
+      },
+      "base_text": "一般消費 NT$30 得 1 點紅利，當月帳單滿 NT$3,000 才累積，有電子帳單或自動扣繳則不限（100 點可折 NT$8 加油金）",
+      "base_exclusions": [
+        { "channel": "超商", "merchants": [] },
+        { "channel": "量販", "merchants": ["全聯", "大全聯"] },
+        { "channel": "海外", "merchants": ["歐洲實體商店"] }
+      ],
+      "annual_fee": 1800,
+      "supplementary_fee": "NT$900，免年費條件和正卡相同。已停發的白金卡：正卡 NT$1,500、附卡 NT$750",
+      "fee_waiver": "首年免。之後符合一項即可：電子或行動帳單；中信帳戶自動扣繳卡費；綁定中油 Pay",
+      "review_urls": [],
+      "review_cycle": "quarter",
       "checked_at": "2026-12-30"
     }
   ]
