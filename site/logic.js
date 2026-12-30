@@ -46,6 +46,11 @@ export function registrationKey(promo, now) {
 // 不符資格的勾選跟著整個活動，不會每月、每季失效。新檔期是新的 id，會重新列出。
 export const skipKey = (promo) => `skip:${promo.id}`;
 
+// 沒興趣只影響待處理的分組，不影響登錄狀態和回饋率，因為之後仍然可以登錄。有效範圍和不符資格相同。
+export const ignoreKey = (promo) => `ignore:${promo.id}`;
+export const isIgnored = (promo, registered, state) =>
+  registered[ignoreKey(promo)] === true && ['open', 'waiting'].includes(state);
+
 // state: none 免登錄 / done 已登錄 / skipped 不符資格 / open 可登錄 / waiting 尚未開放 / closed 已截止
 // window 為 null 且 state 是 open，代表官網沒寫登錄時間。
 export function registrationState(promo, registered, now) {
@@ -105,7 +110,8 @@ export function pendingGroups(promos, cards, mine, registered, now) {
   const items = promos
     .filter((p) => promoStatus(p, now) !== 'ended' && !isNewOnly(p) && myCards.some((c) => appliesToCard(p, c)))
     .map((promo) => ({ promo, reg: registrationState(promo, registered, now) }));
-  const inState = (state) => items.filter((i) => i.reg.state === state);
+  const ignored = ({ promo, reg }) => isIgnored(promo, registered, reg.state);
+  const inState = (state) => items.filter((i) => i.reg.state === state && !ignored(i));
   const endsAt = ({ promo }) => (promo.end_date ? endMs(promo.end_date) : Infinity);
   const closesAt = ({ promo, reg }) => endMs(reg.window?.closes_at ?? promo.end_date ?? '9999-12-31');
 
@@ -116,9 +122,44 @@ export function pendingGroups(promos, cards, mine, registered, now) {
       .filter(({ promo }) => isReward(promo) && promo.end_date && daysUntil(promo.end_date, now) <= SOON_DAYS)
       .sort(byKey(endsAt)),
     done: inState('done').sort(byKey(endsAt)),
+    ignored: items.filter(ignored).sort(byKey(endsAt)),
     skipped: inState('skipped').sort(byKey(endsAt)),
   };
 }
+
+// ---- 分組 ----
+
+// 每家店要各自登錄、其他內容相同的優惠，資料各一筆，畫面收成一張卡。
+// 收在同一組第一筆的位置。key 用來再細分，例如依通路只收回饋率相同的。
+export function groupPromos(items, key = () => null) {
+  const groups = new Map();
+  items.forEach((item, i) => {
+    const { bank, group } = item.promo;
+    const id = group ? JSON.stringify([bank, group, key(item)]) : i;
+    if (groups.has(id)) groups.get(id).push(item);
+    else groups.set(id, [item]);
+  });
+  return [...groups.values()];
+}
+
+const SHARED_LISTS = ['regions', 'payment_methods', 'requirements', 'reward_usage', 'exclusions'];
+
+// 整組的內容：商店和通路全部列出，條件等清單只留每家店都有的。
+export function mergeGroup(promos) {
+  const all = (field) => [...new Set(promos.flatMap((p) => p[field]))];
+  const shared = (field) => promos[0][field].filter((v) => promos.every((p) => p[field].includes(v)));
+  return {
+    ...promos[0],
+    title: `${promos[0].group}（${promos.length} 家）`,
+    channels: all('channels'),
+    merchants: all('merchants'),
+    ...Object.fromEntries(SHARED_LISTS.map((field) => [field, shared(field)])),
+  };
+}
+
+// 這家店和整組不同的地方。
+export const ownLists = (promo, merged) =>
+  Object.fromEntries(SHARED_LISTS.map((field) => [field, promo[field].filter((v) => !merged[field].includes(v))]));
 
 const BASE_KIND = { 海外: 'overseas', 保費: 'insurance' };
 

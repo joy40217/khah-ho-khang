@@ -20,13 +20,17 @@ CARDS_VALIDATOR = Draft202012Validator(CARDS_SCHEMA, format_checker=FormatChecke
 PART = {"label": "加碼", "rate": 5, "cap_type": "amount", "cap": 300, "cap_period": "month", "needs_registration": False}
 REGISTRATION = {"frequency": "once", "windows": [], "quota": None, "method": None, "url": None}
 PROMO = {
-    "id": "x-2026q4-a", "bank": "x", "cards": ["x-card"], "tiers": None, "title": "測試", "official_name": None, "source_url": "https://example.com/",
+    "id": "x-2026q4-a", "bank": "x", "cards": ["x-card"], "tiers": None, "group": None, "title": "測試", "official_name": None, "source_url": "https://example.com/",
     "kind": "reward", "audience": "existing", "reward_unit": "現金", "components": [PART], "reward_text": None, "is_max_rate": False,
     "channels": ["網購"], "merchants": [], "regions": [], "payment_methods": [], "requirements": [], "reward_usage": [], "min_spend": None,
     "quota": None, "exclusions": [], "stacking": None, "start_date": "2026-10-01", "end_date": "2026-12-31",
     "registration": None, "evidence": {}, "updated_at": "2026-12-28T03:12:00+08:00",
 }
 
+GROUP_SAME = [
+    "cards", "tiers", "official_name", "source_url", "kind", "audience", "reward_unit", "components", "reward_text",
+    "is_max_rate", "min_spend", "quota", "stacking", "start_date", "end_date", "registration",
+]
 
 BANK = {"id": "x", "name": "測試銀行", "link_note": None}
 CARD = {
@@ -66,6 +70,17 @@ def consistency_errors(data, promos):
             found.append(f"{promo['id']}：銀行限制連結，不可放網址")
         if not limited and not promo["source_url"]:
             found.append(f"{promo['id']}：缺少 source_url")
+    # 同組的優惠在畫面上共用一張卡，這些欄位不同就不能放在一起。
+    groups = {}
+    for promo in promos:
+        if promo["group"]:
+            groups.setdefault((promo["bank"], promo["group"]), []).append(promo)
+    for (_, name), members in groups.items():
+        if len(members) < 2:
+            found.append(f"{name}：只有一筆，不需要分組")
+        for field in GROUP_SAME:
+            if any(m[field] != members[0][field] for m in members):
+                found.append(f"{name}：同組的 {field} 不一致")
     return found
 
 
@@ -123,7 +138,8 @@ class SchemaTest(unittest.TestCase):
         limited = {"link_note": "此銀行限制連結，請自行到官網查詢。"}
         no_link = {**PROMO, "source_url": None}
         with_register = {**no_link, "registration": {**REGISTRATION, "url": "https://example.com/"}}
-        ok = [(info(), [PROMO]), (info(limited, {"review_urls": []}), [no_link])]
+        grouped = {**PROMO, "group": "指定商店"}
+        ok = [(info(), [grouped, {**grouped, "merchants": ["甲"], "requirements": ["限門市"]}]), (info(), [PROMO]), (info(limited, {"review_urls": []}), [no_link])]
         bad = {
             "限制連結卻有官網連結": (info(limited, {"review_urls": []}), [PROMO]),
             "限制連結卻有登錄連結": (info(limited, {"review_urls": []}), [with_register]),
@@ -131,6 +147,8 @@ class SchemaTest(unittest.TestCase):
             "可放連結卻沒有官網連結": (info(), [no_link]),
             "可放連結卻沒有查核頁": (info(card={"review_urls": []}), []),
             "查核日在未來": (info(card={"checked_at": "2026-12-29"}), []),
+            "同組回饋不同": (info(), [grouped, {**grouped, "components": [{**PART, "rate": 3}]}]),
+            "同組只有一筆": (info(), [grouped]),
             "銀行不存在": (info(card={"bank": "y"}), []),
             "卡片重複": (info(cards=[CARD, CARD]), []),
         }
