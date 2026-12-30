@@ -91,7 +91,18 @@ export function attainableRate(promo, regState) {
   return 0;
 }
 
-export const appliesToCard = (promo, card) => promo.cards.includes(card.id);
+// 帶上訪客選的卡別。沒選就不加，當作全部都適用。已經下架的卡別略過。
+export const withTiers = (cards, picks) => cards.map((card) => {
+  const picked = card.tiers.filter((t) => picks[card.id]?.includes(t));
+  return picked.length > 0 ? { ...card, picked } : card;
+});
+
+// 優惠寫的卡別都不是這張卡的卡別時，無法判斷，照樣列出。
+export function appliesToCard(promo, card) {
+  if (!promo.cards.includes(card.id)) return false;
+  const limits = card.picked ? promo.tiers?.filter((t) => card.tiers.includes(t)) ?? [] : [];
+  return limits.length === 0 || limits.some((t) => card.picked.includes(t));
+}
 
 // 新戶和新卡優惠：不列入待處理和通路比較，在卡片頁和搜尋結果收合顯示。
 // 帳戶活動例外：持卡人也可能是帳戶新戶，照一般優惠處理。

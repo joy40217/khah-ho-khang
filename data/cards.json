@@ -22,6 +22,7 @@
       "id": "sinopac-insurance",
       "bank": "sinopac",
       "name": "保倍卡",
+      "tiers": ["御璽卡", "鈦金卡", "晶緻卡", "白金卡"],
       "reward_unit": "現金",
       "base_rates": {
         "domestic": null,
@@ -44,6 +45,7 @@
       "id": "sinopac-mitsui-outlet",
       "bank": "sinopac",
       "name": "三井 OUTLET 聯名卡",
+      "tiers": ["御璽卡", "鈦金商務卡", "晶緻卡"],
       "reward_unit": "豐點",
       "base_rates": {
         "domestic": 0.3,
@@ -66,6 +68,7 @@
       "id": "sinopac-dawho-debit",
       "bank": "sinopac",
       "name": "DAWHO 現金回饋簽帳金融卡",
+      "tiers": [],
       "reward_unit": "現金",
       "base_rates": {
         "domestic": 0.6,
@@ -88,6 +91,7 @@
       "id": "sinopac-dawho-credit",
       "bank": "sinopac",
       "name": "DAWHO 現金回饋信用卡",
+      "tiers": [],
       "reward_unit": "現金",
       "base_rates": {
         "domestic": 1,
@@ -110,6 +114,7 @@
       "id": "sinopac-dual-currency",
       "bank": "sinopac",
       "name": "幣倍卡",
+      "tiers": ["幣倍信用卡", "幣倍金融信用卡"],
       "reward_unit": "現金",
       "base_rates": {
         "domestic": 1,
@@ -132,6 +137,7 @@
       "id": "dbs-aov",
       "bank": "dbs",
       "name": "傳說對決聯名卡",
+      "tiers": [],
       "reward_unit": "現金積點",
       "base_rates": {
         "domestic": 0.2,
@@ -155,6 +161,7 @@
       "id": "ctbc-cpc",
       "bank": "ctbc",
       "name": "中油聯名卡",
+      "tiers": ["御璽卡", "白金卡"],
       "reward_unit": "紅利點數",
       "base_rates": {
         "domestic": null,
@@ -178,6 +185,7 @@
       "id": "ctbc-line-pay",
       "bank": "ctbc",
       "name": "LINE Pay 信用卡",
+      "tiers": ["商務御璽卡", "御璽卡", "晶緻卡"],
       "reward_unit": "LINE POINTS",
       "base_rates": {
         "domestic": 1,

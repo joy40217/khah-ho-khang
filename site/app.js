@@ -1,12 +1,13 @@
 import {
   SOON_DAYS, appliesToCard, attainableRate, calendarEvents, calendarFile, channelView, daysUntil, diffRows, findUpdates, fullRate, groupPromos,
-  ignoreKey, isAccount, isIgnored, isNewOnly, isOutdated, isReward, markSeen, mergeChanges, mergeGroup, ownLists, pendingGroups, promoStatus, registrationKey, registrationState, search, seenCard, skipKey, takeSnapshots, twDate,
+  ignoreKey, isAccount, isIgnored, isNewOnly, isOutdated, isReward, markSeen, mergeChanges, mergeGroup, ownLists, pendingGroups, promoStatus, registrationKey, registrationState, search, seenCard, skipKey, takeSnapshots, twDate, withTiers,
 } from './logic.js';
 
 // 本機從 repo 根目錄開 /site/；部署時 data/ 會放在網站根目錄底下。
 const DATA = location.pathname.includes('/site/') ? '../data/' : 'data/';
 const REGISTERED_KEY = 'khah-ho-khang.registered';
 const MINE_KEY = 'khah-ho-khang.my-cards';
+const TIERS_KEY = 'khah-ho-khang.my-tiers';
 const SEEN_KEY = 'khah-ho-khang.seen';
 const SNAPSHOT_KEY = 'khah-ho-khang.snapshots'; // 看過的優惠內容，用來列出「這次更新」
 const NEW_CARDS_LIMIT = 3; // 新收錄的卡片超過這個數量就收合
@@ -32,6 +33,7 @@ const ui = { tab: 'pending', channel: null, onlyMine: true, open: new Set(), pin
 const db = { cards: [], banks: [], channels: [], promos: [], demoNow: null };
 let registered = load(REGISTERED_KEY, {});
 let mine = new Set();
+let tiers = load(TIERS_KEY, {}); // { 卡片 id: [選了哪些卡別] }
 let seen = null;
 let snapshots = {};
 let incomplete = false;
@@ -97,12 +99,26 @@ function setMine(id, value) {
   render();
 }
 
-const currentUpdates = () => findUpdates(db, mine, seen, now());
+function setTier(card, tier, value) {
+  const picked = new Set(load(TIERS_KEY, tiers)[card.id]);
+  if (value) picked.add(tier);
+  else picked.delete(tier);
+  tiers = { ...load(TIERS_KEY, tiers), [card.id]: card.tiers.filter((t) => picked.has(t)) };
+  save(TIERS_KEY, tiers);
+  // 只補上新選卡別的內容，不標為已讀，選錯再選回來時更新提示才不會消失。
+  snapshots = { ...snapshots, ...takeSnapshots(myDb(), mine, seen, snapshots, incomplete) };
+  save(SNAPSHOT_KEY, snapshots, true);
+  render();
+}
+
+// 帶上卡別的資料，用在只跟「我的卡」有關的判斷。
+const myDb = () => ({ promos: db.promos, cards: withTiers(db.cards, tiers) });
+const currentUpdates = () => findUpdates(myDb(), mine, seen, now());
 
 // 沒有未讀更新的項目記成目前的版本，之後才勾選的卡片不會把舊優惠當成更新。
 function rememberSeen(updates) {
   seen = markSeen(db, seen, updates, incomplete);
-  snapshots = takeSnapshots(db, mine, seen, snapshots, incomplete);
+  snapshots = takeSnapshots(myDb(), mine, seen, snapshots, incomplete);
   save(SNAPSHOT_KEY, snapshots, true);
   save(SEEN_KEY, seen, true);
 }
@@ -156,7 +172,13 @@ function daysText(s) {
 const bankName = (id) => db.banks.find((b) => b.id === id)?.name ?? id;
 const linkNote = (id) => db.banks.find((b) => b.id === id)?.link_note ?? null;
 const cardName = (card) => `${bankName(card.bank)} ${card.name}`;
-const myCards = () => db.cards.filter((c) => mine.has(c.id));
+const myCards = () => myDb().cards.filter((c) => mine.has(c.id));
+// 卡別加上國際組織，訪客看卡面標誌就能對照。訪客瀏覽器裡的舊內容可能已經有加，不重複。
+const TIER_BRANDS = [['御璽', 'VISA'], ['鈦金', 'Mastercard'], ['晶緻', 'JCB']];
+function tierName(tier) {
+  const brand = TIER_BRANDS.find(([name]) => tier.includes(name))?.[1];
+  return brand && !tier.includes('（') ? `${tier}（${brand}）` : tier;
+}
 const isMine = (promo) => myCards().some((c) => appliesToCard(promo, c));
 
 // ---- 優惠卡片 ----
@@ -221,7 +243,7 @@ function promoRows(p) {
     ['標題', p.title],
     ['類型', KIND[p.kind] ?? '消費回饋'],
     ['對象', AUDIENCE[p.audience]],
-    ['適用卡等', p.tiers],
+    ['適用卡別', p.tiers?.map(tierName)],
     ['回饋', p.reward_text ?? (rate === null ? '未載明' : `${p.is_max_rate ? '最高 ' : ''}${rate}% ${p.reward_unit}`)],
     ['回饋組成', p.components.map((part) => partText(part, p.reward_unit))],
     ['活動期間', periodText(p)],
@@ -442,7 +464,7 @@ function promoCard(promo, { cards, badge, flag, members, showChanges } = {}) {
       h('li', {}, periodText(promo)),
       !isAccount(promo) && promo.channels.map((c) => h('li', {}, c)),
       limits.map((c) => h('li', {}, c)),
-      promo.tiers?.map((t) => h('li', {}, `限${t}`))),
+      promo.tiers?.map((t) => h('li', {}, `限${tierName(t)}`))),
 
     facts([
       ['指定商店', merchantText(promo)],
@@ -547,7 +569,7 @@ function channelLead(best, base, cards) {
     const notes = [
       best.reg.state === 'open' && '要先登錄',
       best.reg.state === 'waiting' && '登錄尚未開放',
-      best.promo.tiers && `限${best.promo.tiers.join('、')}`,
+      best.promo.tiers && `限${best.promo.tiers.map(tierName).join('、')}`,
       best.promo.merchants.length > 0 && '限指定商店',
       best.promo.payment_methods.length > 0 && '限指定付款方式',
       best.promo.min_spend !== null && '有最低消費',
@@ -636,8 +658,23 @@ function promoList(promos, options, key) {
   ];
 }
 
+function tierPicker(card) {
+  if (!mine.has(card.id) || card.tiers.length === 0) return null;
+  const picked = tiers[card.id] ?? [];
+  return h('fieldset', { class: 'tiers' },
+    h('legend', {}, '我的卡別', h('span', { class: 'muted' }, '可複選，沒選就全部列出')),
+    h('div', { class: 'checks' }, card.tiers.map((t) => h('label', { class: 'check' },
+      h('input', {
+        type: 'checkbox', checked: picked.includes(t), 'data-focus': `tier:${card.id}:${t}`,
+        onchange: (e) => setTier(card, t, e.target.checked),
+      }), tierName(t)))));
+}
+
 function cardItem(card) {
   const promos = db.promos.filter((p) => appliesToCard(p, card) && promoStatus(p, now()) !== 'ended');
+  // 有選卡別時，其他卡別的優惠收合在最後。
+  const [own] = mine.has(card.id) ? withTiers([card], tiers) : [card];
+  const others = promos.filter((p) => !appliesToCard(p, own));
   return h('article', { class: 'card-item' },
     h('div', { class: 'card-head' },
       h('h3', {}, cardName(card)),
@@ -647,6 +684,7 @@ function cardItem(card) {
           'aria-label': `我有這張卡：${cardName(card)}`,
           onchange: (e) => setMine(card.id, e.target.checked),
         }), '我有這張卡')),
+    tierPicker(card),
     h('ul', { class: 'chips' },
       h('li', {}, `最後查核 ${dateText(card.checked_at)}`),
       isOutdated(card, now()) && h('li', { class: 'warn' }, '可能不是最新')),
@@ -658,7 +696,9 @@ function cardItem(card) {
         ['附卡年費', card.supplementary_fee ?? '未載明'],
         ['免年費', card.fee_waiver ?? '未載明'],
       ]),
-      promoList(promos, { cards: [card] }, card.id),
+      promoList(promos.filter((p) => !others.includes(p)), { cards: [card] }, card.id),
+      others.length > 0 && fold(`${card.id}:other-tiers`, `其他卡別的優惠（${countPromos(others)}）`,
+        () => promoCards(others.map((promo) => ({ promo })), () => ({ cards: [card] }))),
     ]));
 }
 
@@ -687,7 +727,7 @@ function searchPage(query) {
 function render() {
   const focus = document.activeElement?.dataset?.focus;
   const query = searchInput.value.trim();
-  const groups = pendingGroups(db.promos, db.cards, mine, registered, now());
+  const groups = pendingGroups(db.promos, myDb().cards, mine, registered, now());
   const active = db.promos.filter((p) => isMine(p) && !isNewOnly(p) && promoStatus(p, now()) === 'active');
   const closingSoon = groups.open.filter(({ promo, reg }) => {
     const closes = reg.window?.closes_at ?? promo.end_date;
@@ -763,9 +803,10 @@ async function start() {
 }
 
 window.addEventListener('storage', (e) => {
-  if (![REGISTERED_KEY, MINE_KEY, SEEN_KEY].includes(e.key)) return;
+  if (![REGISTERED_KEY, MINE_KEY, TIERS_KEY, SEEN_KEY].includes(e.key)) return;
   registered = load(REGISTERED_KEY, {});
   mine = loadMine();
+  tiers = load(TIERS_KEY, {});
   seen = load(SEEN_KEY, null);
   snapshots = load(SNAPSHOT_KEY, {});
   render();
