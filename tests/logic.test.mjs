@@ -101,6 +101,9 @@ test('新戶與新卡優惠：卡片頁和搜尋看得到，待處理和通路�
   const now = at('2026-12-28T09:00:00');
   assert.equal(L.appliesToCard(p, card), true);
   assert.equal(L.search('首刷禮', { cards: [card], banks: [], promos: [p] }, now).promos.length, 1);
+  // 官網名稱也搜尋得到，沒有名稱時不出錯。
+  const named = { ...p, official_name: '一卡雙點數' };
+  assert.equal(L.search('一卡雙點數', { cards: [card], banks: [], promos: [named, { ...p, official_name: null }] }, now).promos.length, 1);
   const pending = L.pendingGroups([p], [card], mine, {}, now);
   assert.equal(Object.values(pending).flat().length, 0);
   const view = L.channelView([p], [card], '網購', {}, now);

@@ -67,9 +67,9 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "id", "bank", "cards", "tiers", "title", "source_url", "kind", "audience", "reward_unit",
+        "id", "bank", "cards", "tiers", "title", "official_name", "source_url", "kind", "audience", "reward_unit",
         "components", "reward_text", "is_max_rate", "channels", "merchants", "regions",
-        "payment_methods", "requirements", "min_spend", "quota", "exclusions", "stacking",
+        "payment_methods", "requirements", "reward_usage", "min_spend", "quota", "exclusions", "stacking",
         "start_date", "end_date", "registration", "evidence", "updated_at"
       ],
       "properties": {
@@ -83,6 +83,10 @@
           ]
         },
         "title": { "$ref": "#/$defs/text" },
+        "official_name": {
+          "description": "官網上的活動名稱，方便訪客到官網搜尋。只放短名稱，官網沒有明確名稱就填 null。",
+          "anyOf": [{ "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" }, { "type": "null" }]
+        },
         "source_url": {
           "description": "只有銀行限制連結（cards.json 的 link_note 有值）時才填 null，測試會檢查。",
           "anyOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }]
@@ -106,6 +110,7 @@
         "regions": { "$ref": "#/$defs/textList" },
         "payment_methods": { "$ref": "#/$defs/textList" },
         "requirements": { "$ref": "#/$defs/textList" },
+        "reward_usage": { "$ref": "#/$defs/textList" },
         "min_spend": { "type": ["number", "null"], "exclusiveMinimum": 0 },
         "quota": { "$ref": "#/$defs/nullableText" },
         "exclusions": { "$ref": "#/$defs/textList" },
@@ -119,7 +124,7 @@
           "propertyNames": {
             "enum": [
               "cards", "tiers", "audience", "reward_unit", "components", "reward_text", "is_max_rate",
-              "channels", "merchants", "regions", "payment_methods", "requirements", "min_spend",
+              "channels", "merchants", "regions", "payment_methods", "requirements", "reward_usage", "min_spend",
               "quota", "exclusions", "stacking", "start_date", "end_date", "registration"
             ]
           },

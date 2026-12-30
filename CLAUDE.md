@@ -64,6 +64,7 @@ py -3.13 -m venv .venv          # 只需做一次
 | `id` | 銀行代碼＋活動代碼。新檔期用新的 id |
 | `bank`、`cards`、`tiers` | 銀行、適用卡片 id、適用卡等（`null`＝未區分） |
 | `title`、`source_url` | 自己改寫的標題、官網連結（只有銀行限制連結時才填 `null`） |
+| `official_name` | 官網上的活動名稱，讓訪客能到官網搜尋。照官網文字連續抄短名稱（最多 40 字），不放整句說明；沒有明確名稱就填 `null` |
 | `kind` | 優惠類型：`reward` 消費回饋（含折扣、分期、滿額禮）／`perk` 卡片禮遇（持卡可用的服務或優惠價，例如停車、住宿）／`limited` 限量活動（限量贈品、抽獎）／`account` 帳戶活動（有銀行帳戶就能參加，不必持有卡片） |
 | `audience` | `existing` 既有卡友／`new` 新戶或新卡（實際條件寫在 `requirements`）／`payroll` 薪轉戶 |
 | `reward_unit` | 回饋單位，例如現金、LINE POINTS、哩程 |
@@ -73,6 +74,7 @@ py -3.13 -m venv .venv          # 只需做一次
 | `channels`、`merchants` | 通路（只能用 `channels.json` 的詞）、指定商店（空陣列＝不限） |
 | `regions`、`payment_methods` | 地區、付款方式限制（空陣列＝不限） |
 | `requirements` | 達成條件，例如自動扣繳、電子帳單 |
+| `reward_usage` | 拿到回饋後怎麼用，例如點數折抵比例、折抵方式、使用期限。這些不是達成條件，不寫在 `requirements`；沒有就填空陣列 |
 | `min_spend`、`quota`、`exclusions`、`stacking` | 最低消費、回饋名額、排除項目、可否疊加 |
 | `start_date`、`end_date` | 活動期間，只寫日期。沒寫就填 `null` |
 | `registration` | `null`＝免登錄。否則含 `frequency`（`once`／`month`／`quarter`，沒寫填 `null`）、`windows[]`（`opens_at`、`closes_at`）、`quota`、`method`、`url` |

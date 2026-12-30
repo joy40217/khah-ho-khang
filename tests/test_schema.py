@@ -20,9 +20,9 @@ CARDS_VALIDATOR = Draft202012Validator(CARDS_SCHEMA, format_checker=FormatChecke
 PART = {"label": "加碼", "rate": 5, "cap_type": "amount", "cap": 300, "cap_period": "month", "needs_registration": False}
 REGISTRATION = {"frequency": "once", "windows": [], "quota": None, "method": None, "url": None}
 PROMO = {
-    "id": "x-2026q4-a", "bank": "x", "cards": ["x-card"], "tiers": None, "title": "測試", "source_url": "https://example.com/",
+    "id": "x-2026q4-a", "bank": "x", "cards": ["x-card"], "tiers": None, "title": "測試", "official_name": None, "source_url": "https://example.com/",
     "kind": "reward", "audience": "existing", "reward_unit": "現金", "components": [PART], "reward_text": None, "is_max_rate": False,
-    "channels": ["網購"], "merchants": [], "regions": [], "payment_methods": [], "requirements": [], "min_spend": None,
+    "channels": ["網購"], "merchants": [], "regions": [], "payment_methods": [], "requirements": [], "reward_usage": [], "min_spend": None,
     "quota": None, "exclusions": [], "stacking": None, "start_date": "2026-10-01", "end_date": "2026-12-31",
     "registration": None, "evidence": {}, "updated_at": "2026-12-28T03:12:00+08:00",
 }
