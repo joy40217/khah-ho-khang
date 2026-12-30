@@ -8,6 +8,7 @@
     "tiers": [
       "御璽卡"
     ],
+    "group": null,
     "title": "中油加油 3 倍紅利，約 0.8%",
     "official_name": "一卡雙點數",
     "source_url": null,
@@ -65,6 +66,7 @@
       "ctbc-cpc"
     ],
     "tiers": null,
+    "group": null,
     "title": "中油加油另外累積中油會員點數",
     "official_name": "一卡雙點數",
     "source_url": null,
@@ -114,6 +116,7 @@
     "tiers": [
       "御璽卡"
     ],
+    "group": null,
     "title": "免費道路救援一年 3 次",
     "official_name": "免費道路救援",
     "source_url": null,
@@ -166,6 +169,7 @@
       "ctbc-cpc"
     ],
     "tiers": null,
+    "group": null,
     "title": "刷卡付交通票款或團費享旅平險和不便險",
     "official_name": "旅平險",
     "source_url": null,
@@ -216,6 +220,7 @@
       "ctbc-cpc"
     ],
     "tiers": null,
+    "group": null,
     "title": "新戶辦卡最高送 500 元刷卡金",
     "official_name": "新戶/新卡滿額禮",
     "source_url": null,
@@ -260,6 +265,7 @@
       "ctbc-cpc"
     ],
     "tiers": null,
+    "group": null,
     "title": "中信舊戶新辦此卡最高送 200 元刷卡金",
     "official_name": "新戶/新卡滿額禮",
     "source_url": null,
@@ -304,6 +310,7 @@
       "ctbc-cpc"
     ],
     "tiers": null,
+    "group": null,
     "title": "首次綁定中油 Pay 送 2 張儲值優惠券",
     "official_name": "綁卡禮",
     "source_url": null,
@@ -351,6 +358,7 @@
       "ctbc-cpc"
     ],
     "tiers": null,
+    "group": null,
     "title": "中油 Pay 儲值捷利卡最高 4%",
     "official_name": "行動捷利卡線上儲值",
     "source_url": null,
@@ -415,6 +423,7 @@
       "ctbc-cpc"
     ],
     "tiers": null,
+    "group": null,
     "title": "中油 Pay 加油，中油會員點數 2 倍",
     "official_name": "中油Pay加油消費",
     "source_url": null,
@@ -463,6 +472,7 @@
       "ctbc-cpc"
     ],
     "tiers": null,
+    "group": null,
     "title": "週一中油行動商城，會員點數 2 倍",
     "official_name": "週一會員日",
     "source_url": null,
@@ -503,6 +513,7 @@
       "ctbc-cpc"
     ],
     "tiers": null,
+    "group": null,
     "title": "週五中油 Pay 加油滿 500 元送儲值優惠券",
     "official_name": "週五加油日",
     "source_url": null,

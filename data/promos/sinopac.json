@@ -6,6 +6,7 @@
       "sinopac-insurance"
     ],
     "tiers": null,
+    "group": null,
     "title": "新辦保倍卡，保費加碼 3%",
     "official_name": "新卡保費最高4.2%回饋",
     "source_url": null,
@@ -74,6 +75,7 @@
       "sinopac-insurance"
     ],
     "tiers": null,
+    "group": null,
     "title": "新戶首刷禮",
     "official_name": "喜迎新戶！好禮4選1",
     "source_url": null,
@@ -117,6 +119,7 @@
     "tiers": [
       "鈦金卡（Mastercard）"
     ],
+    "group": null,
     "title": "新辦 Mastercard 鈦金卡送 7-ELEVEN 即享券",
     "official_name": "新卡加碼贈7-ELEVEN即享券200元",
     "source_url": null,
@@ -169,6 +172,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "薪轉新戶行動支付加碼",
     "official_name": "新戶獨享行動支付加碼贈300元刷卡金",
     "source_url": null,
@@ -218,6 +222,7 @@
       "sinopac-insurance"
     ],
     "tiers": null,
+    "group": null,
     "title": "新辦保倍卡，保費加碼 3%",
     "official_name": "新卡保費最高4.2%回饋",
     "source_url": null,
@@ -286,6 +291,7 @@
       "sinopac-insurance"
     ],
     "tiers": null,
+    "group": null,
     "title": "新戶首刷禮",
     "official_name": "喜迎新戶！好禮3選1",
     "source_url": null,
@@ -329,6 +335,7 @@
     "tiers": [
       "鈦金卡（Mastercard）"
     ],
+    "group": null,
     "title": "新辦 Mastercard 鈦金卡送 7-ELEVEN 即享券",
     "official_name": "新卡加碼贈7-ELEVEN即享券200元",
     "source_url": null,
@@ -381,6 +388,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "薪轉新戶行動支付加碼",
     "official_name": "新戶獨享行動支付加碼贈300元刷卡金",
     "source_url": null,
@@ -433,6 +441,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "薪轉戶刷卡抽刷卡金",
     "official_name": "獨享「8,888元刷卡金」抽獎",
     "source_url": null,
@@ -496,6 +505,7 @@
       "sinopac-insurance"
     ],
     "tiers": null,
+    "group": null,
     "title": "保費現金回饋",
     "official_name": "1.2%現金回饋無上限",
     "source_url": null,
@@ -544,6 +554,7 @@
       "sinopac-insurance"
     ],
     "tiers": null,
+    "group": null,
     "title": "保費分期 0 利率",
     "official_name": "最高12期分期0利率",
     "source_url": null,
@@ -584,6 +595,7 @@
       "sinopac-insurance"
     ],
     "tiers": null,
+    "group": null,
     "title": "一般消費紅利 5 倍",
     "official_name": "紅利點數最高5倍回饋",
     "source_url": null,
@@ -623,6 +635,7 @@
       "sinopac-insurance"
     ],
     "tiers": null,
+    "group": null,
     "title": "一般消費分期 0 利率",
     "official_name": "單筆1,000元享3期分期0利率",
     "source_url": null,
@@ -668,6 +681,7 @@
       "鈦金卡",
       "晶緻卡"
     ],
+    "group": null,
     "title": "刷卡付機票或團費享旅平險和不便險",
     "official_name": "旅行綜合平安險",
     "source_url": null,
@@ -719,6 +733,7 @@
     "tiers": [
       "白金卡"
     ],
+    "group": null,
     "title": "刷卡付機票或團費享旅平險和不便險（白金卡）",
     "official_name": "旅行綜合平安險",
     "source_url": null,
@@ -771,6 +786,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "機場外圍免費停車",
     "official_name": "機場外圍停車",
     "source_url": null,
@@ -818,6 +834,7 @@
     "tiers": [
       "晶緻卡（JCB）"
     ],
+    "group": null,
     "title": "JCB 卡日韓泰實體消費加碼 2%",
     "official_name": "日韓泰2%加碼回饋",
     "source_url": null,
@@ -888,6 +905,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "館外餐飲與全盈+PAY 7% 刷卡金",
     "official_name": "特選通路7%刷卡金",
     "source_url": null,
@@ -958,6 +976,7 @@
     "tiers": [
       "晶緻卡（JCB）"
     ],
+    "group": null,
     "title": "JCB 卡日韓泰實體消費加碼 2%",
     "official_name": "日韓泰2%加碼回饋",
     "source_url": null,
@@ -1024,6 +1043,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "三井 OUTLET 館內消費最高 1% 豐點",
     "official_name": "豐點回饋最高1%無上限",
     "source_url": null,
@@ -1089,6 +1109,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "三井 OUTLET 館內消費最高 1% 豐點",
     "official_name": "豐點回饋最高1%無上限",
     "source_url": null,
@@ -1154,6 +1175,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "三井 OUTLET 聯名卡新戶首刷禮",
     "official_name": "新戶獨享首刷好禮2選1",
     "source_url": null,
@@ -1198,6 +1220,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "永豐舊戶新辦三井 OUTLET 聯名卡首刷禮",
     "official_name": "舊戶獨享首刷100元刷卡金",
     "source_url": null,
@@ -1242,6 +1265,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "三井 OUTLET 聯名卡新戶首刷禮",
     "official_name": "新戶獨享首刷好禮2選1",
     "source_url": null,
@@ -1286,6 +1310,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "永豐舊戶新辦三井 OUTLET 聯名卡首刷禮",
     "official_name": "舊戶獨享首刷100元刷卡金",
     "source_url": null,
@@ -1330,6 +1355,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "三井 OUTLET 指定店舖與餐飲折扣",
     "official_name": "館內購物餐飲85折起",
     "source_url": null,
@@ -1372,6 +1398,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "三井 OUTLET 林口、台南免費停車",
     "official_name": "館內免費停車",
     "source_url": null,
@@ -1414,6 +1441,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "三井 OUTLET 館內分期 0 利率",
     "official_name": "館內分期0利率",
     "source_url": null,
@@ -1459,6 +1487,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "三井 OUTLET 林口冬祭滿額贈",
     "official_name": "來店刷卡禮",
     "source_url": null,
@@ -1500,6 +1529,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "三井 OUTLET 台中港冬祭滿額贈",
     "official_name": "來店刷卡禮",
     "source_url": null,
@@ -1540,6 +1570,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "三井 OUTLET 台中港新年滿額贈",
     "official_name": "來店刷卡禮",
     "source_url": null,
@@ -1580,6 +1611,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "三井 OUTLET 台南新年滿額贈",
     "official_name": "來店刷卡禮",
     "source_url": null,
@@ -1620,6 +1652,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "三井 OUTLET 冬祭滿額禮（聯名卡）",
     "official_name": "滿額禮",
     "source_url": null,
@@ -1679,6 +1712,7 @@
       "sinopac-insurance"
     ],
     "tiers": null,
+    "group": null,
     "title": "三井 OUTLET 冬祭分期加碼",
     "official_name": "分期加碼送",
     "source_url": null,
@@ -1739,6 +1773,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "三井 OUTLET 紅利折抵消費",
     "official_name": "紅利變現金",
     "source_url": null,
@@ -1783,6 +1818,7 @@
       "sinopac-insurance"
     ],
     "tiers": null,
+    "group": null,
     "title": "三井 OUTLET 冬祭滿額禮（永豐信用卡）",
     "official_name": "滿額禮",
     "source_url": null,
@@ -1841,6 +1877,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "日本三井購物中心折扣",
     "official_name": "聯名卡獨享‧日本購物專屬禮遇",
     "source_url": null,
@@ -1888,6 +1925,7 @@
       "sinopac-mitsui-outlet"
     ],
     "tiers": null,
+    "group": null,
     "title": "和苑三井花園飯店 台北忠孝住宿優惠",
     "official_name": "和苑三井花園飯店 台北忠孝 住宿優惠",
     "source_url": null,
@@ -1934,6 +1972,7 @@
       "sinopac-dawho-debit"
     ],
     "tiers": null,
+    "group": null,
     "title": "DAWHO 新會員國內消費 10%",
     "official_name": null,
     "source_url": null,
@@ -1993,6 +2032,7 @@
       "sinopac-dawho-debit"
     ],
     "tiers": null,
+    "group": null,
     "title": "DAWHO 新會員國內消費 10%",
     "official_name": "國內一般消費享10%現金回饋",
     "source_url": null,
@@ -2052,6 +2092,7 @@
       "sinopac-dawho-debit"
     ],
     "tiers": null,
+    "group": null,
     "title": "12 種外幣消費最高 2.5%",
     "official_name": "外幣一般消費最高2.5%現金回饋無上限",
     "source_url": null,
@@ -2113,6 +2154,7 @@
       "sinopac-dawho-debit"
     ],
     "tiers": null,
+    "group": null,
     "title": "DAWHO × ISIC 開戶禮",
     "official_name": "DAWHO X ISIC",
     "source_url": null,
@@ -2156,6 +2198,7 @@
       "sinopac-dawho-debit"
     ],
     "tiers": null,
+    "group": null,
     "title": "海外提款免手續費",
     "official_name": "海外提款－免手續費優惠",
     "source_url": null,
@@ -2201,6 +2244,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "線上換匯減分",
     "official_name": "線上換匯－減分優惠",
     "source_url": null,
@@ -2239,6 +2283,7 @@
       "sinopac-dawho-debit"
     ],
     "tiers": null,
+    "group": null,
     "title": "跨行提款與轉帳免手續費",
     "official_name": "數位帳戶優惠與權益",
     "source_url": null,
@@ -2287,6 +2332,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "DAWHO 新朋友首登禮",
     "official_name": "首登禮新臺幣500元",
     "source_url": null,
@@ -2342,6 +2388,7 @@
       "sinopac-dawho-debit"
     ],
     "tiers": null,
+    "group": null,
     "title": "刷卡付機票或團費享旅平險和不便險（簽帳金融卡）",
     "official_name": "旅行綜合平安險",
     "source_url": null,
@@ -2391,6 +2438,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "刷卡抽大戶屋餐券",
     "official_name": "是大戶，就該享受大戶屋",
     "source_url": null,
@@ -2443,6 +2491,7 @@
       "sinopac-dawho-credit"
     ],
     "tiers": null,
+    "group": null,
     "title": "新戶指定行動支付最高 20%",
     "official_name": "指定行動支付享最高20%刷卡金",
     "source_url": null,
@@ -2504,6 +2553,7 @@
       "sinopac-dawho-credit"
     ],
     "tiers": null,
+    "group": null,
     "title": "大戶 Plus 國內消費 5%",
     "official_name": "高額現金回饋 大好刷!",
     "source_url": null,
@@ -2565,6 +2615,7 @@
       "sinopac-dawho-credit"
     ],
     "tiers": null,
+    "group": null,
     "title": "大戶 Plus 國外消費 6%",
     "official_name": "高額現金回饋 大好刷!",
     "source_url": null,
@@ -2628,6 +2679,7 @@
       "sinopac-dawho-credit"
     ],
     "tiers": null,
+    "group": null,
     "title": "大戶國內消費 3.5%",
     "official_name": "高額現金回饋 大好刷!",
     "source_url": null,
@@ -2690,6 +2742,7 @@
       "sinopac-dawho-credit"
     ],
     "tiers": null,
+    "group": null,
     "title": "大戶國外消費 4.5%",
     "official_name": "高額現金回饋 大好刷!",
     "source_url": null,
@@ -2754,6 +2807,7 @@
       "sinopac-dawho-credit"
     ],
     "tiers": null,
+    "group": null,
     "title": "大戶 Plus 悠遊卡自動加值 5%",
     "official_name": "高額現金回饋 大好刷!",
     "source_url": null,
@@ -2803,6 +2857,7 @@
       "sinopac-dawho-credit"
     ],
     "tiers": null,
+    "group": null,
     "title": "大戶悠遊卡自動加值 3%",
     "official_name": "高額現金回饋 大好刷!",
     "source_url": null,
@@ -2853,6 +2908,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "國外實體商店 6%",
     "official_name": "國內外精選通路+4%",
     "source_url": null,
@@ -2917,6 +2973,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "指定網購最高 6%",
     "official_name": "國內外精選通路+4%",
     "source_url": null,
@@ -2993,6 +3050,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "旅遊通路最高 6%",
     "official_name": "國內外精選通路+4%",
     "source_url": null,
@@ -3070,6 +3128,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "新申辦海外行動支付最高 8%",
     "official_name": "指定行動支付+2%",
     "source_url": null,
@@ -3144,6 +3203,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "海外消費抽刷卡金",
     "official_name": "歲末大獎驚喜抽",
     "source_url": null,
@@ -3185,6 +3245,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "海外單月滿額送刷卡金",
     "official_name": "海外滿額加倍賞",
     "source_url": null,
@@ -3238,6 +3299,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "新戶指定行動支付最高 20%",
     "official_name": "新戶指定行動支付最高享20%現金回饋",
     "source_url": null,
@@ -3299,6 +3361,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "保費現金回饋",
     "official_name": "保費1.2%現金回饋",
     "source_url": null,
@@ -3350,6 +3413,7 @@
     "tiers": [
       "幣倍金融信用卡"
     ],
+    "group": null,
     "title": "ATM 跨行免手續費 8 次",
     "official_name": "享8次免ATM跨行手續費",
     "source_url": null,
@@ -3394,6 +3458,7 @@
       "sinopac-dual-currency"
     ],
     "tiers": null,
+    "group": null,
     "title": "全球機場貴賓室或機場餐廳",
     "official_name": "U.First全球機場貴賓室/機場餐廳",
     "source_url": null,

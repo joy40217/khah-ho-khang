@@ -67,7 +67,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "id", "bank", "cards", "tiers", "title", "official_name", "source_url", "kind", "audience", "reward_unit",
+        "id", "bank", "cards", "tiers", "group", "title", "official_name", "source_url", "kind", "audience", "reward_unit",
         "components", "reward_text", "is_max_rate", "channels", "merchants", "regions",
         "payment_methods", "requirements", "reward_usage", "min_spend", "quota", "exclusions", "stacking",
         "start_date", "end_date", "registration", "evidence", "updated_at"
@@ -81,6 +81,10 @@
             { "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1, "uniqueItems": true },
             { "type": "null" }
           ]
+        },
+        "group": {
+          "description": "組名。內容相同、但每家店要各自登錄的優惠填同一個組名，畫面上收成一張卡；不分組填 null。同組必須相同的欄位由測試檢查。",
+          "$ref": "#/$defs/nullableText"
         },
         "title": { "$ref": "#/$defs/text" },
         "official_name": {

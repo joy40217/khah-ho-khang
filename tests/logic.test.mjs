@@ -146,6 +146,44 @@ test('不符資格：移出尚未登錄，換期後仍有效，取消後恢復',
   assert.equal(L.registrationState(window(null, '2026-12-27'), skipped, now).state, 'closed');
 });
 
+test('沒興趣：移出尚未登錄，不影響回饋率，已登錄的仍列在已登錄', () => {
+  const now = at('2026-12-28T09:00:00');
+  const p = promo({ registration: { frequency: 'month', windows: [] }, components: [part(1), part(9, true)] });
+  const ignored = { [L.ignoreKey(p)]: true };
+  const count = (registered, when = now) => {
+    const g = L.pendingGroups([p], [card], mine, registered, when);
+    return [g.open.length, g.done.length, g.ignored.length, g.skipped.length];
+  };
+  assert.deepEqual(count(ignored), [0, 0, 1, 0]);
+  assert.deepEqual(count({}), [1, 0, 0, 0]);
+  assert.deepEqual(count({ ...ignored, [L.registrationKey(p, now)]: true }), [0, 1, 0, 0]);
+  assert.deepEqual(count({ ...ignored, [L.skipKey(p)]: true }), [0, 0, 0, 1]);
+  assert.equal(L.channelView([p], [card], '網購', ignored, now).ranked[0].rate, 10);
+
+  const later = promo({ registration: { frequency: 'once', windows: [{ opens_at: '2026-12-30', closes_at: null }] } });
+  const groups = L.pendingGroups([later], [card], mine, ignored, now);
+  assert.deepEqual([groups.waiting.length, groups.ignored.length], [0, 1]);
+});
+
+test('分組：同組收在第一筆的位置，只留共同條件，差異留給各店', () => {
+  const store = (id, extra) => promo({
+    id, bank: 'b1', group: '指定商店', title: id, merchants: [id], regions: [], payment_methods: [],
+    requirements: ['先綁定'], reward_usage: [], exclusions: [], ...extra,
+  });
+  const a = store('a');
+  const b = store('b', { channels: ['餐飲'], requirements: ['先綁定', '限門市'] });
+  const items = [a, promo({ id: 'z', group: null }), b, store('c', { bank: 'b2' })].map((p) => ({ promo: p }));
+  const ids = (groups) => groups.map((g) => g.map((i) => i.promo.id).join(''));
+  assert.deepEqual(ids(L.groupPromos(items)), ['ab', 'z', 'c']);
+  assert.deepEqual(ids(L.groupPromos(items, (i) => i.promo.id)), ['a', 'z', 'b', 'c']);
+
+  const merged = L.mergeGroup([a, b]);
+  assert.deepEqual([merged.title, merged.merchants, merged.channels, merged.requirements],
+    ['指定商店（2 家）', ['a', 'b'], ['網購', '餐飲'], ['先綁定']]);
+  assert.deepEqual(L.ownLists(b, merged).requirements, ['限門市']);
+  assert.deepEqual(L.ownLists(a, merged).requirements, []);
+});
+
 test('超過一個更新週期沒查核才算過時', () => {
   const outdated = (review_cycle, checked_at, now) => L.isOutdated({ review_cycle, checked_at }, at(now));
   assert.equal(outdated('quarter', '2026-10-03', '2027-01-03T23:59:00'), false);
