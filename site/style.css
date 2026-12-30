@@ -151,6 +151,12 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .promo .facts > :nth-child(n + 3) { border-top: 1px solid var(--line); }
 .points { display: grid; gap: 4px; padding-left: 1.2em; }
 
+.changes { display: grid; gap: 4px; background: var(--accent-bg); border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+.changes > b { color: var(--accent); }
+.changes del { color: var(--muted); }
+.card-update { display: grid; gap: 6px; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 details summary { min-height: 32px; padding: 4px 0; color: var(--muted); font-size: 14px; cursor: pointer; }
 
 .promo-foot {

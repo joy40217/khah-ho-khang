@@ -230,6 +230,80 @@ export function markSeen({ promos, cards }, seen, updates, keepMissing = false) 
   return next;
 }
 
+// 「這次更新」會比對的欄位。
+const SNAPSHOT_FIELDS = [
+  'title', 'kind', 'audience', 'tiers', 'reward_unit', 'reward_text', 'components', 'is_max_rate', 'channels', 'merchants', 'regions',
+  'payment_methods', 'requirements', 'reward_usage', 'min_spend', 'quota', 'exclusions', 'stacking', 'start_date', 'end_date', 'registration',
+];
+
+// 記下我的卡片上每則優惠看過的內容。還沒看過的更新保留舊內容，才能列出差異。
+// 要在 markSeen 之後用新的 seen 呼叫。keepMissing 的意思和 markSeen 相同。
+export function takeSnapshots({ promos, cards }, mine, seen, old, keepMissing = false) {
+  const next = {};
+  if (keepMissing) {
+    const loaded = new Set(promos.map((p) => p.id));
+    for (const [id, content] of Object.entries(old)) if (!loaded.has(id)) next[id] = content;
+  }
+  const myCards = cards.filter((c) => mine.has(c.id));
+  for (const p of promos) {
+    if (isNewOnly(p) || !myCards.some((c) => appliesToCard(p, c))) continue;
+    if (seen[p.id] === p.updated_at) next[p.id] = Object.fromEntries(SNAPSHOT_FIELDS.map((field) => [field, p[field]]));
+    else if (old[p.id]) next[p.id] = old[p.id];
+  }
+  return next;
+}
+
+// 卡片看過的舊內容，順序和 cardVersion 相同。
+export function seenCard(card, seen) {
+  try {
+    const [reward_unit, base_rates, base_text, base_exclusions, annual_fee, fee_waiver] = JSON.parse(seen[cardKey(card)]);
+    return { reward_unit, base_rates, base_text, base_exclusions, annual_fee, fee_waiver };
+  } catch {
+    return null;
+  }
+}
+
+// 比對兩份 [項目名稱, 內容]，只留有變動的。內容可以是文字、清單或 null。
+export function diffRows(before, after) {
+  const list = (value) => [value ?? []].flat();
+  const old = new Map(before);
+  return after.map(([label, value]) => ({
+    label,
+    removed: list(old.get(label)).filter((v) => !list(value).includes(v)),
+    added: list(value).filter((v) => !list(old.get(label)).includes(v)),
+  })).filter(({ removed, added }) => removed.length + added.length > 0);
+}
+
+// 同一組的店把相同的變動合併。names 為空代表每家店都一樣。
+// items：[{ name, changes }]
+export function mergeChanges(items) {
+  // 一項換一項的不拆開，其他逐項比較，每家店都有的才能合併。
+  const split = ({ label, removed, added }) => (removed.length === 1 && added.length === 1
+    ? [{ label, removed, added }]
+    : [...removed.map((v) => ({ label, removed: [v], added: [] })), ...added.map((v) => ({ label, removed: [], added: [v] }))]);
+  const merged = new Map();
+  for (const { name, changes } of items) {
+    for (const change of changes.flatMap(split)) {
+      const key = JSON.stringify(change);
+      if (!merged.has(key)) merged.set(key, { ...change, names: [] });
+      merged.get(key).names.push(name);
+    }
+  }
+  // 同樣幾家店、同一個欄位的新增或移除再合併。
+  const joined = new Map();
+  for (const c of merged.values()) {
+    const names = c.names.length === items.length ? [] : c.names;
+    const pair = c.removed.length === c.added.length;
+    const key = JSON.stringify([c.label, names, pair ? [c.removed, c.added] : c.added.length]);
+    const same = joined.get(key);
+    if (same) {
+      same.removed.push(...c.removed);
+      same.added.push(...c.added);
+    } else joined.set(key, { ...c, removed: [...c.removed], added: [...c.added], names });
+  }
+  return [...joined.values()];
+}
+
 // ---- 行事曆 ----
 
 // 還沒到的登錄開放時間和截止日。
