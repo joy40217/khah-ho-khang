@@ -42,7 +42,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "id", "bank", "name", "reward_unit", "base_rates", "base_text", "base_exclusions", "annual_fee", "supplementary_fee",
+        "id", "bank", "name", "tiers", "reward_unit", "base_rates", "base_text", "base_exclusions", "annual_fee", "supplementary_fee",
         "fee_waiver",
         "review_urls", "review_cycle", "checked_at"
       ],
@@ -50,6 +50,12 @@
         "id": { "$ref": "#/$defs/id" },
         "bank": { "$ref": "#/$defs/id" },
         "name": { "$ref": "#/$defs/text" },
+        "tiers": {
+          "description": "這張卡發行過的卡別，讓訪客選自己有哪幾種。優惠不分卡別時填空陣列。名稱不加國際組織，網頁會自動加上。",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text" }
+        },
         "reward_unit": { "$ref": "#/$defs/text" },
         "base_rates": {
           "type": "object",

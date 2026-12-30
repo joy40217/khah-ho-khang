@@ -366,3 +366,21 @@ test('同一組的店合併相同的變動', () => {
   ]);
   assert.deepEqual(L.mergeChanges([{ name: '甲', changes: [added('丙', '丁')] }]), [{ ...added('丙', '丁'), names: [] }]);
 });
+
+test('有選卡別時只列適用的優惠，沒選就全部列出', () => {
+  const cards = [{ ...card, tiers: ['御璽卡', '鈦金卡', '晶緻卡'] }];
+  const now = at('2026-12-20T12:00:00');
+  const registration = { frequency: 'once', windows: [] };
+  const promos = [
+    promo({ id: 'all', tiers: null, registration }), promo({ id: 'visa', tiers: ['御璽卡'], registration }),
+    promo({ id: 'jcb', tiers: ['晶緻卡'], registration }), promo({ id: 'unknown', tiers: ['世界卡'], registration }),
+  ];
+  const ids = (picks) => L.pendingGroups(promos, L.withTiers(cards, picks), mine, {}, now).open.map((i) => i.promo.id);
+  assert.deepEqual(ids({}), ['all', 'visa', 'jcb', 'unknown']);
+  assert.deepEqual(ids({ c1: [] }), ['all', 'visa', 'jcb', 'unknown']);
+  assert.deepEqual(ids({ c1: ['御璽卡'] }), ['all', 'visa', 'unknown']);
+  assert.deepEqual(ids({ c1: ['御璽卡', '晶緻卡'] }), ['all', 'visa', 'jcb', 'unknown']);
+  assert.deepEqual(ids({ c1: ['已下架的卡別'] }), ['all', 'visa', 'jcb', 'unknown']);
+  const updates = L.findUpdates({ promos, cards: L.withTiers(cards, { c1: ['晶緻卡'] }) }, mine, { all: '舊', visa: '舊', jcb: '舊', unknown: '舊' }, now);
+  assert.deepEqual(updates.promos.map((u) => u.promo.id), ['all', 'jcb', 'unknown']);
+});

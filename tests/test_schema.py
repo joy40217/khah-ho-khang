@@ -35,7 +35,7 @@ GROUP_SAME = [
 
 BANK = {"id": "x", "name": "測試銀行", "link_note": None}
 CARD = {
-    "id": "x-card", "bank": "x", "name": "測試卡", "reward_unit": "現金",
+    "id": "x-card", "bank": "x", "name": "測試卡", "tiers": ["御璽卡", "晶緻卡"], "reward_unit": "現金",
     "base_rates": {"domestic": 1, "overseas": None, "insurance": 0}, "base_text": None, "base_exclusions": [], "annual_fee": 0, "supplementary_fee": None, "fee_waiver": None,
     "review_urls": ["https://example.com/"], "review_cycle": "quarter", "checked_at": "2026-12-28",
 }
@@ -71,6 +71,11 @@ def consistency_errors(data, promos):
             found.append(f"{promo['id']}：銀行限制連結，不可放網址")
         if not limited and not promo["source_url"]:
             found.append(f"{promo['id']}：缺少 source_url")
+        # 多張卡共用的優惠會列出不屬於自己的卡別，只檢查名稱有沒有出現在任何卡片，避免打錯字。
+        shared = len(promo["cards"]) > 1
+        known = {t for c in data["cards"] if shared or c["id"] in promo["cards"] for t in c["tiers"]}
+        if not set(promo["tiers"] or []) <= known:
+            found.append(f"{promo['id']}：卡片沒有這個卡別")
     # 同組的優惠在畫面上共用一張卡，這些欄位不同就不能放在一起。
     groups = {}
     for promo in promos:
@@ -122,6 +127,7 @@ class SchemaTest(unittest.TestCase):
             "多出未定義的欄位": info(card={"owner": "x"}),
             "沒有基本回饋的通路不在固定詞彙": info(card={"base_exclusions": [{"channel": "便利商店", "merchants": []}]}),
             "附卡年費是數字": info(card={"supplementary_fee": 1500}),
+            "卡別重複": info(card={"tiers": ["御璽卡", "御璽卡"]}),
             "年費是文字": info(card={"annual_fee": "免年費"}),
             "連結說明是空字串": info(bank={"link_note": ""}),
             "示範資料缺固定日期": info(demo=True),
@@ -140,7 +146,9 @@ class SchemaTest(unittest.TestCase):
         no_link = {**PROMO, "source_url": None}
         with_register = {**no_link, "registration": {**REGISTRATION, "url": "https://example.com/"}}
         grouped = {**PROMO, "group": "指定商店"}
-        ok = [(info(), [grouped, {**grouped, "merchants": ["甲"], "requirements": ["限門市"]}]), (info(), [PROMO]), (info(limited, {"review_urls": []}), [no_link])]
+        other = {**CARD, "id": "x-other", "tiers": []}
+        shared = {**PROMO, "cards": ["x-card", "x-other"], "tiers": ["御璽卡"]}
+        ok = [(info(), [{**PROMO, "tiers": ["御璽卡"]}]), (info(cards=[CARD, other]), [shared]), (info(), [grouped, {**grouped, "merchants": ["甲"], "requirements": ["限門市"]}]), (info(), [PROMO]), (info(limited, {"review_urls": []}), [no_link])]
         bad = {
             "限制連結卻有官網連結": (info(limited, {"review_urls": []}), [PROMO]),
             "限制連結卻有登錄連結": (info(limited, {"review_urls": []}), [with_register]),
@@ -150,6 +158,8 @@ class SchemaTest(unittest.TestCase):
             "查核日在未來": (info(card={"checked_at": "2026-12-29"}), []),
             "同組回饋不同": (info(), [grouped, {**grouped, "components": [{**PART, "rate": 3}]}]),
             "同組只有一筆": (info(), [grouped]),
+            "卡片沒有這個卡別": (info(), [{**PROMO, "tiers": ["御璽卡", "鈦金卡"]}]),
+            "共用優惠的卡別名稱不存在": (info(cards=[CARD, other]), [{**shared, "tiers": ["鈦金卡"]}]),
             "銀行不存在": (info(card={"bank": "y"}), []),
             "卡片重複": (info(cards=[CARD, CARD]), []),
         }
