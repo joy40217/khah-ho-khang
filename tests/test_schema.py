@@ -18,6 +18,7 @@ VALIDATOR = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
 CARDS_SCHEMA = read("schema/cards.schema.json")
 CARDS_VALIDATOR = Draft202012Validator(CARDS_SCHEMA, format_checker=FormatChecker())
 PART = {"label": "加碼", "rate": 5, "cap_type": "amount", "cap": 300, "cap_period": "month", "needs_registration": False}
+RANGE = {**PART, "rate": None, "rate_text": "1%–20%"}
 REGISTRATION = {"frequency": "once", "windows": [], "quota": None, "method": None, "url": None}
 PROMO = {
     "id": "x-2026q4-a", "bank": "x", "cards": ["x-card"], "tiers": None, "group": None, "title": "測試", "official_name": None, "source_url": "https://example.com/",
@@ -171,6 +172,7 @@ class SchemaTest(unittest.TestCase):
             "日期未載明": {"start_date": None, "end_date": None},
             "只有文字回饋": {"components": [], "reward_text": "NT$15＝1 哩"},
             "上限未載明": {"components": [{**PART, "cap_type": "unknown", "cap": None, "cap_period": None}]},
+            "回饋率只有範圍": {"components": [PART, RANGE], "reward_text": "合計 6%–25%"},
             "登錄頻率與時間未載明": {"registration": {**REGISTRATION, "frequency": None}},
             "原文短句": {"evidence": {"end_date": "活動至 12/31 止"}},
         }
@@ -191,6 +193,8 @@ class SchemaTest(unittest.TestCase):
             "有上限卻沒寫金額": {"components": [{**PART, "cap": None}]},
             "無上限卻有金額": {"components": [{**PART, "cap_type": "none"}]},
             "回饋率是文字": {"components": [{**PART, "rate": "5%"}]},
+            "寫了範圍又填數字": {"components": [{**RANGE, "rate": 5}], "reward_text": "合計 6%–25%"},
+            "只有範圍卻沒寫合計": {"components": [PART, RANGE]},
             "需登錄卻沒有登錄資訊": {"components": [{**PART, "needs_registration": True}]},
             "登錄時段兩端都空白": {"registration": {**REGISTRATION, "windows": [{"opens_at": None, "closes_at": None}]}},
             "原文太長": {"evidence": {"end_date": "字" * 61}},

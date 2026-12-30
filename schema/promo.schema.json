@@ -28,6 +28,10 @@
       "properties": {
         "label": { "$ref": "#/$defs/text" },
         "rate": { "type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 100 },
+        "rate_text": {
+          "description": "選填。回饋率依商家而定、只能寫範圍時使用，例如「1%–20%」。",
+          "$ref": "#/$defs/text"
+        },
         "cap_type": { "enum": ["amount", "none", "unknown"] },
         "cap": { "type": ["number", "null"], "exclusiveMinimum": 0 },
         "cap_period": { "enum": ["month", "quarter", "statement", "campaign", null] },
@@ -35,7 +39,8 @@
       },
       "if": { "properties": { "cap_type": { "const": "amount" } } },
       "then": { "properties": { "cap": { "type": "number" } } },
-      "else": { "properties": { "cap": { "type": "null" }, "cap_period": { "type": "null" } } }
+      "else": { "properties": { "cap": { "type": "null" }, "cap_period": { "type": "null" } } },
+      "dependentSchemas": { "rate_text": { "properties": { "rate": { "type": "null" } } } }
     },
     "window": {
       "description": "一次登錄時段。開放和截止至少要知道一個，都沒寫就讓 windows 為空陣列。",
@@ -140,6 +145,11 @@
         {
           "$comment": "沒有回饋組成時，必須用文字說明回饋。",
           "if": { "properties": { "components": { "maxItems": 0 } } },
+          "then": { "properties": { "reward_text": { "type": "string" } } }
+        },
+        {
+          "$comment": "有一段只能寫範圍時，無法加總，必須用文字寫合計。",
+          "if": { "properties": { "components": { "contains": { "required": ["rate_text"] } } } },
           "then": { "properties": { "reward_text": { "type": "string" } } }
         },
         {

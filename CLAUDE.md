@@ -70,7 +70,7 @@ py -3.13 -m venv .venv          # 只需做一次
 | `kind` | 優惠類型：`reward` 消費回饋（含折扣、分期、滿額禮）／`perk` 卡片禮遇（持卡可用的服務或優惠價，例如停車、住宿）／`limited` 限量活動（限量贈品、抽獎）／`account` 帳戶活動（有銀行帳戶就能參加，不必持有卡片） |
 | `audience` | `existing` 既有卡友／`new` 新戶或新卡（實際條件寫在 `requirements`）／`payroll` 薪轉戶 |
 | `reward_unit` | 回饋單位，例如現金、LINE POINTS、哩程 |
-| `components[]` | 回饋組成。每段有 `label`、`rate`、`cap_type`（`amount`／`none`／`unknown`）、`cap`、`cap_period`（`month`／`quarter`／`statement`／`campaign`）、`needs_registration` |
+| `components[]` | 回饋組成。每段有 `label`、`rate`、`cap_type`（`amount`／`none`／`unknown`）、`cap`、`cap_period`（`month`／`quarter`／`statement`／`campaign`）、`needs_registration`。回饋率依商家而定時，`rate` 填 `null`，另外加 `rate_text` 寫範圍（例如「1%–20%」，平常不用寫），並在 `reward_text` 寫合計範圍；`merchants` 每家寫合計回饋率，由高到低排 |
 | `reward_text` | 無法換成百分比的回饋，例如「NT$15＝1 哩」。有填時不參與回饋率排序 |
 | `is_max_rate` | 是「最高」還是「一律」 |
 | `channels`、`merchants` | 通路（只能用 `channels.json` 的詞）、指定商店（空陣列＝不限） |
