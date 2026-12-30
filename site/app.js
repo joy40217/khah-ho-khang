@@ -105,7 +105,9 @@ function setTier(card, tier, value) {
   else picked.delete(tier);
   tiers = { ...load(TIERS_KEY, tiers), [card.id]: card.tiers.filter((t) => picked.has(t)) };
   save(TIERS_KEY, tiers);
-  rememberSeen(currentUpdates());
+  // 只補上新選卡別的內容，不標為已讀，選錯再選回來時更新提示才不會消失。
+  snapshots = { ...snapshots, ...takeSnapshots(myDb(), mine, seen, snapshots, incomplete) };
+  save(SNAPSHOT_KEY, snapshots, true);
   render();
 }
 
