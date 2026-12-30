@@ -145,6 +145,10 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; font-size: 14px; }
 .facts dt { color: var(--muted); }
+.promo .facts { gap: 0; }
+.promo .facts dt { padding-right: 12px; }
+.promo .facts > * { padding-block: 6px; }
+.promo .facts > :nth-child(n + 3) { border-top: 1px solid var(--line); }
 .points { display: grid; gap: 4px; padding-left: 1.2em; }
 
 details summary { min-height: 32px; padding: 4px 0; color: var(--muted); font-size: 14px; cursor: pointer; }
