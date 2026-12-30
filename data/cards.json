@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T05:59:36+08:00",
+  "updated_at": "2026-12-31T04:47:05+08:00",
   "banks": [
     {
       "id": "sinopac",
@@ -173,6 +173,29 @@
       "review_urls": [],
       "review_cycle": "quarter",
       "checked_at": "2026-12-30"
+    },
+    {
+      "id": "ctbc-line-pay",
+      "bank": "ctbc",
+      "name": "LINE Pay 信用卡",
+      "reward_unit": "LINE POINTS",
+      "base_rates": {
+        "domestic": 1,
+        "overseas": 1,
+        "insurance": null
+      },
+      "base_text": "國內外 1% LINE POINTS，無上限；國外實體商店共 2.8%。卡片要綁定 LINE Pay 才有點數（1 點＝NT$1）",
+      "base_exclusions": [
+        { "channel": "超商", "merchants": [] },
+        { "channel": "量販", "merchants": ["全聯", "大全聯"] },
+        { "channel": "海外", "merchants": ["歐洲實體商店"] }
+      ],
+      "annual_fee": 1800,
+      "supplementary_fee": "NT$900，免年費條件和正卡相同",
+      "fee_waiver": "首年免。之後符合一項即可：電子或行動帳單；中信帳戶自動扣繳卡費；綁定 LINE Pay",
+      "review_urls": [],
+      "review_cycle": "quarter",
+      "checked_at": "2026-12-31"
     }
   ]
 }
