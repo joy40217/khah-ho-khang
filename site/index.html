@@ -6,28 +6,30 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="整理台灣信用卡優惠：待登錄、依通路比較、依卡片瀏覽">
 <title>卡好康｜信用卡優惠整理</title>
-<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#26336f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d2650" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="icons/indigo-192.png">
+<link rel="apple-touch-icon" href="icons/indigo-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <header class="site-header">
+<header class="site-header">
+  <div class="site-header-inner">
     <div class="brand"><h1 tabindex="-1">卡好康</h1><span>好康卡相報</span></div>
     <p id="updated" class="muted"></p>
-    <p id="offline" class="notice" role="status" hidden>目前沒有網路，以下是上次讀取的資料，可能不是最新。</p>
-    <p id="demo" class="notice" hidden></p>
-    <p id="errors" class="notice" role="alert" hidden></p>
-  </header>
-  <div class="search" role="search">
-    <label for="search">搜尋銀行、卡片或優惠</label>
-    <input id="search" type="search" placeholder="例如：銀行名稱、外送、日本" autocomplete="off" enterkeyhint="search">
-    <p id="search-status" class="muted" role="status"></p>
+    <p id="offline" class="alert" role="status" hidden>目前沒有網路，以下是上次讀取的資料，可能不是最新。</p>
+    <p id="demo" class="alert" hidden></p>
+    <p id="errors" class="alert" role="alert" hidden></p>
+    <div class="search" role="search">
+      <label for="search" class="sr-only">搜尋銀行、卡片或優惠</label>
+      <input id="search" type="search" placeholder="搜尋，例如：銀行名稱、外送、日本" autocomplete="off" enterkeyhint="search">
+      <p id="search-status" class="muted" role="status"></p>
+    </div>
   </div>
+</header>
+<main>
   <div id="app"><p class="muted">讀取優惠資料中…</p></div>
   <footer>
     資訊以各銀行官網公告為準。部分銀行限制建立連結，請自行到官網查詢。<br>
