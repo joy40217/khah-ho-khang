@@ -379,14 +379,67 @@
       "早場、優待票、特殊場次"
     ],
     "stacking": "不能和其他優惠併用",
-    "start_date": null,
+    "start_date": "2027-01-01",
     "end_date": "2027-07-31",
     "registration": null,
     "evidence": {
       "reward_text": "天天優惠6折起",
-      "end_date": "即日起～2027/07/31"
+      "end_date": "即日起～2027/07/31",
+      "start_date": "活動期間：2027/01/01 ~ 2027/07/31"
     },
-    "updated_at": "2026-12-30T05:12:47+08:00"
+    "updated_at": "2027-01-01T00:37:00+08:00"
+  },
+  {
+    "id": "dbs-2027-trip",
+    "bank": "dbs",
+    "cards": [
+      "dbs-aov"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Trip.com 機票、訂房、機場接送、租車折扣",
+    "official_name": "星展卡享最高10%折扣",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "最高折 10%",
+    "is_max_rate": true,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Trip.com"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從星展專屬連結進入 Trip.com，登入會員，並刷星展信用卡以新臺幣付款",
+      "國際機票折 2%，無上限：優惠碼 DBSTW27F，只折成人票價",
+      "訂房折 5%，無上限：優惠碼 DBSTW27H，限指定飯店的預付房型",
+      "機場接送折 8%，無上限：優惠碼 DBSTW27A，限線上預付",
+      "租車折 10%，最高折 NT$800：優惠碼 DBSTW27C，限線上預付",
+      "機票要在 2028/6/30 前出發，訂房要在 2028/6/30 前入住",
+      "機票和訂房的優惠碼，每個會員各最多用 20 次"
+    ],
+    "reward_usage": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "中國境內航班",
+      "機加酒、門票加飯店等套票",
+      "稅金和附加費"
+    ],
+    "stacking": "不能和其他優惠併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "租車10%折扣，折扣上限 NT$800",
+      "end_date": "活動期間 : 2027/1/1-2027/12/31"
+    },
+    "updated_at": "2027-01-01T00:37:00+08:00"
   },
   {
     "id": "dbs-2027-agoda",
@@ -434,5 +487,342 @@
       "end_date": "訂房期間：2026/1/1～2027/12/31"
     },
     "updated_at": "2026-12-30T05:12:47+08:00"
+  },
+  {
+    "id": "dbs-2027-klook-sitewide",
+    "bank": "dbs",
+    "cards": [
+      "dbs-aov"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Klook 全站滿 NT$3,000 折 NT$450",
+    "official_name": "全站商品最高享85折",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "折 NT$450",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Klook"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從星展專屬連結進入台灣版 Klook，並刷星展信用卡付全額",
+      "輸入優惠碼 DBS27450XX；優惠碼最後兩碼是月份，例如 1 月是 01",
+      "每個帳號每月限用一次"
+    ],
+    "reward_usage": [],
+    "min_spend": 3000,
+    "quota": "每月 50 組",
+    "exclusions": [
+      "JR、日本環球影城、東京迪士尼、機票",
+      "Klook 標示獨家或優惠的商品"
+    ],
+    "stacking": "不能和其他優惠併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "滿新台幣3,000元折新台幣450元",
+      "quota": "每月限量50組",
+      "end_date": "活動期間：2027/1/1～2027/12/31"
+    },
+    "updated_at": "2027-01-01T00:37:00+08:00"
+  },
+  {
+    "id": "dbs-2027h1-klook-hotel",
+    "bank": "dbs",
+    "cards": [
+      "dbs-aov"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Klook 全球飯店 85 折，最高折 NT$500",
+    "official_name": "全球飯店最高享85折",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "85 折",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Klook"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從星展專屬連結進入台灣版 Klook，並刷星展信用卡付全額",
+      "輸入優惠碼 DBSHOT2785XX；優惠碼最後兩碼是月份，例如 1 月是 01",
+      "每個帳號每月限用一次，最高折 NT$500"
+    ],
+    "reward_usage": [],
+    "min_spend": null,
+    "quota": "每月 100 組",
+    "exclusions": [
+      "JR、日本環球影城、東京迪士尼、機票",
+      "Klook 標示獨家或優惠的商品"
+    ],
+    "stacking": "不能和其他優惠併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "reward_text": "全球飯店85折",
+      "quota": "每月限量100組",
+      "end_date": "2027/1/1～2027/6/30"
+    },
+    "updated_at": "2027-01-01T00:37:00+08:00"
+  },
+  {
+    "id": "dbs-2027-klook-overseas",
+    "bank": "dbs",
+    "cards": [
+      "dbs-aov"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Klook 海外商品 95 折，最高折 NT$1,000",
+    "official_name": "海外商品天天享95折",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "95 折",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Klook"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從星展專屬連結進入台灣版 Klook，並刷星展信用卡付全額",
+      "輸入優惠碼 DBS2795XX；優惠碼最後兩碼是月份，例如 1 月是 01",
+      "每個帳號每月限用一次，最高折 NT$1,000"
+    ],
+    "reward_usage": [],
+    "min_spend": null,
+    "quota": "每月 100 組",
+    "exclusions": [
+      "JR、日本環球影城、東京迪士尼、機票",
+      "Klook 標示獨家或優惠的商品"
+    ],
+    "stacking": "不能和其他優惠併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "天天95折優惠",
+      "quota": "每月限量100組",
+      "end_date": "活動期間：2027/1/1～2027/12/31"
+    },
+    "updated_at": "2027-01-01T00:37:00+08:00"
+  },
+  {
+    "id": "dbs-2027-klook-new-account",
+    "bank": "dbs",
+    "cards": [
+      "dbs-aov"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Klook 新註冊帳號 9 折，最高折 NT$100",
+    "official_name": "新戶享9折",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "9 折",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Klook"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "限新註冊的 Klook 會員",
+      "從星展專屬連結進入台灣版 Klook，並刷星展信用卡付全額",
+      "輸入優惠碼 DBSNEW279",
+      "每個帳號限用一次，最高折 NT$100"
+    ],
+    "reward_usage": [],
+    "min_spend": 1000,
+    "quota": "活動期間共 2,000 組",
+    "exclusions": [
+      "JR、日本環球影城、東京迪士尼、機票",
+      "Klook 標示獨家或優惠的商品"
+    ],
+    "stacking": "不能和其他優惠併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "新戶享9折",
+      "min_spend": "全站商品消費滿新台幣1,000元",
+      "quota": "活動期間限量2,000組",
+      "end_date": "活動期間：2027/1/1～2027/12/31"
+    },
+    "updated_at": "2027-01-01T00:37:00+08:00"
+  },
+  {
+    "id": "dbs-2027-expedia",
+    "bank": "dbs",
+    "cards": [
+      "dbs-aov"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Expedia 訂房 92 折",
+    "official_name": "Expedia x 星展卡 享8%折扣",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "92 折",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Expedia"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從星展專屬的 Expedia 頁面進入，輸入優惠碼 DBSTW08",
+      "限預先付款的單獨飯店訂房：選「立即付款」，並刷星展信用卡以新臺幣付全額房費",
+      "2028/6/30 前入住",
+      "一次訂多間房時，只有最便宜的一間有折扣",
+      "只適用指定飯店，折扣只算稅前房價；網站在國外，會收國外交易手續費"
+    ],
+    "reward_usage": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": "不能和其他優惠併用",
+    "start_date": null,
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "預訂全球指定飯店，享8%現折優惠",
+      "end_date": "活動預訂期間：即日起～2027/12/31"
+    },
+    "updated_at": "2027-01-01T00:37:00+08:00"
+  },
+  {
+    "id": "dbs-2027-hotels",
+    "bank": "dbs",
+    "cards": [
+      "dbs-aov"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Hotels.com 訂房 92 折",
+    "official_name": "Hotels.com x 星展卡 享8%折扣",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "92 折",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Hotels.com"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從星展專屬的 Hotels.com 頁面進入，輸入優惠碼 DBS8TW，並刷星展信用卡付款",
+      "2028/6/30 前入住",
+      "優惠碼最多用 5 次，取消訂房也算一次",
+      "只適用指定飯店，折扣只算稅前房價；網站在國外，會收國外交易手續費",
+      "使用優惠碼的訂房，不能累積或兌換 Hotels.com 的免費住宿"
+    ],
+    "reward_usage": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "機加酒、團體訂房",
+      "到飯店才付款",
+      "用外幣付款"
+    ],
+    "stacking": "不能和其他優惠併用，神秘優惠價除外",
+    "start_date": null,
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "預訂全球指定飯店，享8%現折優惠",
+      "end_date": "活動預訂期間：即日起～2027/12/31"
+    },
+    "updated_at": "2027-01-01T00:37:00+08:00"
+  },
+  {
+    "id": "dbs-2027-asiayo",
+    "bank": "dbs",
+    "cards": [
+      "dbs-aov"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "AsiaYo 滿額折 NT$300–800",
+    "official_name": "滿額享最高NT$800回饋",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "滿額折抵",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "AsiaYo"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "在 AsiaYo 的 APP 或網站輸入優惠碼 DBS2027，並刷星展信用卡付款",
+      "滿 NT$3,500 折 300、滿 NT$10,000 折 500、滿 NT$25,000 折 800",
+      "每筆訂單限用一組優惠碼；出發日期不限"
+    ],
+    "reward_usage": [],
+    "min_spend": 3500,
+    "quota": null,
+    "exclusions": [
+      "郵輪岸上觀光、機票、護照簽證"
+    ],
+    "stacking": "不能和其他優惠併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "消費滿NT$25,000享現折NT$800",
+      "min_spend": "消費滿NT$3,500享現折NT$300",
+      "end_date": "活動期間：2027/1/1～2027/12/31"
+    },
+    "updated_at": "2027-01-01T00:37:00+08:00"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T01:01:37+08:00",
+  "updated_at": "2027-01-01T01:09:58+08:00",
   "banks": [
     {
       "id": "sinopac",
@@ -155,7 +155,7 @@
       "fee_waiver": "首年免。之後符合一項即可：全年使用電子帳單；正卡年刷 12 次，或滿 NT$30,000",
       "review_urls": [],
       "review_cycle": "half",
-      "checked_at": "2026-12-30"
+      "checked_at": "2027-01-01"
     },
     {
       "id": "ctbc-cpc",
