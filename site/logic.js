@@ -208,14 +208,21 @@ export function channelView(promos, cards, channel, registered, now) {
     })
     .sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1));
 
+  const ranked = matches
+    .filter((m) => m.status === 'active' && m.rate !== null)
+    .sort((a, b) => b.rate - a.rate);
+  const upcoming = matches
+    .filter((m) => m.status === 'upcoming')
+    // 先開始的在前，同一天開始的再依回饋率由高到低。
+    .sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1))
+    .sort(byKey((m) => startMs(m.promo.start_date)));
+  const current = Math.max(ranked[0]?.rate ?? 0, base[0]?.rate ?? 0);
   return {
-    ranked: matches
-      .filter((m) => m.status === 'active' && m.rate !== null)
-      .sort((a, b) => b.rate - a.rate),
+    ranked,
     unranked: matches.filter((m) => m.status === 'active' && m.rate === null),
-    upcoming: matches
-      .filter((m) => m.status === 'upcoming')
-      .sort(byKey((m) => startMs(m.promo.start_date))),
+    upcoming,
+    // 還沒開始、但比現在都高的優惠，取最高的一則；一樣高時取先開始的。
+    next: upcoming.filter((m) => m.rate > current).sort((a, b) => b.rate - a.rate)[0] ?? null,
     base,
   };
 }

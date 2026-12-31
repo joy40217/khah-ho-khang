@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="整理台灣信用卡優惠：待登錄、依通路比較、依卡片瀏覽">
 <title>卡好康｜信用卡優惠整理</title>
-<meta name="theme-color" content="#26336f" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1d2650" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#26336f">
+<script src="theme.js"></script>
 <link rel="icon" type="image/png" href="icons/indigo-192.png">
 <link rel="apple-touch-icon" href="icons/indigo-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,14 +17,19 @@
 <body>
 <header class="site-header">
   <div class="site-header-inner">
-    <div class="brand"><h1 tabindex="-1">卡好康</h1><span>好康卡相報</span></div>
+    <div class="brand"><h1 tabindex="-1">卡好康</h1><span>好康卡相報</span>
+      <div class="theme" hidden>
+        <button id="theme" type="button" aria-expanded="false" aria-controls="theme-menu"></button>
+        <div id="theme-menu" class="menu" role="group" aria-label="外觀" hidden></div>
+      </div>
+    </div>
     <p id="updated" class="muted"></p>
     <p id="offline" class="alert" role="status" hidden>目前沒有網路，以下是上次讀取的資料，可能不是最新。</p>
     <p id="demo" class="alert" hidden></p>
     <p id="errors" class="alert" role="alert" hidden></p>
     <div class="search" role="search">
       <label for="search" class="sr-only">搜尋銀行、卡片或優惠</label>
-      <input id="search" type="search" placeholder="搜尋，例如：銀行名稱、外送、日本" autocomplete="off" enterkeyhint="search">
+      <input id="search" type="search" placeholder="搜尋，例如：中信、星巴克、日本" autocomplete="off" enterkeyhint="search">
       <p id="search-status" class="muted" role="status"></p>
     </div>
   </div>
@@ -36,7 +41,7 @@
     標示「可能不是最新」的卡片，表示已超過更新週期沒有查核。<br>
     本站為個人整理，與各銀行無關。<br>
     想新增卡片或更新優惠？<a href="https://github.com/joy40217/khah-ho-khang/issues/new/choose" target="_blank" rel="noopener noreferrer">到 GitHub 提案</a>，沒有帳號或想匿名可填 <a href="https://forms.gle/sbBv5o6MUNaQfw8d6" target="_blank" rel="noopener noreferrer">Google 表單</a>（處理速度較慢，資料不足的提案可能不會處理）。<br>
-    「我的卡」「我的卡別」「我已登錄」「我不符資格」「我沒興趣」和看過哪些更新，只存在這台裝置的瀏覽器中，不會上傳。
+    「擁有的卡」「擁有的卡別」「已登錄」「不符資格」「沒興趣」、上次選的通路、深淺色設定和看過哪些更新、說明，只存在這台裝置的瀏覽器中，不會上傳。
     <details>
       <summary>加到手機主畫面</summary>
       iPhone：用 Safari 開啟，點「分享」，再選「加入主畫面」。主畫面上的卡好康和 Safari 分開儲存，需要重新勾選卡片。<br>
