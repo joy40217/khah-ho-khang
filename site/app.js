@@ -10,6 +10,8 @@ const MINE_KEY = 'khah-ho-khang.my-cards';
 const TIERS_KEY = 'khah-ho-khang.my-tiers';
 const SEEN_KEY = 'khah-ho-khang.seen';
 const SNAPSHOT_KEY = 'khah-ho-khang.snapshots'; // 看過的優惠內容，用來列出「這次更新」
+const CHANNEL_KEY = 'khah-ho-khang.channel';
+const HINT_KEY = 'khah-ho-khang.hint'; // 看過「⋯」的說明
 const NEW_CARDS_LIMIT = 3; // 新收錄的卡片超過這個數量就收合
 const REPORT_URL = 'https://github.com/joy40217/khah-ho-khang/issues/new';
 // entry 編號對應 Google 表單的題目，重建題目時要一起改，取得方式見 docs/google-form.md。
@@ -88,7 +90,7 @@ function setRegistered(keys, value) {
   render();
 }
 
-// 略過已經下架的卡片，否則「只看我的卡」會變成空白。
+// 略過已經下架的卡片，否則「只看擁有的卡」會變成空白。
 const loadMine = (fallback = []) =>
   new Set(load(MINE_KEY, fallback).filter((id) => db.cards.some((c) => c.id === id)));
 
@@ -114,7 +116,7 @@ function setTier(card, tier, value) {
   render();
 }
 
-// 帶上卡別的資料，用在只跟「我的卡」有關的判斷。
+// 帶上卡別的資料，用在只跟「擁有的卡」有關的判斷。
 const myDb = () => ({ promos: db.promos, cards: withTiers(db.cards, tiers) });
 const currentUpdates = () => findUpdates(myDb(), mine, seen, now());
 
@@ -145,6 +147,10 @@ function openTab(key) {
   ui.pinned = new Set(mine);
   searchInput.value = '';
   render();
+  // 切換列固定在上方，捲到下面時切換，要回到新內容的開頭。
+  const tabs = document.querySelector('.tabs');
+  const start = tabs.nextElementSibling.getBoundingClientRect().top + window.scrollY - tabs.offsetHeight - 20;
+  if (window.scrollY > start) window.scrollTo(0, start);
 }
 
 function showError(message) {
@@ -176,6 +182,8 @@ function daysText(s) {
 const bankName = (id) => db.banks.find((b) => b.id === id)?.name ?? id;
 const linkNote = (id) => db.banks.find((b) => b.id === id)?.link_note ?? null;
 const cardName = (card) => `${bankName(card.bank)} ${card.name}`;
+// 同一則優惠的卡片都屬於同一家銀行，銀行名稱只寫一次。
+const cardNames = (cards) => cards.map((c, i) => (i === 0 ? cardName(c) : c.name)).join('、');
 // 用銀行代表色畫的小卡片，顏色寫在 style.css。
 const cardIcon = (bank) => h('span', { class: 'card-icon', 'data-bank': bank, 'aria-hidden': 'true' });
 const myCards = () => myDb().cards.filter((c) => mine.has(c.id));
@@ -192,7 +200,7 @@ const isMine = (promo) => myCards().some((c) => appliesToCard(promo, c));
 // 只帶入公開的優惠名稱和 id，不帶訪客的勾選紀錄。
 function openReport(promo, cards, count) {
   // 參數名稱對應 report-error.yml 的欄位 id。
-  const target = `${cards.map(cardName).join('、')}｜${promo.title}`;
+  const target = `${cardNames(cards)}｜${promo.title}`;
   const id = count > 1 ? `${promo.id} 等 ${count} 筆` : promo.id;
   const params = new URLSearchParams({
     template: 'report-error.yml', title: `[回報錯誤] ${target}`, target, promo_id: id,
@@ -223,7 +231,7 @@ function openReport(promo, cards, count) {
 }
 
 function downloadCalendar(promo, cards) {
-  const file = new Blob([calendarFile(promo, cards.map(cardName).join('、'), now())], { type: 'text/calendar;charset=utf-8' });
+  const file = new Blob([calendarFile(promo, cardNames(cards), now())], { type: 'text/calendar;charset=utf-8' });
   const url = URL.createObjectURL(file);
   h('a', { href: url, download: `${promo.id}.ics` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
@@ -350,13 +358,81 @@ function tick(text, promo, key, checked, onchange) {
     }), text);
 }
 
-const doneTick = (promo, reg) => tick('我已登錄', promo, `reg:${promo.id}`, reg.state === 'done',
+const doneTick = (promo, reg) => tick('已登錄', promo, `reg:${promo.id}`, reg.state === 'done',
   (value) => setRegistered([registrationKey(promo, now())], value));
 
 const canRegister = (reg) => ['open', 'waiting'].includes(reg.state);
 
+// 全站共用一個選單，放在 body 才不會被優惠卡片的邊緣切掉。
+const menu = h('div', { class: 'menu', role: 'group', hidden: true });
+let menuButton = null;
+let hintSeen = load(HINT_KEY, false);
+document.body.append(menu);
+
+function closeMenu(refocus) {
+  if (menu.hidden) return;
+  menu.hidden = true;
+  menuButton.setAttribute('aria-expanded', 'false');
+  if (refocus) menuButton.focus({ preventScroll: true });
+}
+
+// 第一次使用時，在第一則有「⋯」的優惠底下說明用途。按「知道了」或打開過選單就不再出現。
+function showHint() {
+  if (hintSeen) return;
+  document.querySelector('.view > .group > .promo .dots')?.closest('.promo').after(
+    h('div', { class: 'hint', role: 'note' },
+      h('p', {}, '不符資格或沒興趣？按「⋯」就能移到頁面最下面。'),
+      h('button', {
+        type: 'button', 'data-focus': 'hint',
+        onclick: () => {
+          const { focus } = document.querySelector('.hint').previousElementSibling.querySelector('.dots').dataset;
+          forgetHint();
+          document.querySelector(`[data-focus="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
+        },
+      }, '知道了')));
+}
+
+function forgetHint() {
+  hintSeen = true;
+  save(HINT_KEY, true, true);
+  document.querySelector('.hint')?.remove();
+}
+
+function toggleMenu(button, label, choices) {
+  forgetHint();
+  const same = !menu.hidden && menuButton === button;
+  closeMenu(same);
+  if (same) return;
+  menuButton = button;
+  button.setAttribute('aria-expanded', 'true');
+  menu.setAttribute('aria-label', label);
+  menu.replaceChildren(...choices.map(({ text, pick }) => h('button', {
+    type: 'button',
+    onclick: () => {
+      closeMenu(true);
+      pick();
+    },
+  }, text)));
+  menu.hidden = false;
+  // 靠右對齊按鈕，下方放不下時改放上方。
+  const at = button.getBoundingClientRect();
+  const below = at.bottom + menu.offsetHeight + 8 <= window.innerHeight;
+  menu.style.top = `${window.scrollY + (below ? at.bottom : at.top - menu.offsetHeight)}px`;
+  menu.style.left = `${window.scrollX + at.right - menu.offsetWidth}px`;
+  menu.firstChild.focus({ preventScroll: true });
+}
+
+document.addEventListener('pointerdown', (e) => {
+  if (!menu.contains(e.target) && !menuButton?.contains(e.target)) closeMenu(false);
+});
+window.addEventListener('resize', () => closeMenu(false));
+menu.addEventListener('keydown', (e) => {
+  // 按 Tab 時先回到按鈕，再移到下一個項目。
+  if (e.key === 'Escape' || e.key === 'Tab') closeMenu(true);
+});
+
 // 一組裡每家店各自的條件和勾選，收合在整組的卡片裡。
-function memberList(promo, states, groupReg) {
+function memberList(promo, states, groupReg, detailKey) {
   const ticks = promo.registration && isMine(promo);
   const rows = states.map(({ promo: member, reg }) => {
     const own = ownLists(member, promo);
@@ -373,20 +449,21 @@ function memberList(promo, states, groupReg) {
       h('div', { class: 'member-head' },
         h('b', {}, member.merchants.join('、') || member.title),
         ticks && h('div', { class: 'checks' },
-          canRegister(reg) && tick('我沒興趣', member, `ignore:${member.id}`, ignored,
+          canRegister(reg) && tick('沒興趣', member, `ignore:${member.id}`, ignored,
             (value) => setRegistered([ignoreKey(member)], value)),
           !ignored && ['open', 'done'].includes(reg.state) && doneTick(member, reg))),
       reg.state !== groupReg.state && reg.state !== 'done' && h('div', { class: `status ${text.tone || ''}` }, text.text),
       details);
   }).filter(Boolean);
   if (rows.length === 0) return null;
-  const ignored = states.every(({ promo: p, reg }) => isIgnored(p, registered, reg.state));
-  return fold(`members:${promo.bank}:${promo.group}:${groupReg.state}:${ignored}`,
-    ticks ? `逐家勾選（${rows.length} 家）` : '個別商店的條件', () => rows);
+  const name = ticks ? '逐家勾選' : '個別商店的條件';
+  return fold(`members:${detailKey}`, ticks ? `${name}（${rows.length} 家）` : name, () => rows, name);
 }
 
 // 一組算一則，和畫面上的卡片數一致。
 const countItems = (items) => groupPromos(items).length;
+// 快結束的在前，沒寫結束日的在最後。
+const byEnd = (a, b) => (a.end_date ?? '9999').localeCompare(b.end_date ?? '9999');
 const countPromos = (promos) => countItems(promos.map((promo) => ({ promo })));
 
 // 同一組的優惠收成一張卡，只剩一筆時照一般優惠顯示。
@@ -429,14 +506,14 @@ function keyFacts(promo, cards, { outdated, badge, kind }) {
   ].filter(Boolean);
 }
 
-function promoCard(promo, { cards, inCard, badge, flag, members, showChanges } = {}) {
+function promoCard(promo, { cards, inCard, badge, flag, place, members, showChanges } = {}) {
   const states = (members ?? [promo]).map((p) => ({ promo: p, reg: registrationState(p, registered, now()) }));
   // 組內勾選不一致時，整組顯示還沒勾選的狀態，個別狀態寫在每家店。
   const reg = states.every((s) => s.reg.state === states[0].reg.state) ? states[0].reg : registrationState(promo, {}, now());
   const regText = registrationText(promo, reg);
   const shownCards = (cards ?? myCards()).filter((c) => appliesToCard(promo, c));
   const rate = fullRate(promo);
-  const reduced = attainableRate(promo, reg.state) !== rate;
+  const attainable = attainableRate(promo, reg.state);
   const outdated = shownCards.some((c) => isOutdated(c, now()));
   const note = linkNote(promo.bank);
   const ticks = promo.registration && isMine(promo);
@@ -444,11 +521,20 @@ function promoCard(promo, { cards, inCard, badge, flag, members, showChanges } =
   const ignored = ignorable.length > 0 && ignorable.every((s) => isIgnored(s.promo, registered, s.reg.state));
   const skippable = ticks && !ignored ? states.filter((s) => canRegister(s.reg) || s.reg.state === 'skipped') : [];
   const checkbox = ticks && !members && !ignored && ['open', 'done'].includes(reg.state);
-  const whole = members ? '整組' : '我';
+  const whole = members ? '皆' : '';
+  // 放在「已登錄」旁邊的「⋯」選單，已經選過的改成取消。
+  const choice = (name, items, key, chosen) => items.length > 0 && {
+    text: `${chosen ? '取消' : ''}${whole}${name}`,
+    pick: () => setRegistered(items.map((s) => key(s.promo)), !chosen),
+  };
+  const choices = [
+    choice('不符資格', skippable, skipKey, skippable.every((s) => s.reg.state === 'skipped')),
+    choice('沒興趣', ignorable, ignoreKey, ignored),
+  ].filter(Boolean);
   // 整組的卡片用組名，勾選後組內第一家換人也不受影響。
   const cardKey = members ? `${promo.bank}:${promo.group}` : promo.id;
-  // 同一則優惠可能同時出現在更新提示和不同卡片底下，各自展開。
-  const detailKey = ['detail', flag && 'update', inCard && cards[0].id, members && reg.state, cardKey].filter(Boolean).join(':');
+  // 同一則優惠或同一組可能同時出現在不同地方，各自展開。
+  const detailKey = ['detail', flag, place, inCard && cards[0].id, members && reg.state, cardKey].filter(Boolean).join(':');
   const open = ui.open.has(detailKey);
   const missed = reg.state === 'skipped' ? '你不符合登錄資格' : '已錯過登錄';
   // 回饋文字太長時，票根改寫類型，完整文字放在標題下方。
@@ -465,16 +551,16 @@ function promoCard(promo, { cards, inCard, badge, flag, members, showChanges } =
     h('div', { class: 'promo-main' },
       flag && h('p', { class: 'flag' }, flag),
       // 列在單一卡片底下時，不用重複卡名。
-      !inCard && h('p', { class: 'card-name' }, cardIcon(promo.bank), shownCards.map(cardName).join('、')),
+      !inCard && h('p', { class: 'card-name' }, cardIcon(promo.bank), cardNames(shownCards)),
       h('h3', {}, promo.title),
       long && h('p', { class: 'reward' }, text),
       members && h('p', { class: 'shops' }, promo.merchants.join('、')),
       h('ul', { class: 'keys' }, keyFacts(promo, shownCards, { outdated, badge, kind: !long && KIND[promo.kind] })
         .map(([fact, tone]) => h('li', { class: tone }, fact))),
       promo.registration && h('p', { class: `status ${regText.tone || (reg.state === 'open' ? 'todo' : '')}` }, regText.text),
-      reduced && h('p', { class: 'notice' },
-        attainableRate(promo, reg.state) > 0
-          ? `${missed}，目前只能拿到 ${attainableRate(promo, reg.state)}%。`
+      attainable !== rate && h('p', { class: 'notice' },
+        attainable > 0
+          ? `${missed}，目前只能拿到 ${attainable}%。`
           : `${missed}，拿不到這項回饋。`)),
     h('div', { class: `rate${stub === null ? '' : ' text'}` },
       stub !== null ? h('strong', {}, stub) : [
@@ -490,7 +576,13 @@ function promoCard(promo, { cards, inCard, badge, flag, members, showChanges } =
       }, open ? '收起' : `看細節${members && ticks ? '、逐家勾選' : ''}`,
       !open && promo.requirements.length > 0 && h('span', { class: 'muted' }, `${promo.requirements.length} 項條件`),
       h('span', { class: 'sr-only' }, `：${promo.title}`)),
-      checkbox && doneTick(promo, reg)),
+      (checkbox || choices.length > 0) && h('div', { class: 'act-end' },
+        checkbox && doneTick(promo, reg),
+        choices.length > 0 && h('button', {
+          type: 'button', class: 'dots', 'data-focus': `menu:${detailKey}`, title: '不符資格、沒興趣',
+          'aria-label': `其他選項：${promo.title}`, 'aria-expanded': 'false',
+          onclick: (e) => toggleMenu(e.currentTarget, promo.title, choices),
+        }))),
 
     open && promoDetail());
 
@@ -519,7 +611,7 @@ function promoCard(promo, { cards, inCard, badge, flag, members, showChanges } =
         [promo.kind === 'limited' || isAccount(promo) ? '名額' : '回饋名額', promo.quota],
       ]),
 
-      members && memberList(promo, states, reg),
+      members && memberList(promo, states, reg, detailKey),
 
       note && h('p', { class: 'muted' }, note),
 
@@ -531,23 +623,19 @@ function promoCard(promo, { cards, inCard, badge, flag, members, showChanges } =
             type: 'button', class: 'text-button', 'data-focus': `ics:${detailKey}`,
             'aria-label': `加入行事曆：${promo.title}`, onclick: () => downloadCalendar(members ? { ...promo, id: `${promo.id}-group` } : promo, shownCards),
           }, '加入行事曆')),
-        h('div', { class: 'foot-end' }, (skippable.length > 0 || ignorable.length > 0) && h('div', { class: 'checks' },
-          skippable.length > 0 && tick(`${whole}不符資格`, promo, `skip:${promo.id}`,
-            skippable.every((s) => s.reg.state === 'skipped'),
-            (value) => setRegistered(skippable.map((s) => skipKey(s.promo)), value)),
-          ignorable.length > 0 && tick(`${whole}沒興趣`, promo, `ignore:${promo.id}`, ignored,
-            (value) => setRegistered(ignorable.map((s) => ignoreKey(s.promo)), value))),
         h('button', {
           type: 'button', class: 'report-button', 'data-focus': `report:${detailKey}`, 'aria-haspopup': 'dialog',
           'aria-label': `回報錯誤：${promo.title}`, onclick: () => openReport(promo, shownCards, states.length),
-        }, '回報錯誤'))));
+        }, '回報錯誤')),
+
+      closeButton(detailKey, detailKey, '收起', promo.title));
   }
 }
 
 // ---- 三種檢視 ----
 
-function group(title, items, note) {
-  return h('section', { class: 'group' }, h('h2', {}, title), note && h('p', { class: 'muted' }, note), items);
+function group(title, items, note, id) {
+  return h('section', { class: 'group', id }, h('h2', {}, title), note && h('p', { class: 'muted' }, note), items);
 }
 
 function newCardsBox({ newCards }) {
@@ -556,11 +644,11 @@ function newCardsBox({ newCards }) {
   const list = () => h('ul', { class: 'new-cards' }, newCards.map((c) => h('li', {}, h('span', {}, cardName(c)),
     h('label', { class: 'check' },
       h('input', {
-        type: 'checkbox', checked: false, 'data-focus': `new-mine:${c.id}`, 'aria-label': `我有這張卡：${cardName(c)}`,
+        type: 'checkbox', checked: false, 'data-focus': `new-mine:${c.id}`, 'aria-label': `有這張卡：${cardName(c)}`,
         onchange: (e) => setMine(c.id, e.target.checked),
-      }), '我有這張卡'))));
+      }), '有這張卡'))));
   return h('section', { class: 'updates new-box' },
-    newCards.length > NEW_CARDS_LIMIT ? fold('new-cards', title, list) : [h('h2', {}, title), list()],
+    newCards.length > NEW_CARDS_LIMIT ? fold('new-cards', title, list, '新收錄的卡片') : [h('h2', {}, title), list()],
     h('div', { class: 'buttons' },
       h('button', { type: 'button', 'data-focus': 'new-cards-read', onclick: dismissNewCards }, '標為已讀')));
 }
@@ -572,7 +660,7 @@ function updatesBox(updates) {
     fold('updates', ['你的卡有 ', h('b', { class: 'count' }, String(count)), ' 項更新'], () => [
       updates.cards.map(cardUpdate),
       promoCards(updates.promos, ({ isNew }) => ({ flag: isNew ? '新優惠' : '內容有更新', showChanges: !isNew }), ({ isNew }) => isNew),
-    ]),
+    ], '更新'),
     h('div', { class: 'buttons' },
       h('button', { type: 'button', 'data-focus': 'updates-read', onclick: dismissUpdates }, '全部標為已讀')));
 }
@@ -609,33 +697,38 @@ function pickerPage() {
 
 function pendingPage(groups) {
   if (ui.picking) return pickerPage();
-  const section = (title, items, note) => items.length > 0 && group(`${title}（${countItems(items)}）`, promoCards(items), note);
+  const section = (title, items, note, id) => items.length > 0 && group(`${title}（${countItems(items)}）`, promoCards(items), note, id);
   const folded = (key, title, items) => items.length > 0 && h('section', { class: 'group' },
-    fold(key, `${title}（${countItems(items)}）`, () => promoCards(items)));
+    fold(key, `${title}（${countItems(items)}）`, () => promoCards(items, () => ({ place: key })), title));
   return h('div', { class: 'view' },
-    section('現在可以登錄', groups.open) || group('現在可以登錄（0）', h('p', { class: 'empty' }, '目前沒有要登錄的優惠')),
+    section('現在可以登錄', groups.open, null, 'pending-open') || group('現在可以登錄（0）', h('p', { class: 'empty' }, '目前沒有要登錄的優惠')),
     section('即將開放登錄', groups.waiting),
-    section(`${SOON_DAYS} 天內結束`, groups.ending, '這些優惠免登錄，記得在結束前使用。'),
+    section(`${SOON_DAYS} 天內結束`, groups.ending, '這些優惠免登錄，記得在結束前使用。', 'pending-ending'),
     section('已登錄', groups.done),
     folded('ignored', '沒興趣', groups.ignored),
     folded('skipped', '不符資格', groups.skipped));
 }
 
+// 例如「永豐銀行 保倍卡，5%（要先登錄、限指定商店）」。
+function leadText({ promo, reg, rate }, cards) {
+  const card = cards.find((c) => appliesToCard(promo, c));
+  const abroad = promo.regions.filter((r) => r !== '台灣');
+  const notes = [
+    reg.state === 'open' && '要先登錄',
+    reg.state === 'waiting' && '登錄尚未開放',
+    promo.tiers && `限${promo.tiers.length > 1 ? promo.tiers.join('、') : tierName(promo.tiers[0])}`,
+    abroad.length > 0 && (abroad.length > 2 ? '限指定地區' : `限${abroad.join('、')}`),
+    promo.merchants.length > 0 && '限指定商店',
+    promo.payment_methods.length > 0 && '限指定付款方式',
+    promo.min_spend !== null && '有最低消費',
+    promo.requirements.length > 0 && '須符合條件',
+    isOutdated(card, now()) && '資料可能不是最新',
+  ].filter(Boolean);
+  return `${cardName(card)}，${rate}%${notes.length ? `（${notes.join('、')}）` : ''}`;
+}
+
 function channelLead(best, base, cards) {
-  if (best && best.rate > 0 && best.rate >= (base?.rate ?? 0)) {
-    const card = cards.find((c) => appliesToCard(best.promo, c));
-    const notes = [
-      best.reg.state === 'open' && '要先登錄',
-      best.reg.state === 'waiting' && '登錄尚未開放',
-      best.promo.tiers && `限${best.promo.tiers.map(tierName).join('、')}`,
-      best.promo.merchants.length > 0 && '限指定商店',
-      best.promo.payment_methods.length > 0 && '限指定付款方式',
-      best.promo.min_spend !== null && '有最低消費',
-      best.promo.requirements.length > 0 && '須符合條件',
-      isOutdated(card, now()) && '資料可能不是最新',
-    ].filter(Boolean);
-    return `「${ui.channel}」目前最高是 ${cardName(card)}，${best.rate}%${notes.length ? `（${notes.join('、')}）` : ''}。`;
-  }
+  if (best && best.rate > 0 && best.rate >= (base?.rate ?? 0)) return `「${ui.channel}」目前最高是 ${leadText(best, cards)}。`;
   if (base?.rate) return `「${ui.channel}」目前以 ${cardName(base.card)} 的基本回饋 ${base.rate}% 最高${base.exceptions.length ? `（${base.exceptions.join('、')}沒有回饋）` : ''}。`;
   if (base?.excluded) return `「${ui.channel}」目前沒有可以比較的回饋率，列出的卡片也沒有基本回饋。`;
   return `「${ui.channel}」目前沒有可以比較的回饋率。`;
@@ -652,14 +745,19 @@ function channelPage() {
       h('div', { class: 'buttons', role: 'group', 'aria-label': '消費通路' }, db.channels.map((c) =>
         h('button', {
           type: 'button', 'aria-pressed': String(c === ui.channel), 'data-focus': `channel:${c}`,
-          onclick: () => { ui.channel = c; render(); },
+          onclick: () => {
+            ui.channel = c;
+            save(CHANNEL_KEY, c, true);
+            render();
+          },
         }, c))),
       mine.size > 0 && h('label', { class: 'check' },
         h('input', {
           type: 'checkbox', checked: ui.onlyMine, 'data-focus': 'only-mine',
           onchange: (e) => { ui.onlyMine = e.target.checked; render(); },
-        }), '只看我的卡'),
+        }), '只看擁有的卡'),
       h('p', { class: 'lead' }, channelLead(view.ranked[0], view.base[0], cards)),
+      view.next && h('p', { class: 'lead' }, `${dateText(view.next.promo.start_date)} 起最高是 ${leadText(view.next, cards)}。`),
       show(view.ranked, true)),
     view.unranked.length > 0 && group('無法直接比較', show(view.unranked), '哩程或滿額禮，沒有換算成回饋率。'),
     view.upcoming.length > 0 && group('即將開始', show(view.upcoming)),
@@ -684,8 +782,35 @@ function baseText(card) {
 const noBaseText = (card) => card.base_exclusions
   ?.map((e) => (e.merchants.length > 0 ? e.merchants.join('、') : e.channel)).join('、') || null;
 
-// 可收合的區塊。展開時才產生內容，卡片變多也不會拖慢畫面。
-function fold(key, label, content) {
+// 捲到第一個項目並短暫標示全部項目，靠近頁首或頁尾、捲不到定位時也看得出在哪裡。
+function showItems(items, focus, block = 'center') {
+  focus?.focus({ preventScroll: true });
+  items[0].scrollIntoView({ block });
+  for (const item of items) {
+    // 連續點兩次時重新播放標示。
+    item.classList.remove('returned');
+    void item.offsetWidth;
+    item.classList.add('returned');
+  }
+}
+
+// 放在展開內容的最下面，看完不用往上滑就能收合，收合後回到開頭。
+function closeButton(key, headKey, text, title) {
+  return h('button', {
+    type: 'button', class: 'more close', 'aria-expanded': 'true', 'data-focus': `close:${key}`,
+    onclick: () => {
+      ui.open.delete(key);
+      render();
+      const head = document.querySelector(`[data-focus="${CSS.escape(headKey)}"]`);
+      // 優惠和卡片回到整張，其他區塊回到展開的那一行。
+      const whole = head.matches('.promo-act > *, .card-item > details > *');
+      showItems([whole ? head.closest('.promo, .card-item') : head], head);
+    },
+  }, text, title && h('span', { class: 'sr-only' }, `：${title}`));
+}
+
+// 可收合的區塊。展開時才產生內容，卡片變多也不會拖慢畫面。name 用在最下面的「收起…」。
+function fold(key, label, content, name) {
   const open = ui.open.has(key);
   return h('details', {
     open,
@@ -697,7 +822,7 @@ function fold(key, label, content) {
     },
   },
   h('summary', { 'data-focus': `open:${key}` }, label),
-  open && h('div', { class: 'group' }, content()));
+  open && h('div', { class: 'group' }, content(), closeButton(key, `open:${key}`, `收起${/^\w/.test(name) ? ' ' : ''}${name}`)));
 }
 
 // 消費回饋直接列出，禮遇、限量活動、帳戶活動、新戶與新卡優惠依序收合在後面。
@@ -710,9 +835,9 @@ function promoList(promos, options, key) {
     ...cards(others.filter(isReward)),
     ...Object.entries(KIND).map(([kind, name]) => {
       const items = others.filter((p) => p.kind === kind);
-      return items.length > 0 && fold(`${key}:${kind}`, `${name}（${items.length}）`, () => cards(items));
+      return items.length > 0 && fold(`${key}:${kind}`, `${name}（${countPromos(items)}）`, () => cards(items), name);
     }),
-    forNew.length > 0 && fold(`${key}:new`, `新戶與新卡優惠（${forNew.length}）`, () => cards(forNew)),
+    forNew.length > 0 && fold(`${key}:new`, `新戶與新卡優惠（${countPromos(forNew)}）`, () => cards(forNew), '新戶與新卡優惠'),
   ];
 }
 
@@ -720,7 +845,7 @@ function tierPicker(card) {
   if (!mine.has(card.id) || card.tiers.length === 0) return null;
   const picked = tiers[card.id] ?? [];
   return h('fieldset', { class: 'tiers' },
-    h('legend', {}, '我的卡別', h('span', { class: 'muted' }, '可複選，沒選就全部列出')),
+    h('legend', {}, '擁有的卡別', h('span', { class: 'muted' }, '可複選，沒選就全部列出')),
     h('div', { class: 'checks' }, card.tiers.map((t) => h('label', { class: 'check' },
       h('input', {
         type: 'checkbox', checked: picked.includes(t), 'data-focus': `tier:${card.id}:${t}`,
@@ -739,9 +864,9 @@ function cardItem(card) {
       h('label', { class: 'check' },
         h('input', {
           type: 'checkbox', checked: mine.has(card.id), 'data-focus': `mine:${card.id}`,
-          'aria-label': `我有這張卡：${cardName(card)}`,
+          'aria-label': `有這張卡：${cardName(card)}`,
           onchange: (e) => setMine(card.id, e.target.checked),
-        }), '我有這張卡')),
+        }), '有這張卡')),
     tierPicker(card),
     h('ul', { class: 'chips' },
       h('li', {}, `最後查核 ${dateText(card.checked_at)}`),
@@ -756,8 +881,8 @@ function cardItem(card) {
       ]),
       promoList(promos.filter((p) => !others.includes(p)), { cards: [card], inCard: true }, card.id),
       others.length > 0 && fold(`${card.id}:other-tiers`, `其他卡別的優惠（${countPromos(others)}）`,
-        () => promoCards(others.map((promo) => ({ promo })), () => ({ cards: [card], inCard: true }))),
-    ]));
+        () => promoCards(others.map((promo) => ({ promo })), () => ({ cards: [card], inCard: true })), '其他卡別的優惠'),
+    ], card.name));
 }
 
 function cardsPage() {
@@ -766,11 +891,23 @@ function cardsPage() {
   return h('div', { class: 'view' },
     h('div', { class: 'buttons' },
       h('button', { type: 'button', 'data-focus': 'quick-pick', onclick: () => togglePicker(true) }, '快速選卡')),
-    pinned.length > 0 && group('我的卡', pinned.map(cardItem)),
+    pinned.length > 0 && group('擁有的卡', pinned.map(cardItem)),
     db.banks.map((bank) => {
       const cards = others.filter((c) => c.bank === bank.id);
       return cards.length > 0 && group(bank.name, cards.map(cardItem));
     }));
+}
+
+// 從「進行中優惠」的數字打開，列出擁有的卡所有進行中的優惠，包含不用登錄的。
+function activePage(promos) {
+  const back = () => {
+    openTab('pending');
+    window.scrollTo(0, 0);
+    document.querySelector('[data-focus="stat:進行中優惠"]')?.focus({ preventScroll: true });
+  };
+  return h('div', { class: 'view' },
+    h('div', { class: 'buttons' }, h('button', { type: 'button', 'data-focus': 'active-back', onclick: back }, '回到待處理')),
+    group(`進行中優惠（${countPromos(promos)}）`, promoList([...promos].sort(byEnd), {}, 'active'), '快結束的排在前面。'));
 }
 
 function searchPage(query) {
@@ -786,7 +923,7 @@ function searchPage(query) {
   const section = (title, promos, key) => promos.length > 0 && group(title, promoList(promos, { cards: db.cards }, key));
   return h('div', { class: 'view' },
     found.cards.length > 0 && group('卡片', [...ownCards, ...found.cards.filter((c) => !mine.has(c.id))].map(cardItem)),
-    section('我的卡的優惠', own, 'search:mine'),
+    section('我的優惠', own, 'search:mine'),
     section(own.length > 0 ? '其他卡片的優惠' : '優惠', others, 'search'));
 }
 
@@ -802,30 +939,51 @@ function render() {
     return closes && daysUntil(closes, now()) <= SOON_DAYS;
   });
 
-  const stat = (name, value, urgent) =>
-    h('div', {}, h('dt', {}, name), h('dd', { class: urgent && value > 0 && 'urgent' }, String(value)));
+  // 點了跳到 target 的優惠，或執行 open。
+  const stat = (name, value, { target, open, urgent }) => {
+    const content = [h('span', {}, name), h('b', { class: urgent && value > 0 && 'urgent' }, String(value))];
+    if (value === 0) return h('div', {}, content);
+    return h('button', {
+      type: 'button', 'data-focus': `stat:${name}`,
+      onclick: open ?? (() => {
+        const items = [...document.querySelectorAll(target)];
+        showItems(items, items[0].querySelector('.more'), 'start');
+      }),
+    }, content);
+  };
 
   const updates = currentUpdates();
-  const pages = { pending: () => pendingPage(groups), channel: channelPage, cards: cardsPage };
+  const pages = { pending: () => pendingPage(groups), channel: channelPage, cards: cardsPage, active: () => activePage(active) };
   if (!query) searchStatus.textContent = '';
   const summary = !picking && !query && ui.tab === 'pending';
+  const boxes = !query && !picking && ui.tab !== 'active';
   // 統計數字會疊在頁首下緣，頁首要多留空間。
   document.body.classList.toggle('has-summary', summary);
   document.body.classList.toggle('is-picking', picking);
   app.replaceChildren(...[
-    summary && h('dl', { class: 'summary' },
-      stat('尚未登錄', countItems(groups.open), true),
-      stat(`${SOON_DAYS} 天內截止`, countItems(closingSoon) + countItems(groups.ending)),
-      stat('進行中優惠', countPromos(active))),
-    !query && !picking && newCardsBox(updates),
-    !query && !picking && updatesBox(updates),
+    summary && h('div', { class: 'summary' },
+      stat('尚未登錄', countItems(groups.open), { target: '#pending-open .promo', urgent: true }),
+      // 還沒登錄的優惠裡，快截止的狀態文字會標成 urgent。
+      stat(`${SOON_DAYS} 天內截止`, countItems(closingSoon) + countItems(groups.ending),
+        { target: '#pending-open .promo:has(.status.urgent), #pending-ending .promo' }),
+      stat('進行中優惠', countPromos(active), {
+        open: () => {
+          openTab('active');
+          window.scrollTo(0, 0);
+          document.querySelector('[data-focus="active-back"]').focus({ preventScroll: true });
+        },
+      })),
+    boxes && newCardsBox(updates),
+    boxes && updatesBox(updates),
     h('nav', { class: 'buttons tabs', 'aria-label': '檢視方式' }, TABS.map(([key, label]) =>
       h('button', {
-        type: 'button', 'aria-pressed': String(!query && key === ui.tab), 'data-focus': `tab:${key}`,
+        type: 'button', 'aria-pressed': String(!query && key === (ui.tab === 'active' ? 'pending' : ui.tab)), 'data-focus': `tab:${key}`,
         onclick: () => openTab(key),
       }, label))),
     query ? searchPage(query) : pages[ui.tab](),
   ].filter(Boolean));
+
+  if (!query && ui.tab === 'pending') showHint();
 
   // 重畫後把鍵盤焦點放回原本的按鈕或勾選框。
   if (focus) document.querySelector(`[data-focus="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
@@ -845,7 +1003,8 @@ async function start() {
     const [info, channels, aliases] = await Promise.all([
       getJson('cards.json'), getJson('channels.json'), getJson('aliases.json').catch(() => [])]);
     Object.assign(db, { cards: info.cards, banks: info.banks, channels, aliases });
-    ui.channel = channels[0];
+    const lastChannel = load(CHANNEL_KEY, null);
+    ui.channel = channels.includes(lastChannel) ? lastChannel : channels[0];
     mine = loadMine();
     ui.pinned = new Set(mine);
 
@@ -896,7 +1055,7 @@ navigator.serviceWorker?.register('sw.js').catch((error) => console.warn(error))
 
 start();
 
-// 往下捲超過半個畫面就顯示，這時切換按鈕大致已經捲出畫面。
+// 往下捲超過半個畫面就顯示，這時頁首和搜尋已經捲出畫面。
 const toTop = document.getElementById('to-top');
 const showToTop = () => { toTop.hidden = window.scrollY < window.innerHeight / 2; };
 window.addEventListener('scroll', showToTop, { passive: true });

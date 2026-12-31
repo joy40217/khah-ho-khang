@@ -101,6 +101,17 @@ test('哩程等無法換算的回饋不參與排序', () => {
   assert.deepEqual(view.upcoming.map((m) => m.promo.id), ['later']);
 });
 
+test('依通路提示還沒開始、但比現在高的優惠', () => {
+  const now = at('2026-12-28T09:00:00');
+  const later = (id, rate, start_date) => promo({ id, start_date, components: [part(rate)] });
+  const next = (promos) => L.channelView([promo({ id: 'current', components: [part(5)] }), ...promos], [card], '網購', {}, now).next?.promo.id;
+  assert.equal(next([later('low', 3, '2026-12-29'), later('same', 5, '2026-12-29')]), undefined, '沒有比現在高就不提示');
+  assert.equal(next([later('high', 8, '2026-12-30'), later('higher', 10, '2026-12-31')]), 'higher');
+  assert.equal(next([later('second', 8, '2026-12-31'), later('first', 8, '2026-12-30')]), 'first', '一樣高時取先開始的');
+  const { upcoming } = L.channelView([later('b', 3, '2026-12-30'), later('c', 9, '2026-12-31'), later('a', 5, '2026-12-30')], [card], '網購', {}, now);
+  assert.deepEqual(upcoming.map((m) => m.promo.id), ['a', 'b', 'c'], '先開始的在前，同一天再依回饋率');
+});
+
 test('沒有基本回饋的通路不參與基本回饋排名', () => {
   const excluded = { ...card, id: 'c2', base_rates: { ...card.base_rates, domestic: 3 },
     base_exclusions: [{ channel: '超商', merchants: [] }, { channel: '量販', merchants: ['全聯'] }] };
