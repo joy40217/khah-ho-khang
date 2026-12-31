@@ -234,6 +234,8 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .rate small { color: var(--muted); font-size: 12px; }
 .rate strong { color: var(--accent); font-size: 36px; line-height: 1.1; }
 .rate strong span { margin-left: 1px; font-size: .55em; }
+/* 例如 23.2%，縮小才放得進票根。 */
+.rate .wide { font-size: 28px; white-space: nowrap; }
 .rate.text strong { font-size: 17px; line-height: 1.35; }
 
 .promo-act { grid-area: 2 / 2; display: flex; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 44px; padding: 0 16px; }

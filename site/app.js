@@ -64,6 +64,11 @@ function link(url, text, label) {
   return h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${text}：${label}（另開視窗）` }, text);
 }
 
+function sourceLink(promo, note) {
+  const text = note ? promo.source_url && EVENT_SITES[new URL(promo.source_url).host] : '官網公告';
+  return text ? link(promo.source_url, text, promo.title) : null;
+}
+
 function load(key, fallback) {
   try {
     return JSON.parse(localStorage.getItem(key)) ?? fallback;
@@ -180,6 +185,8 @@ function daysText(s) {
 }
 
 const bankName = (id) => db.banks.find((b) => b.id === id)?.name ?? id;
+// 銀行限制連結時，只有這些主辦方自己的活動網頁可以放連結。增加前先看對方的網站條款，測試裡的 EVENT_HOSTS 也要一起改。
+const EVENT_SITES = { 'web-tw-pay.line.me': 'LINE Pay 活動網頁' };
 const linkNote = (id) => db.banks.find((b) => b.id === id)?.link_note ?? null;
 const cardName = (card) => `${bankName(card.bank)} ${card.name}`;
 // 同一則優惠的卡片都屬於同一家銀行，銀行名稱只寫一次。
@@ -565,7 +572,7 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
     h('div', { class: `rate${stub === null ? '' : ' text'}` },
       stub !== null ? h('strong', {}, stub) : [
         promo.is_max_rate && h('small', {}, '最高'),
-        h('strong', {}, String(rate), h('span', {}, '%')),
+        h('strong', { class: String(rate).length > 3 && 'wide' }, String(rate), h('span', {}, '%')),
         h('small', {}, promo.reward_unit)]),
 
     showChanges && changesBox(promoChanges(members ?? [promo])),
@@ -618,7 +625,7 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
       h('div', { class: 'promo-foot' },
         h('div', { class: 'links' },
           !note && reg.state === 'open' && link(promo.registration.url, '前往登錄', promo.title),
-          !note && link(promo.source_url, '官網公告', promo.title),
+          sourceLink(promo, note),
           canRegister(reg) && calendarEvents(promo, now()).length > 0 && h('button', {
             type: 'button', class: 'text-button', 'data-focus': `ics:${detailKey}`,
             'aria-label': `加入行事曆：${promo.title}`, onclick: () => downloadCalendar(members ? { ...promo, id: `${promo.id}-group` } : promo, shownCards),
@@ -842,7 +849,7 @@ function promoList(promos, options, key) {
 }
 
 function tierPicker(card) {
-  if (!mine.has(card.id) || card.tiers.length === 0) return null;
+  if (!mine.has(card.id) || card.tiers.length < 2) return null;
   const picked = tiers[card.id] ?? [];
   return h('fieldset', { class: 'tiers' },
     h('legend', {}, '擁有的卡別', h('span', { class: 'muted' }, '可複選，沒選就全部列出')),

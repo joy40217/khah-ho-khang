@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T04:47:05+08:00",
+  "updated_at": "2027-01-01T01:01:37+08:00",
   "banks": [
     {
       "id": "sinopac",
@@ -14,7 +14,7 @@
     {
       "id": "ctbc",
       "name": "中國信託",
-      "link_note": "中國信託的網站條款對使用連結有限制，本站不提供連結，請自行到官網查詢。"
+      "link_note": "中國信託的網站條款對使用連結有限制，本站不放中國信託網站的連結，請自行到官網查詢。"
     }
   ],
   "cards": [
@@ -204,6 +204,30 @@
       "review_urls": [],
       "review_cycle": "quarter",
       "checked_at": "2026-12-31"
+    },
+    {
+      "id": "ctbc-line-pay-debit",
+      "bank": "ctbc",
+      "name": "LINE Pay 簽帳金融卡",
+      "tiers": ["簽帳金融卡"],
+      "reward_unit": "LINE POINTS",
+      "base_rates": {
+        "domestic": 1,
+        "overseas": 1,
+        "insurance": null
+      },
+      "base_text": "國內外 1% LINE POINTS，無上限，適用到 2027/6/30。卡片要綁定 LINE Pay 才有點數（1 點＝NT$1）",
+      "base_exclusions": [
+        { "channel": "超商", "merchants": [] },
+        { "channel": "量販", "merchants": ["全聯", "大全聯"] },
+        { "channel": "海外", "merchants": ["歐洲實體商店"] }
+      ],
+      "annual_fee": null,
+      "supplementary_fee": null,
+      "fee_waiver": null,
+      "review_urls": [],
+      "review_cycle": "quarter",
+      "checked_at": "2027-01-01"
     }
   ]
 }

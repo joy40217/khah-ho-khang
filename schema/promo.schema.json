@@ -97,7 +97,7 @@
           "anyOf": [{ "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" }, { "type": "null" }]
         },
         "source_url": {
-          "description": "只有銀行限制連結（cards.json 的 link_note 有值）時才填 null，測試會檢查。",
+          "description": "官網連結。銀行限制連結（cards.json 的 link_note 有值）時填 null，或主辦方自己的活動網頁（例如 LINE Pay），測試會檢查。",
           "anyOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }]
         },
         "kind": { "description": "消費回饋／卡片禮遇／限量活動／帳戶活動。", "enum": ["reward", "perk", "limited", "account"] },
