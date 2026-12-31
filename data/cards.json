@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T01:09:58+08:00",
+  "updated_at": "2027-01-01T03:36:10+08:00",
   "banks": [
     {
       "id": "sinopac",
@@ -30,6 +30,7 @@
         "insurance": 1.2
       },
       "base_text": "保費 1.2% 現金；一般消費 NT$30 得 1 點紅利",
+      "base_end_date": "2027-06-30",
       "base_exclusions": [
         { "channel": "超商", "merchants": [] },
         { "channel": "量販", "merchants": ["全聯", "大全聯"] }
@@ -53,6 +54,7 @@
         "insurance": null
       },
       "base_text": "館外 0.3% 豐點；三井 OUTLET 館內 0.5%，每期帳單累計滿 NT$30,000 為 1%（1 豐點＝NT$1）",
+      "base_end_date": "2027-06-30",
       "base_exclusions": [
         { "channel": "超商", "merchants": [] },
         { "channel": "量販", "merchants": ["全聯", "大全聯"] }
@@ -76,6 +78,7 @@
         "insurance": 1.1
       },
       "base_text": "國內 0.6%、海外 1.5%（限外幣交易）、保費 1.1% 現金，無上限",
+      "base_end_date": "2027-06-30",
       "base_exclusions": [
         { "channel": "超商", "merchants": [] },
         { "channel": "量販", "merchants": ["全聯", "大全聯"] }
@@ -99,6 +102,7 @@
         "insurance": null
       },
       "base_text": "國內 1%、國外 2%（限外幣交易）現金，無上限",
+      "base_end_date": "2027-06-30",
       "base_exclusions": [
         { "channel": "超商", "merchants": [] },
         { "channel": "量販", "merchants": ["全聯", "大全聯"] }
@@ -122,6 +126,7 @@
         "insurance": 1.2
       },
       "base_text": "國內 1%、國外 2%、保費 1.2% 現金，無上限；國外消費須由永豐外幣帳戶自動扣繳，回饋存入外幣帳戶（美元、日圓或歐元）",
+      "base_end_date": "2027-06-30",
       "base_exclusions": [
         { "channel": "超商", "merchants": [] },
         { "channel": "量販", "merchants": ["全聯", "大全聯"] }
@@ -145,6 +150,7 @@
         "insurance": null
       },
       "base_text": "國內 0.2%、國外 1% 現金積點，無上限；用星展帳戶自動扣繳卡費，國內升為 1%（1 點＝NT$1）",
+      "base_end_date": "2027-06-30",
       "base_exclusions": [
         { "channel": "超商", "merchants": [] },
         { "channel": "量販", "merchants": ["全聯線上購物", "大全聯線上購物"] },
@@ -169,6 +175,7 @@
         "insurance": null
       },
       "base_text": "一般消費 NT$30 得 1 點紅利，當月帳單滿 NT$3,000 才累積，有電子帳單或自動扣繳則不限（100 點可折 NT$8 加油金）",
+      "base_end_date": "2027-12-31",
       "base_exclusions": [
         { "channel": "超商", "merchants": [] },
         { "channel": "量販", "merchants": ["全聯", "大全聯"] },
@@ -193,6 +200,7 @@
         "insurance": null
       },
       "base_text": "國內外 1% LINE POINTS，無上限；國外實體商店共 2.8%。卡片要綁定 LINE Pay 才有點數（1 點＝NT$1）",
+      "base_end_date": "2027-12-31",
       "base_exclusions": [
         { "channel": "超商", "merchants": [] },
         { "channel": "量販", "merchants": ["全聯", "大全聯"] },
@@ -216,7 +224,8 @@
         "overseas": 1,
         "insurance": null
       },
-      "base_text": "國內外 1% LINE POINTS，無上限，適用到 2027/6/30。卡片要綁定 LINE Pay 才有點數（1 點＝NT$1）",
+      "base_text": "國內外 1% LINE POINTS，無上限。卡片要綁定 LINE Pay 才有點數（1 點＝NT$1）",
+      "base_end_date": "2027-06-30",
       "base_exclusions": [
         { "channel": "超商", "merchants": [] },
         { "channel": "量販", "merchants": ["全聯", "大全聯"] },

@@ -14,7 +14,7 @@ BANK = {"id": "x", "name": "測試銀行", "link_note": None}
 
 
 def card(checked_at, cycle="year", **extra):
-    return {"id": "c", "bank": "x", "name": "測試卡", "review_urls": ["https://example.com/"], "review_cycle": cycle, "checked_at": checked_at, **extra}
+    return {"id": "c", "bank": "x", "name": "測試卡", "review_urls": ["https://example.com/"], "review_cycle": cycle, "checked_at": checked_at, "base_end_date": None, **extra}
 
 
 def promo(end_date, cards=("c",)):
@@ -44,6 +44,13 @@ class ReviewDueTest(unittest.TestCase):
         self.assertFalse(due("2026-12-24", "2026-12-31"))
         self.assertFalse(due("2026-12-01", "2026-12-31", promo(None)))
         self.assertFalse(due("2026-12-01", "2026-12-31", promo("2026-12-31", ["other"])))
+
+    def test_base_reward_ending(self):
+        item = card("2026-12-01", base_end_date="2026-12-31")
+        self.assertEqual(R.due_reasons(item, [], D("2026-12-23")), [])
+        self.assertEqual(R.due_reasons(item, [], D("2026-12-24")), ["基本回饋 2026-12-31 結束"])
+        self.assertIn("基本回饋 2026-12-31 已結束", R.due_reasons(item, [], D("2027-01-04")))
+        self.assertEqual(R.due_reasons(card("2026-12-24", base_end_date="2026-12-31"), [], D("2026-12-28")), [])
 
     def test_ended_promo_keeps_reminding(self):
         reasons = R.due_reasons(card("2026-06-01"), [promo("2026-06-30")], D("2026-07-20"))
