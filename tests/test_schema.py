@@ -1,8 +1,10 @@
 """檢查 data/ 符合 schema，並確認 schema 真的會擋下錯誤資料。"""
 import copy
 import json
+import re
 import unittest
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker
 
@@ -33,6 +35,8 @@ GROUP_SAME = [
     "is_max_rate", "min_spend", "quota", "stacking", "start_date", "end_date", "registration",
 ]
 
+# 銀行限制連結時，source_url 只能放這些主辦方的活動網頁，和 app.js 的 EVENT_SITES 相同。
+EVENT_HOSTS = {"web-tw-pay.line.me"}
 BANK = {"id": "x", "name": "測試銀行", "link_note": None}
 CARD = {
     "id": "x-card", "bank": "x", "name": "測試卡", "tiers": ["御璽卡", "晶緻卡"], "reward_unit": "現金",
@@ -67,7 +71,8 @@ def consistency_errors(data, promos):
             found.append(f"{card['id']}：checked_at 晚於 updated_at")
     for promo in promos:
         limited = banks.get(promo["bank"], BANK)["link_note"]
-        if limited and (promo["source_url"] or (promo["registration"] or {}).get("url")):
+        event = urlsplit(promo["source_url"] or "").hostname in EVENT_HOSTS
+        if limited and (promo["source_url"] and not event or (promo["registration"] or {}).get("url")):
             found.append(f"{promo['id']}：銀行限制連結，不可放網址")
         if not limited and not promo["source_url"]:
             found.append(f"{promo['id']}：缺少 source_url")
@@ -148,9 +153,10 @@ class SchemaTest(unittest.TestCase):
         grouped = {**PROMO, "group": "指定商店"}
         other = {**CARD, "id": "x-other", "tiers": []}
         shared = {**PROMO, "cards": ["x-card", "x-other"], "tiers": ["御璽卡"]}
-        ok = [(info(), [{**PROMO, "tiers": ["御璽卡"]}]), (info(cards=[CARD, other]), [shared]), (info(), [grouped, {**grouped, "merchants": ["甲"], "requirements": ["限門市"]}]), (info(), [PROMO]), (info(limited, {"review_urls": []}), [no_link])]
+        ok = [(info(), [{**PROMO, "tiers": ["御璽卡"]}]), (info(cards=[CARD, other]), [shared]), (info(), [grouped, {**grouped, "merchants": ["甲"], "requirements": ["限門市"]}]), (info(), [PROMO]), (info(limited, {"review_urls": []}), [no_link]), (info(limited, {"review_urls": []}), [{**PROMO, "source_url": "https://web-tw-pay.line.me/cms/event/x"}])]
         bad = {
             "限制連結卻有官網連結": (info(limited, {"review_urls": []}), [PROMO]),
+            "限制連結卻有假冒的活動連結": (info(limited, {"review_urls": []}), [{**PROMO, "source_url": "https://web-tw-pay.line.me.example.com/"}]),
             "限制連結卻有登錄連結": (info(limited, {"review_urls": []}), [with_register]),
             "限制連結卻有查核頁": (info(limited), []),
             "可放連結卻沒有官網連結": (info(), [no_link]),
@@ -168,6 +174,10 @@ class SchemaTest(unittest.TestCase):
         for name, (data, promos) in bad.items():
             with self.subTest(name):
                 self.assertEqual(len(consistency_errors(data, promos)), 1)
+
+    def test_event_hosts_match(self):
+        sites = re.search(r"EVENT_SITES = \{(.*?)\}", (ROOT / "site/app.js").read_text(encoding="utf-8"))[1]
+        self.assertEqual(set(re.findall(r"'([^']+)':", sites)), EVENT_HOSTS)
 
     def test_channels_match(self):
         enum = SCHEMA["$defs"]["promo"]["properties"]["channels"]["items"]["enum"]

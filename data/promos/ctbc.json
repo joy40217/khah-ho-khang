@@ -775,11 +775,13 @@
     "id": "ctbc-2027h1-linepay-visa-starbucks",
     "bank": "ctbc",
     "cards": [
-      "ctbc-line-pay"
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
     ],
     "tiers": [
       "商務御璽卡",
-      "御璽卡"
+      "御璽卡",
+      "簽帳金融卡"
     ],
     "group": "VISA 卡指定商店 5%",
     "title": "VISA 卡星巴克 5%",
@@ -825,7 +827,7 @@
       "實體卡、LINE Pay、行動支付都可以",
       "帳單明細要看得出是該商店；開在百貨、商場、機場、車站、飯店旅館、賣場、美食街的店可能不算",
       "消費要在活動結束後的次月底前入帳",
-      "每家店要各自登錄；上限和名額是否合併計算，官網沒寫",
+      "每家店要各自登錄；上限以每戶計算。各店的上限和名額是否合併計算，官網沒寫",
       "星巴克在國內儲值也算"
     ],
     "reward_usage": [
@@ -874,17 +876,19 @@
       "tiers": "限VISA卡別，每季需登錄",
       "registration": "每月限量登錄8,000名(每月2號中午12:00開放登錄)"
     },
-    "updated_at": "2026-12-31T04:36:36+08:00"
+    "updated_at": "2026-12-31T05:24:00+08:00"
   },
   {
     "id": "ctbc-2027h1-linepay-visa-ubereats",
     "bank": "ctbc",
     "cards": [
-      "ctbc-line-pay"
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
     ],
     "tiers": [
       "商務御璽卡",
-      "御璽卡"
+      "御璽卡",
+      "簽帳金融卡"
     ],
     "group": "VISA 卡指定商店 5%",
     "title": "VISA 卡 Uber Eats 5%",
@@ -930,7 +934,7 @@
       "實體卡、LINE Pay、行動支付都可以",
       "帳單明細要看得出是該商店；開在百貨、商場、機場、車站、飯店旅館、賣場、美食街的店可能不算",
       "消費要在活動結束後的次月底前入帳",
-      "每家店要各自登錄；上限和名額是否合併計算，官網沒寫"
+      "每家店要各自登錄；上限以每戶計算。各店的上限和名額是否合併計算，官網沒寫"
     ],
     "reward_usage": [
       "加碼點數從 2027/6/1、9/1 起分兩次發放"
@@ -978,17 +982,19 @@
       "tiers": "限VISA卡別，每季需登錄",
       "registration": "每月限量登錄8,000名(每月2號中午12:00開放登錄)"
     },
-    "updated_at": "2026-12-31T04:36:36+08:00"
+    "updated_at": "2026-12-31T05:24:00+08:00"
   },
   {
     "id": "ctbc-2027h1-linepay-visa-shopee",
     "bank": "ctbc",
     "cards": [
-      "ctbc-line-pay"
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
     ],
     "tiers": [
       "商務御璽卡",
-      "御璽卡"
+      "御璽卡",
+      "簽帳金融卡"
     ],
     "group": "VISA 卡指定商店 5%",
     "title": "VISA 卡蝦皮購物 5%",
@@ -1034,7 +1040,7 @@
       "實體卡、LINE Pay、行動支付都可以",
       "帳單明細要看得出是該商店；開在百貨、商場、機場、車站、飯店旅館、賣場、美食街的店可能不算",
       "消費要在活動結束後的次月底前入帳",
-      "每家店要各自登錄；上限和名額是否合併計算，官網沒寫"
+      "每家店要各自登錄；上限以每戶計算。各店的上限和名額是否合併計算，官網沒寫"
     ],
     "reward_usage": [
       "加碼點數從 2027/6/1、9/1 起分兩次發放"
@@ -1082,17 +1088,19 @@
       "tiers": "限VISA卡別，每季需登錄",
       "registration": "每月限量登錄8,000名(每月2號中午12:00開放登錄)"
     },
-    "updated_at": "2026-12-31T04:36:36+08:00"
+    "updated_at": "2026-12-31T05:24:00+08:00"
   },
   {
     "id": "ctbc-2027h1-linepay-visa-coupang",
     "bank": "ctbc",
     "cards": [
-      "ctbc-line-pay"
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
     ],
     "tiers": [
       "商務御璽卡",
-      "御璽卡"
+      "御璽卡",
+      "簽帳金融卡"
     ],
     "group": "VISA 卡指定商店 5%",
     "title": "VISA 卡 Coupang 酷澎 5%",
@@ -1136,7 +1144,7 @@
       "實體卡、LINE Pay、行動支付都可以",
       "帳單明細要看得出是該商店；開在百貨、商場、機場、車站、飯店旅館、賣場、美食街的店可能不算",
       "消費要在活動結束後的次月底前入帳",
-      "每家店要各自登錄；上限和名額是否合併計算，官網沒寫"
+      "每家店要各自登錄；上限以每戶計算。各店的上限和名額是否合併計算，官網沒寫"
     ],
     "reward_usage": [
       "加碼點數從 2027/6/1、9/1 起分兩次發放"
@@ -1184,17 +1192,19 @@
       "tiers": "限VISA卡別，每季需登錄",
       "registration": "每月限量登錄8,000名(每月2號中午12:00開放登錄)"
     },
-    "updated_at": "2026-12-31T04:36:36+08:00"
+    "updated_at": "2026-12-31T05:24:00+08:00"
   },
   {
     "id": "ctbc-2027h1-linepay-visa-zara",
     "bank": "ctbc",
     "cards": [
-      "ctbc-line-pay"
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
     ],
     "tiers": [
       "商務御璽卡",
-      "御璽卡"
+      "御璽卡",
+      "簽帳金融卡"
     ],
     "group": "VISA 卡指定商店 5%",
     "title": "VISA 卡 ZARA 5%",
@@ -1241,7 +1251,8 @@
       "實體卡、LINE Pay、行動支付都可以",
       "帳單明細要看得出是該商店；開在百貨、商場、機場、車站、飯店旅館、賣場、美食街的店可能不算",
       "消費要在活動結束後的次月底前入帳",
-      "每家店要各自登錄；上限和名額是否合併計算，官網沒寫"
+      "每家店要各自登錄；上限以每戶計算。各店的上限和名額是否合併計算，官網沒寫",
+      "簽帳金融卡：官網這一頁沒有明寫包含，使用前請先向銀行確認"
     ],
     "reward_usage": [
       "加碼點數從 2027/6/1、9/1 起分兩次發放"
@@ -1289,17 +1300,19 @@
       "tiers": "限VISA卡別，每季需登錄",
       "registration": "每月限量登錄8,000名(每月2號中午12:00開放登錄)"
     },
-    "updated_at": "2026-12-31T04:36:36+08:00"
+    "updated_at": "2027-01-01T00:24:00+08:00"
   },
   {
     "id": "ctbc-2027h1-linepay-visa-poya",
     "bank": "ctbc",
     "cards": [
-      "ctbc-line-pay"
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
     ],
     "tiers": [
       "商務御璽卡",
-      "御璽卡"
+      "御璽卡",
+      "簽帳金融卡"
     ],
     "group": "VISA 卡指定商店 5%",
     "title": "VISA 卡 POYA 寶雅 5%",
@@ -1346,7 +1359,8 @@
       "實體卡、LINE Pay、行動支付都可以",
       "帳單明細要看得出是該商店；開在百貨、商場、機場、車站、飯店旅館、賣場、美食街的店可能不算",
       "消費要在活動結束後的次月底前入帳",
-      "每家店要各自登錄；上限和名額是否合併計算，官網沒寫"
+      "每家店要各自登錄；上限以每戶計算。各店的上限和名額是否合併計算，官網沒寫",
+      "簽帳金融卡：官網這一頁沒有明寫包含，使用前請先向銀行確認"
     ],
     "reward_usage": [
       "加碼點數從 2027/6/1、9/1 起分兩次發放"
@@ -1394,17 +1408,19 @@
       "tiers": "限VISA卡別，每季需登錄",
       "registration": "每月限量登錄8,000名(每月2號中午12:00開放登錄)"
     },
-    "updated_at": "2026-12-31T04:36:36+08:00"
+    "updated_at": "2027-01-01T00:24:00+08:00"
   },
   {
     "id": "ctbc-2027h1-linepay-visa-ikea",
     "bank": "ctbc",
     "cards": [
-      "ctbc-line-pay"
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
     ],
     "tiers": [
       "商務御璽卡",
-      "御璽卡"
+      "御璽卡",
+      "簽帳金融卡"
     ],
     "group": "VISA 卡指定商店 5%",
     "title": "VISA 卡 IKEA 5%",
@@ -1450,7 +1466,7 @@
       "實體卡、LINE Pay、行動支付都可以",
       "帳單明細要看得出是該商店；開在百貨、商場、機場、車站、飯店旅館、賣場、美食街的店可能不算",
       "消費要在活動結束後的次月底前入帳",
-      "每家店要各自登錄；上限和名額是否合併計算，官網沒寫"
+      "每家店要各自登錄；上限以每戶計算。各店的上限和名額是否合併計算，官網沒寫"
     ],
     "reward_usage": [
       "加碼點數從 2027/6/1、9/1 起分兩次發放"
@@ -1498,17 +1514,19 @@
       "tiers": "限VISA卡別，每季需登錄",
       "registration": "每月限量登錄8,000名(每月2號中午12:00開放登錄)"
     },
-    "updated_at": "2026-12-31T04:36:36+08:00"
+    "updated_at": "2026-12-31T05:24:00+08:00"
   },
   {
     "id": "ctbc-2027h1-linepay-visa-netflix",
     "bank": "ctbc",
     "cards": [
-      "ctbc-line-pay"
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
     ],
     "tiers": [
       "商務御璽卡",
-      "御璽卡"
+      "御璽卡",
+      "簽帳金融卡"
     ],
     "group": "VISA 卡指定商店 5%",
     "title": "VISA 卡 Netflix 5%",
@@ -1552,7 +1570,7 @@
       "實體卡、LINE Pay、行動支付都可以",
       "帳單明細要看得出是該商店；開在百貨、商場、機場、車站、飯店旅館、賣場、美食街的店可能不算",
       "消費要在活動結束後的次月底前入帳",
-      "每家店要各自登錄；上限和名額是否合併計算，官網沒寫"
+      "每家店要各自登錄；上限以每戶計算。各店的上限和名額是否合併計算，官網沒寫"
     ],
     "reward_usage": [
       "加碼點數從 2027/6/1、9/1 起分兩次發放"
@@ -1600,17 +1618,19 @@
       "tiers": "限VISA卡別，每季需登錄",
       "registration": "每月限量登錄8,000名(每月2號中午12:00開放登錄)"
     },
-    "updated_at": "2026-12-31T04:36:36+08:00"
+    "updated_at": "2026-12-31T05:24:00+08:00"
   },
   {
     "id": "ctbc-2027h1-linepay-visa-lululemon",
     "bank": "ctbc",
     "cards": [
-      "ctbc-line-pay"
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
     ],
     "tiers": [
       "商務御璽卡",
-      "御璽卡"
+      "御璽卡",
+      "簽帳金融卡"
     ],
     "group": "VISA 卡指定商店 5%",
     "title": "VISA 卡 lululemon 5%",
@@ -1656,7 +1676,8 @@
       "實體卡、LINE Pay、行動支付都可以",
       "帳單明細要看得出是該商店；開在百貨、商場、機場、車站、飯店旅館、賣場、美食街的店可能不算",
       "消費要在活動結束後的次月底前入帳",
-      "每家店要各自登錄；上限和名額是否合併計算，官網沒寫"
+      "每家店要各自登錄；上限以每戶計算。各店的上限和名額是否合併計算，官網沒寫",
+      "簽帳金融卡：官網這一頁沒有明寫包含，使用前請先向銀行確認"
     ],
     "reward_usage": [
       "加碼點數從 2027/6/1、9/1 起分兩次發放"
@@ -1704,17 +1725,19 @@
       "tiers": "限VISA卡別，每季需登錄",
       "registration": "每月限量登錄8,000名(每月2號中午12:00開放登錄)"
     },
-    "updated_at": "2026-12-31T04:36:36+08:00"
+    "updated_at": "2027-01-01T00:24:00+08:00"
   },
   {
     "id": "ctbc-2027h1-linepay-visa-tripcom",
     "bank": "ctbc",
     "cards": [
-      "ctbc-line-pay"
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
     ],
     "tiers": [
       "商務御璽卡",
-      "御璽卡"
+      "御璽卡",
+      "簽帳金融卡"
     ],
     "group": "VISA 卡指定商店 5%",
     "title": "VISA 卡 Trip.com 5%",
@@ -1758,7 +1781,7 @@
       "實體卡、LINE Pay、行動支付都可以",
       "帳單明細要看得出是該商店；開在百貨、商場、機場、車站、飯店旅館、賣場、美食街的店可能不算",
       "消費要在活動結束後的次月底前入帳",
-      "每家店要各自登錄；上限和名額是否合併計算，官網沒寫"
+      "每家店要各自登錄；上限以每戶計算。各店的上限和名額是否合併計算，官網沒寫"
     ],
     "reward_usage": [
       "加碼點數從 2027/6/1、9/1 起分兩次發放"
@@ -1806,17 +1829,19 @@
       "tiers": "限VISA卡別，每季需登錄",
       "registration": "每月限量登錄8,000名(每月2號中午12:00開放登錄)"
     },
-    "updated_at": "2026-12-31T04:36:36+08:00"
+    "updated_at": "2026-12-31T05:24:00+08:00"
   },
   {
     "id": "ctbc-2027h1-linepay-visa-liontravel",
     "bank": "ctbc",
     "cards": [
-      "ctbc-line-pay"
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
     ],
     "tiers": [
       "商務御璽卡",
-      "御璽卡"
+      "御璽卡",
+      "簽帳金融卡"
     ],
     "group": "VISA 卡指定商店 5%",
     "title": "VISA 卡雄獅旅遊 5%",
@@ -1862,7 +1887,7 @@
       "實體卡、LINE Pay、行動支付都可以",
       "帳單明細要看得出是該商店；開在百貨、商場、機場、車站、飯店旅館、賣場、美食街的店可能不算",
       "消費要在活動結束後的次月底前入帳",
-      "每家店要各自登錄；上限和名額是否合併計算，官網沒寫"
+      "每家店要各自登錄；上限以每戶計算。各店的上限和名額是否合併計算，官網沒寫"
     ],
     "reward_usage": [
       "加碼點數從 2027/6/1、9/1 起分兩次發放"
@@ -1910,17 +1935,19 @@
       "tiers": "限VISA卡別，每季需登錄",
       "registration": "每月限量登錄8,000名(每月2號中午12:00開放登錄)"
     },
-    "updated_at": "2026-12-31T04:36:36+08:00"
+    "updated_at": "2026-12-31T05:24:00+08:00"
   },
   {
     "id": "ctbc-2027h1-linepay-visa-airbnb",
     "bank": "ctbc",
     "cards": [
-      "ctbc-line-pay"
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
     ],
     "tiers": [
       "商務御璽卡",
-      "御璽卡"
+      "御璽卡",
+      "簽帳金融卡"
     ],
     "group": "VISA 卡指定商店 5%",
     "title": "VISA 卡 Airbnb 5%",
@@ -1964,7 +1991,7 @@
       "實體卡、LINE Pay、行動支付都可以",
       "帳單明細要看得出是該商店；開在百貨、商場、機場、車站、飯店旅館、賣場、美食街的店可能不算",
       "消費要在活動結束後的次月底前入帳",
-      "每家店要各自登錄；上限和名額是否合併計算，官網沒寫"
+      "每家店要各自登錄；上限以每戶計算。各店的上限和名額是否合併計算，官網沒寫"
     ],
     "reward_usage": [
       "加碼點數從 2027/6/1、9/1 起分兩次發放"
@@ -2012,7 +2039,7 @@
       "tiers": "限VISA卡別，每季需登錄",
       "registration": "每月限量登錄8,000名(每月2號中午12:00開放登錄)"
     },
-    "updated_at": "2026-12-31T04:36:36+08:00"
+    "updated_at": "2026-12-31T05:24:00+08:00"
   },
   {
     "id": "ctbc-2027h1-linepay-jcb-mos",
@@ -3386,13 +3413,14 @@
     "id": "ctbc-2027q1-linepay-korea-draw",
     "bank": "ctbc",
     "cards": [
-      "ctbc-line-pay"
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
     ],
     "tiers": null,
     "group": null,
     "title": "韓國指定商店抽 LINE POINTS",
     "official_name": "韓國指定商店 享最高25%回饋與抽點活動",
-    "source_url": null,
+    "source_url": "https://web-tw-pay.line.me/cms/event/template1.3/d8c6595a-5a73-438d-98d4-375ef1a11f73",
     "kind": "limited",
     "audience": "existing",
     "reward_unit": "LINE POINTS",
@@ -3447,7 +3475,7 @@
     "group": null,
     "title": "VISA 卡韓國吃喝補給店家最高 25%",
     "official_name": "韓國指定商店 享最高25%回饋與抽點活動",
-    "source_url": null,
+    "source_url": "https://web-tw-pay.line.me/cms/event/template1.3/d8c6595a-5a73-438d-98d4-375ef1a11f73",
     "kind": "reward",
     "audience": "existing",
     "reward_unit": "LINE POINTS",
@@ -3540,7 +3568,7 @@
     "group": null,
     "title": "VISA 卡韓國旅遊購物店家最高 5.8%",
     "official_name": "韓國指定商店 享最高25%回饋與抽點活動",
-    "source_url": null,
+    "source_url": "https://web-tw-pay.line.me/cms/event/template1.3/d8c6595a-5a73-438d-98d4-375ef1a11f73",
     "kind": "reward",
     "audience": "existing",
     "reward_unit": "LINE POINTS",
@@ -3616,7 +3644,7 @@
     "group": null,
     "title": "JCB 卡韓國吃喝補給店家最高 15%",
     "official_name": "韓國指定商店 享最高25%回饋與抽點活動",
-    "source_url": null,
+    "source_url": "https://web-tw-pay.line.me/cms/event/template1.3/d8c6595a-5a73-438d-98d4-375ef1a11f73",
     "kind": "reward",
     "audience": "existing",
     "reward_unit": "LINE POINTS",
@@ -3700,7 +3728,7 @@
     "group": null,
     "title": "JCB 卡韓國旅遊購物店家最高 5%",
     "official_name": "韓國指定商店 享最高25%回饋與抽點活動",
-    "source_url": null,
+    "source_url": "https://web-tw-pay.line.me/cms/event/template1.3/d8c6595a-5a73-438d-98d4-375ef1a11f73",
     "kind": "reward",
     "audience": "existing",
     "reward_unit": "LINE POINTS",
@@ -3777,7 +3805,7 @@
     "group": null,
     "title": "VISA 卡韓國 GS25 最高 30%",
     "official_name": "韓國 GS25",
-    "source_url": null,
+    "source_url": "https://web-tw-pay.line.me/cms/event/template1.3/83dd5098-be37-406d-97b0-1016cbb6d845",
     "kind": "reward",
     "audience": "existing",
     "reward_unit": "LINE POINTS",
@@ -3869,7 +3897,7 @@
     "group": null,
     "title": "JCB 卡韓國 GS25 最高 20%",
     "official_name": "韓國 GS25",
-    "source_url": null,
+    "source_url": "https://web-tw-pay.line.me/cms/event/template1.3/83dd5098-be37-406d-97b0-1016cbb6d845",
     "kind": "reward",
     "audience": "existing",
     "reward_unit": "LINE POINTS",
@@ -4028,5 +4056,287 @@
       "registration": "每月限量登錄5,000名(每月2號中午12:00開放登錄)"
     },
     "updated_at": "2026-12-31T04:36:36+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-linepay-debit-korea-food",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "韓國吃喝補給店家最高 23.2%",
+    "official_name": "韓國指定商店 享最高25%回饋與抽點活動",
+    "source_url": "https://web-tw-pay.line.me/cms/event/template1.3/d8c6595a-5a73-438d-98d4-375ef1a11f73",
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "中信加碼",
+        "rate": 7.2,
+        "cap_type": "amount",
+        "cap": 144,
+        "cap_period": "month",
+        "needs_registration": false
+      },
+      {
+        "label": "LINE Pay 加碼",
+        "rate": 5,
+        "cap_type": "amount",
+        "cap": 100,
+        "cap_period": "month",
+        "needs_registration": false
+      },
+      {
+        "label": "Visa 加碼",
+        "rate": 10,
+        "cap_type": "amount",
+        "cap": 200,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "海外",
+      "行動支付"
+    ],
+    "merchants": [
+      "韓國指定的吃喝補給店家（超商、餐飲），以 LINE Pay 活動頁的清單為準"
+    ],
+    "regions": [
+      "韓國"
+    ],
+    "payment_methods": [
+      "LINE Pay"
+    ],
+    "requirements": [
+      "在韓國指定商店現場用 LINE Pay 條碼付款，並選這張卡",
+      "付款前先在 LINE Pay 同意「行銷資訊提供政策」",
+      "活動時間以韓國時間計算，比台灣早 1 小時"
+    ],
+    "reward_usage": [],
+    "min_spend": null,
+    "quota": "每月總量：LINE Pay 70 萬點、Visa 110 萬點、中信 24 萬點，發完為止",
+    "exclusions": [],
+    "stacking": "可同時參加「韓國指定商店抽 LINE POINTS」",
+    "start_date": "2027-01-01",
+    "end_date": "2027-03-31",
+    "registration": null,
+    "evidence": {
+      "components": "LINE Pay簽帳金融卡國外實體商店消費維持1%回饋",
+      "end_date": "至2027/3/31 23:59"
+    },
+    "updated_at": "2026-12-31T05:24:00+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-linepay-debit-korea-shopping",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "韓國旅遊購物店家最高 4%",
+    "official_name": "韓國指定商店 享最高25%回饋與抽點活動",
+    "source_url": "https://web-tw-pay.line.me/cms/event/template1.3/d8c6595a-5a73-438d-98d4-375ef1a11f73",
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "Visa 加碼",
+        "rate": 3,
+        "cap_type": "amount",
+        "cap": 150,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "海外",
+      "行動支付"
+    ],
+    "merchants": [
+      "韓國指定的旅遊購物店家（百貨、免稅店、服飾、美妝、景點、選物），以 LINE Pay 活動頁的清單為準"
+    ],
+    "regions": [
+      "韓國"
+    ],
+    "payment_methods": [
+      "LINE Pay"
+    ],
+    "requirements": [
+      "在韓國指定商店現場用 LINE Pay 條碼付款，並選這張卡",
+      "付款前先在 LINE Pay 同意「行銷資訊提供政策」",
+      "活動時間以韓國時間計算，比台灣早 1 小時"
+    ],
+    "reward_usage": [],
+    "min_spend": null,
+    "quota": "每月總量：Visa 220 萬點，發完為止",
+    "exclusions": [],
+    "stacking": "可同時參加「韓國指定商店抽 LINE POINTS」",
+    "start_date": "2027-01-01",
+    "end_date": "2027-03-31",
+    "registration": null,
+    "evidence": {
+      "components": "LINE Pay簽帳金融卡國外實體商店消費維持1%回饋",
+      "end_date": "至2027/3/31 23:59"
+    },
+    "updated_at": "2026-12-31T05:24:00+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-linepay-debit-korea-gs25",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "韓國 GS25 最高 28.2%",
+    "official_name": "韓國 GS25",
+    "source_url": "https://web-tw-pay.line.me/cms/event/template1.3/83dd5098-be37-406d-97b0-1016cbb6d845",
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "中信加碼",
+        "rate": 7.2,
+        "cap_type": "amount",
+        "cap": 72,
+        "cap_period": "month",
+        "needs_registration": false
+      },
+      {
+        "label": "LINE Pay 加碼",
+        "rate": 10,
+        "cap_type": "amount",
+        "cap": 100,
+        "cap_period": "month",
+        "needs_registration": false
+      },
+      {
+        "label": "Visa 加碼",
+        "rate": 10,
+        "cap_type": "amount",
+        "cap": 100,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "海外",
+      "行動支付"
+    ],
+    "merchants": [
+      "韓國 GS25 門市"
+    ],
+    "regions": [
+      "韓國"
+    ],
+    "payment_methods": [
+      "LINE Pay"
+    ],
+    "requirements": [
+      "在韓國 GS25 門市用 LINE Pay 條碼付款，並選這張卡",
+      "付款前先在 LINE Pay 同意「行銷資訊提供政策」",
+      "活動時間以韓國時間計算，比台灣早 1 小時"
+    ],
+    "reward_usage": [],
+    "min_spend": null,
+    "quota": "每月總量：LINE Pay 90 萬點、Visa 60 萬點、中信 24 萬點，發完為止",
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-02-28",
+    "registration": null,
+    "evidence": {
+      "components": "LINE Pay簽帳金融卡國外實體商店消費維持1%回饋",
+      "end_date": "2027/2/28 22:59 (GMT+08)"
+    },
+    "updated_at": "2026-12-31T05:24:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-debit-travel-insurance",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "刷卡付交通票款或團費享旅平險和不便險（簽帳金融卡）",
+    "official_name": "旅平險",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "保險",
+    "components": [],
+    "reward_text": "旅平險 2,000 萬",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "用這張卡付大眾運輸全額票款，或 80% 以上團費",
+      "發生理賠時，卡片仍須有效",
+      "搭乘大眾運輸期間的意外身故或失能最高 2,000 萬",
+      "保額有兩種寫法：旅平險頁 2,000 萬，卡片介紹頁 450 萬；出發前先向中信確認",
+      "班機延誤 4 小時以上或行李延誤 6 小時以上，每人各最高 NT$10,000；行李遺失最高 NT$30,000",
+      "旅行文件遺失最高 NT$5,000；行程縮短最高 NT$30,000；劫機每日 NT$5,000",
+      "配偶和受扶養、未滿 25 歲的未婚子女也有保障"
+    ],
+    "reward_usage": [],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "用折價券、點數等抵付票款",
+      "用悠遊卡、一卡通或 icash 2.0 付款",
+      "只刷機場稅等附加費用",
+      "傷害醫療（沒有這項保障）"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "旅平險：NT2,000萬元",
+      "end_date": "優惠期間至2027/12/31止",
+      "start_date": "有效期限自民國116年1月1日00時至民國117年1月1日00時止"
+    },
+    "updated_at": "2026-12-31T05:24:00+08:00"
   }
 ]

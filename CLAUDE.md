@@ -10,7 +10,7 @@
 - 欄位已鎖定在 `schema/promo.schema.json`（2026-12-28 使用者確認）。
 - 2026-12-28 決定不做爬蟲，改為人工維護。
 - 階段 2（人工維護工具）：檔案都已完成。`main` 的保護規則在 GitHub 設定，不在 repo 內。已完成卡片查核欄位與格式檢查、網頁標示、issue 表單、Google 表單、每週查核提醒、PR 自動檢查。
-- 階段 3（真實資料與公開）：進行中。已整理永豐保倍卡、三井 OUTLET 聯名卡、DAWHO 簽帳金融卡、DAWHO 信用卡、幣倍卡、星展傳說對決聯名卡、中信中油聯名卡，以及中信 LINE Pay 信用卡（第一批主要優惠，其餘商家分批補上）。repo 已公開，網站由 `deploy.yml` 部署到 <https://joy40217.github.io/khah-ho-khang/>。
+- 階段 3（真實資料與公開）：進行中。已整理永豐保倍卡、三井 OUTLET 聯名卡、DAWHO 簽帳金融卡、DAWHO 信用卡、幣倍卡、星展傳說對決聯名卡、中信中油聯名卡，以及中信 LINE Pay 信用卡（第一批主要優惠，其餘商家分批補上）、中信 LINE Pay 簽帳金融卡。repo 已公開，網站由 `deploy.yml` 部署到 <https://joy40217.github.io/khah-ho-khang/>。
 - 階段 4（試跑一季後檢討）：尚未開始。
 
 ## 指令
@@ -65,7 +65,7 @@ py -3.13 -m venv .venv          # 只需做一次
 | `id` | 銀行代碼＋活動代碼。新檔期用新的 id |
 | `bank`、`cards`、`tiers` | 銀行、適用卡片 id、適用卡別（`null`＝不分卡別）。卡別名稱要和 `cards.json` 的 `tiers` 相同，不加國際組織，網頁會自動加上 |
 | `group` | 組名，不分組填 `null`。見下方「分組」 |
-| `title`、`source_url` | 自己改寫的標題、官網連結（只有銀行限制連結時才填 `null`） |
+| `title`、`source_url` | 自己改寫的標題、官網連結（銀行限制連結時填 `null`，或主辦方自己的活動網頁，見「連結限制」） |
 | `official_name` | 官網上的活動名稱，讓訪客能到官網搜尋。照官網文字連續抄短名稱（最多 40 字），不放整句說明；沒有明確名稱就填 `null` |
 | `kind` | 優惠類型：`reward` 消費回饋（含折扣、分期、滿額禮）／`perk` 卡片禮遇（持卡可用的服務或優惠價，例如停車、住宿）／`limited` 限量活動（限量贈品、抽獎）／`account` 帳戶活動（有銀行帳戶就能參加，不必持有卡片） |
 | `audience` | `existing` 既有卡友／`new` 新戶或新卡（實際條件寫在 `requirements`）／`payroll` 薪轉戶 |
@@ -84,7 +84,7 @@ py -3.13 -m venv .venv          # 只需做一次
 
 `components` 的 `rate` 是各段相加的關係。官網寫「最高 10%（含原 1%）」要拆成 1% 和 9%，不可寫成 1% 和 10%。
 
-卡片（`data/cards.json`）：`tiers`（發行過的卡別，包含已停發但仍有人持有的；優惠不分卡別時填空陣列，網頁就不顯示選項）、`base_rates`（國內、海外、保費）、`base_text`（無法換成百分比時）、`base_exclusions`（沒有基本回饋的通路，每項有 `channel`、`merchants`；`merchants` 空陣列＝整個通路都沒有，否則只有列出的商店沒有）、`annual_fee`（正卡年費）、`supplementary_fee`（附卡年費，用文字寫；不能申辦附卡就寫「不提供附卡」，官網沒寫填 `null`）、`fee_waiver`，以及查核用的欄位：
+卡片（`data/cards.json`）：`tiers`（發行過的卡別，包含已停發但仍有人持有的；優惠不分卡別時填空陣列。少於兩種時網頁不顯示選項）、`base_rates`（國內、海外、保費）、`base_text`（無法換成百分比時）、`base_exclusions`（沒有基本回饋的通路，每項有 `channel`、`merchants`；`merchants` 空陣列＝整個通路都沒有，否則只有列出的商店沒有）、`annual_fee`（正卡年費）、`supplementary_fee`（附卡年費，用文字寫；不能申辦附卡就寫「不提供附卡」，官網沒寫填 `null`）、`fee_waiver`，以及查核用的欄位：
 
 | 欄位 | 說明 |
 |---|---|
@@ -149,6 +149,7 @@ py -3.13 -m venv .venv          # 只需做一次
 
 - 條款限制連結的銀行，網頁不放任何指向該銀行的連結（官網公告、登錄頁都是），改為註明該平台的原則，請使用者自行到官網查詢。
 - 銀行的 `link_note` 有值時，網頁顯示這段說明，不顯示連結。該銀行的 `source_url`、`registration.url` 填 `null`，`review_urls` 留空，網址只留在 issue。測試會檢查。
+- 例外：活動由其他單位主辦，且對方的條款沒有限制連結時，`source_url` 可以放主辦方的活動網頁（目前只有 LINE Pay，2027-01-01 查看條款）。可用的網站列在 `app.js` 的 `EVENT_SITES` 和 `test_schema.py` 的 `EVENT_HOSTS`，要一起改。補連結不算內容變更，不改 `updated_at`。
 - 收錄新銀行前先看網站條款。這是對條款的理解，不是法律意見。
 
 ### 定期查核
