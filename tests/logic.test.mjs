@@ -19,6 +19,19 @@ test('活動期間以台灣時間判斷，最後一天整天有效', () => {
   assert.equal(L.promoStatus(promo(), at('2027-01-01T00:00:00')), 'ended');
 });
 
+test('收合時的上限：同週期相加，不同週期或部分未載明時不硬湊', () => {
+  const cap = (amount, cap_period = 'month') => ({ cap_type: 'amount', cap: amount, cap_period });
+  const none = { cap_type: 'none', cap: null, cap_period: null };
+  const unknown = { cap_type: 'unknown', cap: null, cap_period: null };
+  assert.equal(L.capSummary([]), null);
+  assert.deepEqual(L.capSummary([none]), { type: 'none' });
+  assert.deepEqual(L.capSummary([none, unknown]), { type: 'unknown' });
+  assert.deepEqual(L.capSummary([cap(72), cap(100)]), { type: 'amount', cap_period: 'month', count: 2, partial: false, cap: 172 });
+  assert.equal(L.capSummary([none, cap(100)]).partial, true);
+  assert.deepEqual(L.capSummary([cap(100), cap(100, 'quarter')]), { type: 'mixed' });
+  assert.deepEqual(L.capSummary([cap(100), unknown]), { type: 'mixed' });
+});
+
 test('剩餘天數依台灣日曆日計算', () => {
   assert.equal(L.daysUntil('2026-12-31', at('2026-12-31T01:00:00')), 0);
   assert.equal(L.daysUntil('2026-12-31', at('2026-12-30T23:00:00')), 1);
@@ -296,6 +309,30 @@ test('搜尋卡片、銀行與優惠', () => {
   assert.deepEqual(find('台灣 外送'), [0, 1]);
   assert.deepEqual(find('不存在'), [0, 0]);
   assert.deepEqual(find('  '), [0, 0]);
+});
+
+test('搜尋別名：任一種說法都找得到，打到一半也可以', () => {
+  const db = {
+    cards: [card], banks: [{ id: 'b1', name: '中國信託' }], promos: [promo({ title: '甲', merchants: ['星巴克'], regions: [], payment_methods: [] })],
+    aliases: [['中國信託', '中信', 'CTBC'], ['星巴克', 'Starbucks']],
+  };
+  const find = (q) => {
+    const r = L.search(q, db, at('2026-12-28T09:00:00'));
+    return [r.cards.length, r.promos.length];
+  };
+  assert.deepEqual(find('中信'), [1, 0]);
+  assert.deepEqual(find('ctbc 現金'), [1, 0]);
+  assert.deepEqual(find('starb'), [0, 1]);
+  assert.deepEqual(find('中信 STARBUCKS'), [0, 1]);
+  assert.deepEqual(find('s'), [0, 0]);
+  assert.deepEqual(find('中信 麥當勞'), [0, 0]);
+});
+
+test('搜尋別名檔：每組至少兩種說法，同一個說法不重複', () => {
+  const groups = JSON.parse(fs.readFileSync(new URL('../data/aliases.json', import.meta.url)));
+  for (const names of groups) assert.ok(names.length >= 2 && names.every((n) => typeof n === 'string' && n.trim().length >= 2), String(names));
+  const all = groups.flat().map((n) => n.toLowerCase());
+  assert.equal(new Set(all).size, all.length);
 });
 
 test('資料檔的銀行、卡片、通路、id 都對得起來', () => {

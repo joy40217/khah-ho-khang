@@ -1,7 +1,7 @@
 // 一律先抓最新內容，連不上網路時才用上次存下來的。
 const PREFIX = 'khah-ho-khang-';
 const CACHE = `${PREFIX}v1`;
-const SHELL = ['./', 'style.css', 'app.js', 'logic.js', 'manifest.webmanifest', 'icons/icon-192.png'];
+const SHELL = ['./', 'style.css', 'app.js', 'logic.js', 'manifest.webmanifest', 'icons/indigo-192.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE)

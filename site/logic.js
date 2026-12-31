@@ -81,6 +81,21 @@ export function fullRate(promo) {
   return sum(promo.components);
 }
 
+// 收合時顯示的上限。各段週期相同才能相加，否則只標示有分段。
+export function capSummary(components) {
+  const capped = components.filter((c) => c.cap_type === 'amount');
+  if (capped.length === 0) {
+    if (components.length === 0) return null;
+    return { type: components.some((c) => c.cap_type === 'unknown') ? 'unknown' : 'none' };
+  }
+  const { cap_period } = capped[0];
+  if (capped.some((c) => c.cap_period !== cap_period) || components.some((c) => c.cap_type === 'unknown')) return { type: 'mixed' };
+  return {
+    type: 'amount', cap_period, count: capped.length, partial: capped.length < components.length,
+    cap: capped.reduce((total, c) => total + c.cap, 0),
+  };
+}
+
 // 現在還拿得到的回饋率：錯過登錄或不符資格時，只剩不需登錄的部分。
 export function attainableRate(promo, regState) {
   const full = fullRate(promo);
@@ -372,12 +387,19 @@ export function calendarFile(promo, cardNames, now) {
 
 const normalize = (s) => s.normalize('NFKC').toLowerCase().replaceAll('臺', '台');
 
-// 以空白分隔多個關鍵字，全部符合才算。
+// 關鍵字的所有說法。打到一半也算，例如「starb」會找星巴克；只打一個字時不比對別名，避免結果太雜。
+function wordings(term, aliases) {
+  const groups = term.length < 2 ? [] : aliases.map((names) => names.map(normalize)).filter((names) => names.some((n) => n.startsWith(term)));
+  return [term, ...groups.flat()];
+}
+
+// 以空白分隔多個關鍵字，全部符合才算。aliases 是同一個名稱的不同說法，每組一列。
 // 只符合銀行或卡片名稱時列出卡片就好，不把該卡的優惠全部重複列一次。
-export function search(query, { cards, banks, promos }, now) {
-  const terms = normalize(query).split(/\s+/).filter(Boolean);
+export function search(query, { cards, banks, promos, aliases = [] }, now) {
+  const terms = normalize(query).split(/\s+/).filter(Boolean).map((t) => wordings(t, aliases));
   if (terms.length === 0) return { cards: [], promos: [] };
-  const all = (text) => terms.every((t) => text.includes(t));
+  const has = (text, words) => words.some((w) => text.includes(w));
+  const all = (text) => terms.every((words) => has(text, words));
   const names = new Map(cards.map((c) => [
     c.id, normalize(`${banks.find((b) => b.id === c.bank)?.name ?? ''} ${c.name}`),
   ]));
@@ -388,7 +410,7 @@ export function search(query, { cards, banks, promos }, now) {
       const applicable = cards.filter((c) => appliesToCard(p, c));
       if (applicable.length === 0 || promoStatus(p, now) === 'ended') return false;
       const own = normalize([p.title, p.official_name ?? '', ...p.channels, ...p.merchants, ...p.regions, ...p.payment_methods].join(' '));
-      return terms.some((t) => own.includes(t))
+      return terms.some((words) => has(own, words))
         && all(`${own} ${applicable.map((c) => names.get(c.id)).join(' ')}`);
     }),
   };
