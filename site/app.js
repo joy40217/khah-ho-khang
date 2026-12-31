@@ -1,6 +1,6 @@
 import {
   SOON_DAYS, appliesToCard, attainableRate, calendarEvents, calendarFile, capSummary, channelView, daysUntil, diffRows, findUpdates, fullRate, groupPromos,
-  ignoreKey, isAccount, isIgnored, isNewOnly, isOutdated, isReward, markSeen, mergeChanges, mergeGroup, ownLists, pendingGroups, promoStatus, registrationKey, registrationState, search, seenCard, skipKey, takeSnapshots, twDate, withTiers,
+  ignoreKey, isAccount, isIgnored, isNewOnly, isOutdated, isReward, markSeen, mergeChanges, mergeGroup, ownLists, pendingGroups, promoStatus, registrationKey, registrationState, search, seenCard, skipKey, splitRefs, takeSnapshots, twDate, withTiers,
 } from './logic.js';
 
 // 本機從 repo 根目錄開 /site/；部署時 data/ 會放在網站根目錄底下。
@@ -186,7 +186,7 @@ function daysText(s) {
 
 const bankName = (id) => db.banks.find((b) => b.id === id)?.name ?? id;
 // 銀行限制連結時，只有這些主辦方自己的活動網頁可以放連結。增加前先看對方的網站條款，測試裡的 EVENT_HOSTS 也要一起改。
-const EVENT_SITES = { 'web-tw-pay.line.me': 'LINE Pay 活動網頁' };
+const EVENT_SITES = { 'web-tw-pay.line.me': 'LINE Pay 活動網頁', 'www.shopback.com.tw': 'ShopBack 專區' };
 const linkNote = (id) => db.banks.find((b) => b.id === id)?.link_note ?? null;
 const cardName = (card) => `${bankName(card.bank)} ${card.name}`;
 // 同一則優惠的卡片都屬於同一家銀行，銀行名稱只寫一次。
@@ -237,6 +237,56 @@ function openReport(promo, cards, count) {
   dialog.showModal();
 }
 
+const stackingParts = (promo) => splitRefs(promo.stacking, db.promos);
+
+// 疊加說明裡指名的優惠可以點開來看。已經結束的只寫名稱。
+function stackingText(promo) {
+  return stackingParts(promo).map((part) => {
+    if (!part.title) return part;
+    if (promoStatus(part, now()) === 'ended') return `「${part.title}」`;
+    // 用連結而不用按鈕，標題太長時才能跟著文字換行。
+    return h('a', {
+      href: '#', class: 'ref', role: 'button', 'aria-haspopup': 'dialog',
+      onclick: (e) => {
+        e.preventDefault();
+        openPeek(part);
+      },
+      onkeydown: (e) => {
+        if (e.key !== ' ') return;
+        e.preventDefault();
+        openPeek(part);
+      },
+    }, part.title);
+  });
+}
+
+// 在原本的位置上打開另一則優惠，關閉後不用重新找剛才看到哪裡。只供查看，勾選要到原本的清單。
+let peek = null;
+function openPeek(promo) {
+  const close = () => peek.close();
+  const body = h('div', { class: 'peek-body' },
+    h('h2', { id: 'peek-title', tabindex: '-1' }, '相關優惠'),
+    promoCard(promo, { cards: db.cards, peek: true }),
+    h('button', { type: 'button', class: 'peek-close', onclick: close }, '關閉'));
+  if (!peek) {
+    const dialog = h('dialog', {
+      class: 'peek', 'aria-labelledby': 'peek-title',
+      onclick: (e) => { if (e.target === dialog) close(); },
+      onclose: () => {
+        dialog.remove();
+        peek = null;
+      },
+    });
+    peek = dialog;
+    document.body.append(dialog);
+  }
+  // 從這裡再點另一則時，直接換內容，不會越疊越多層。
+  peek.replaceChildren(body);
+  if (!peek.open) peek.showModal();
+  peek.scrollTop = 0;
+  body.firstChild.focus({ preventScroll: true });
+}
+
 function downloadCalendar(promo, cards) {
   const file = new Blob([calendarFile(promo, cardNames(cards), now())], { type: 'text/calendar;charset=utf-8' });
   const url = URL.createObjectURL(file);
@@ -264,7 +314,7 @@ function promoRows(p) {
     ['最低消費', p.min_spend !== null ? money(p.min_spend) : null],
     ['回饋用法', p.reward_usage],
     ['排除項目', p.exclusions],
-    ['疊加', p.stacking],
+    ['疊加', stackingParts(p).map((part) => part.title ? `「${part.title}」` : part).join('')],
     ['回饋名額', p.quota],
     ['登錄', reg ? FREQUENCY[reg.frequency] ?? '需登錄' : '免登錄'],
     ['登錄時間', reg?.windows.map(({ opens_at: opens, closes_at: closes }) =>
@@ -513,7 +563,7 @@ function keyFacts(promo, cards, { outdated, badge, kind }) {
   ].filter(Boolean);
 }
 
-function promoCard(promo, { cards, inCard, badge, flag, place, members, showChanges } = {}) {
+function promoCard(promo, { cards, inCard, badge, flag, place, members, showChanges, peek: peeking } = {}) {
   const states = (members ?? [promo]).map((p) => ({ promo: p, reg: registrationState(p, registered, now()) }));
   // 組內勾選不一致時，整組顯示還沒勾選的狀態，個別狀態寫在每家店。
   const reg = states.every((s) => s.reg.state === states[0].reg.state) ? states[0].reg : registrationState(promo, {}, now());
@@ -523,7 +573,7 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
   const attainable = attainableRate(promo, reg.state);
   const outdated = shownCards.some((c) => isOutdated(c, now()));
   const note = linkNote(promo.bank);
-  const ticks = promo.registration && isMine(promo);
+  const ticks = promo.registration && isMine(promo) && !peeking;
   const ignorable = ticks ? states.filter((s) => canRegister(s.reg)) : [];
   const ignored = ignorable.length > 0 && ignorable.every((s) => isIgnored(s.promo, registered, s.reg.state));
   const skippable = ticks && !ignored ? states.filter((s) => canRegister(s.reg) || s.reg.state === 'skipped') : [];
@@ -577,7 +627,7 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
 
     showChanges && changesBox(promoChanges(members ?? [promo])),
 
-    h('div', { class: 'promo-act' },
+    !peeking && h('div', { class: 'promo-act' },
       h('button', {
         type: 'button', class: 'more', 'aria-expanded': String(open), 'data-focus': detailKey, onclick: toggle,
       }, open ? '收起' : `看細節${members && ticks ? '、逐家勾選' : ''}`,
@@ -591,7 +641,7 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
           onclick: (e) => toggleMenu(e.currentTarget, promo.title, choices),
         }))),
 
-    open && promoDetail());
+    (open || peeking) && promoDetail());
 
   // 展開後才產生。
   function promoDetail() {
@@ -614,7 +664,7 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
           promo.registration.quota && `名額 ${promo.registration.quota}`, promo.registration.method].filter(Boolean).join('・')],
         ['回饋用法', lines(promo.reward_usage)],
         ['不適用', lines(promo.exclusions)],
-        ['疊加', promo.stacking],
+        ['疊加', stackingParts(promo).length > 0 && h('span', {}, stackingText(promo))],
         [promo.kind === 'limited' || isAccount(promo) ? '名額' : '回饋名額', promo.quota],
       ]),
 
@@ -635,7 +685,7 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
           'aria-label': `回報錯誤：${promo.title}`, onclick: () => openReport(promo, shownCards, states.length),
         }, '回報錯誤')),
 
-      closeButton(detailKey, detailKey, '收起', promo.title));
+      !peeking && closeButton(detailKey, detailKey, '收起', promo.title));
   }
 }
 

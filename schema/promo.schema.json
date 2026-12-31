@@ -123,7 +123,10 @@
         "min_spend": { "type": ["number", "null"], "exclusiveMinimum": 0 },
         "quota": { "$ref": "#/$defs/nullableText" },
         "exclusions": { "$ref": "#/$defs/textList" },
-        "stacking": { "$ref": "#/$defs/nullableText" },
+        "stacking": {
+          "description": "{優惠 id} 會換成那則優惠的標題，所以長度比其他文字寬。",
+          "type": ["string", "null"], "minLength": 1, "maxLength": 200
+        },
         "start_date": { "$ref": "#/$defs/nullableDate" },
         "end_date": { "$ref": "#/$defs/nullableDate" },
         "registration": { "anyOf": [{ "$ref": "#/$defs/registration" }, { "type": "null" }] },

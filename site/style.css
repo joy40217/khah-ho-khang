@@ -416,6 +416,19 @@ details summary { min-height: 32px; padding: 4px 0; color: var(--muted); font-si
 .report a:hover { border-color: var(--accent); }
 .report-close { border-color: transparent; color: var(--muted); font-size: 14px; }
 
+/* 疊加說明裡的另一則優惠。 */
+.ref { padding: 6px 0; color: var(--accent); text-underline-offset: 3px; }
+.ref::before { content: '「'; }
+.ref::after { content: '」'; }
+
+.peek { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 48px); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); overflow-wrap: anywhere; }
+.peek::backdrop { background: rgb(0 0 0 / .45); }
+.peek-body { display: grid; gap: 12px; padding: 16px 12px 0; }
+.peek h2 { font-size: 17px; }
+.peek h2:focus { outline: none; }
+/* 內容很長時也一直看得到關閉。 */
+.peek-close { position: sticky; bottom: 0; min-height: 48px; margin: 0 -12px; border: 0; border-top: 1px solid var(--line); background: var(--surface); color: var(--accent); font-weight: 500; cursor: pointer; }
+
 /* 寬螢幕放在內容右側，窄螢幕貼近右下角。 */
 .to-top {
   position: fixed;

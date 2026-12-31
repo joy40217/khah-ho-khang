@@ -153,6 +153,13 @@ export function pendingGroups(promos, cards, mine, registered, now) {
   };
 }
 
+// 「疊加」用 {優惠 id} 指名另一則優惠。拆成文字和優惠交錯的陣列，找不到時寫「其他優惠」。
+export function splitRefs(text, promos) {
+  return (text ?? '').split(/\{([^{}]+)\}/)
+    .map((part, i) => (i % 2 === 0 ? part : promos.find((p) => p.id === part) ?? '其他優惠'))
+    .filter((part) => part !== '');
+}
+
 // ---- 分組 ----
 
 // 每家店要各自登錄、其他內容相同的優惠，資料各一筆，畫面收成一張卡。

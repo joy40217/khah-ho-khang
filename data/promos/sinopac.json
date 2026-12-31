@@ -538,7 +538,7 @@
       "玉山人壽（含原三商美邦人壽）的非傳統型壽險",
       "分期的保費"
     ],
-    "stacking": "與保費分期 0 利率二選一",
+    "stacking": "與{sinopac-2027h1-insurance-installment}二選一",
     "start_date": "2027-01-01",
     "end_date": "2027-06-30",
     "registration": null,
@@ -581,7 +581,7 @@
     "exclusions": [
       "玉山人壽（含原三商美邦人壽）的非傳統型壽險"
     ],
-    "stacking": "與保費 1.2% 現金回饋二選一",
+    "stacking": "與{sinopac-2027h1-insurance-cash}二選一",
     "start_date": "2027-01-01",
     "end_date": "2027-06-30",
     "registration": null,
@@ -619,7 +619,7 @@
       "已享 1.2% 回饋的保費",
       "分期交易"
     ],
-    "stacking": "與一般消費分期 0 利率二選一",
+    "stacking": "與{sinopac-2027h1-general-installment}二選一",
     "start_date": "2027-01-01",
     "end_date": "2027-06-30",
     "registration": null,
@@ -658,7 +658,7 @@
     "min_spend": 1000,
     "quota": null,
     "exclusions": [],
-    "stacking": "與一般消費紅利 5 倍二選一",
+    "stacking": "與{sinopac-2027h1-general-points}二選一",
     "start_date": "2027-01-01",
     "end_date": "2027-06-30",
     "registration": null,
@@ -1251,7 +1251,7 @@
     "exclusions": [
       "館內不開立 MITSUI OUTLET PARK 發票的店舖，例如 UNIQLO、GU、MUJI、星巴克、7-ELEVEN"
     ],
-    "stacking": "不能和新戶首刷禮併用",
+    "stacking": "不能和{sinopac-2027h1-mop-welcome}併用",
     "start_date": "2027-01-01",
     "end_date": "2027-06-30",
     "registration": null,
