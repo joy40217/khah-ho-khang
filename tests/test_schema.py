@@ -40,7 +40,7 @@ EVENT_HOSTS = {"web-tw-pay.line.me", "www.shopback.com.tw"}
 BANK = {"id": "x", "name": "測試銀行", "link_note": None}
 CARD = {
     "id": "x-card", "bank": "x", "name": "測試卡", "tiers": ["御璽卡", "晶緻卡"], "reward_unit": "現金",
-    "base_rates": {"domestic": 1, "overseas": None, "insurance": 0}, "base_text": None, "base_exclusions": [], "annual_fee": 0, "supplementary_fee": None, "fee_waiver": None,
+    "base_rates": {"domestic": 1, "overseas": None, "insurance": 0}, "base_text": None, "base_end_date": "2026-12-31", "base_exclusions": [], "annual_fee": 0, "supplementary_fee": None, "fee_waiver": None,
     "review_urls": ["https://example.com/"], "review_cycle": "quarter", "checked_at": "2026-12-28",
 }
 

@@ -42,7 +42,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "id", "bank", "name", "tiers", "reward_unit", "base_rates", "base_text", "base_exclusions", "annual_fee", "supplementary_fee",
+        "id", "bank", "name", "tiers", "reward_unit", "base_rates", "base_text", "base_end_date", "base_exclusions", "annual_fee", "supplementary_fee",
         "fee_waiver",
         "review_urls", "review_cycle", "checked_at"
       ],
@@ -68,6 +68,10 @@
           }
         },
         "base_text": { "$ref": "#/$defs/nullableText" },
+        "base_end_date": {
+          "description": "基本回饋適用到哪一天。各段期限不同時填最早的，官網沒寫就填 null。",
+          "anyOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }]
+        },
         "base_exclusions": {
           "description": "沒有基本回饋的通路。merchants 空陣列＝整個通路都沒有，否則只有列出的商店沒有。",
           "type": "array",

@@ -55,9 +55,9 @@ export const isIgnored = (promo, registered, state) =>
 // window 為 null 且 state 是 open，代表官網沒寫登錄時間。
 export function registrationState(promo, registered, now) {
   const reg = promo.registration;
-  if (!reg) return { state: 'none', window: null };
-  if (registered[registrationKey(promo, now)]) return { state: 'done', window: null };
   const skipped = registered[skipKey(promo)] === true;
+  if (!reg) return { state: skipped ? 'skipped' : 'none', window: null };
+  if (registered[registrationKey(promo, now)]) return { state: 'done', window: null };
   if (reg.windows.length === 0) return { state: skipped ? 'skipped' : 'open', window: null };
 
   const remaining = reg.windows
@@ -197,12 +197,15 @@ export const ownLists = (promo, merged) =>
 const BASE_KIND = { 海外: 'overseas', 保費: 'insurance' };
 
 export function channelView(promos, cards, channel, registered, now) {
-  const matches = promos
+  const found = promos
     .filter((p) => isReward(p) && !isNewOnly(p) && p.channels.includes(channel) && cards.some((c) => appliesToCard(p, c)))
     .map((promo) => {
       const reg = registrationState(promo, registered, now);
       return { promo, reg, status: promoStatus(promo, now), rate: attainableRate(promo, reg.state) };
     });
+  // 不符資格就拿不到的另外收合，不參與比較。還有免登錄回饋的，照剩下的比較。
+  const isSkipped = (m) => m.reg.state === 'skipped' && !(m.rate > 0);
+  const matches = found.filter((m) => !isSkipped(m));
   const kind = BASE_KIND[channel] ?? 'domestic';
   const base = cards
     .map((card) => {
@@ -230,6 +233,7 @@ export function channelView(promos, cards, channel, registered, now) {
     upcoming,
     // 還沒開始、但比現在都高的優惠，取最高的一則；一樣高時取先開始的。
     next: upcoming.filter((m) => m.rate > current).sort((a, b) => b.rate - a.rate)[0] ?? null,
+    skipped: found.filter((m) => isSkipped(m) && m.status !== 'ended'),
     base,
   };
 }
@@ -238,7 +242,7 @@ export function channelView(promos, cards, channel, registered, now) {
 
 // 記下每張卡片和每則優惠的版本，下次開啟時比對，就知道哪些有更新。
 const cardKey = (card) => `card:${card.id}`;
-// 附卡年費是後來補上的欄位，沒有放進來，否則所有訪客都會看到更新提示。
+// 附卡年費和基本回饋期限是後來補上的欄位，沒有放進來，否則所有訪客都會看到更新提示。
 const cardVersion = (c) => JSON.stringify([c.reward_unit, c.base_rates, c.base_text, c.base_exclusions, c.annual_fee, c.fee_waiver]);
 
 // seen 為 null 代表第一次使用，全部當作看過。

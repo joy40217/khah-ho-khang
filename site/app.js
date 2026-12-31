@@ -573,10 +573,12 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
   const attainable = attainableRate(promo, reg.state);
   const outdated = shownCards.some((c) => isOutdated(c, now()));
   const note = linkNote(promo.bank);
-  const ticks = promo.registration && isMine(promo) && !peeking;
+  const own = isMine(promo) && !peeking;
+  const ticks = promo.registration && own;
   const ignorable = ticks ? states.filter((s) => canRegister(s.reg)) : [];
   const ignored = ignorable.length > 0 && ignorable.every((s) => isIgnored(s.promo, registered, s.reg.state));
-  const skippable = ticks && !ignored ? states.filter((s) => canRegister(s.reg) || s.reg.state === 'skipped') : [];
+  // 已經標過的，就算後來取消勾選卡片也能復原。
+  const skippable = ignored ? [] : states.filter((s) => s.reg.state === 'skipped' || (own && (s.reg.state === 'none' || canRegister(s.reg))));
   const checkbox = ticks && !members && !ignored && ['open', 'done'].includes(reg.state);
   const whole = members ? '皆' : '';
   // 放在「已登錄」旁邊的「⋯」選單，已經選過的改成取消。
@@ -614,8 +616,8 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
       members && h('p', { class: 'shops' }, promo.merchants.join('、')),
       h('ul', { class: 'keys' }, keyFacts(promo, shownCards, { outdated, badge, kind: !long && KIND[promo.kind] })
         .map(([fact, tone]) => h('li', { class: tone }, fact))),
-      promo.registration && h('p', { class: `status ${regText.tone || (reg.state === 'open' ? 'todo' : '')}` }, regText.text),
-      attainable !== rate && h('p', { class: 'notice' },
+      (promo.registration || reg.state === 'skipped') && h('p', { class: `status ${regText.tone || (reg.state === 'open' ? 'todo' : '')}` }, regText.text),
+      promo.registration && attainable !== rate && h('p', { class: 'notice' },
         attainable > 0
           ? `${missed}，目前只能拿到 ${attainable}%。`
           : `${missed}，拿不到這項回饋。`)),
@@ -636,7 +638,7 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
       (checkbox || choices.length > 0) && h('div', { class: 'act-end' },
         checkbox && doneTick(promo, reg),
         choices.length > 0 && h('button', {
-          type: 'button', class: 'dots', 'data-focus': `menu:${detailKey}`, title: '不符資格、沒興趣',
+          type: 'button', class: 'dots', 'data-focus': `menu:${detailKey}`, title: choices.map((c) => c.text).join('、'),
           'aria-label': `其他選項：${promo.title}`, 'aria-expanded': 'false',
           onclick: (e) => toggleMenu(e.currentTarget, promo.title, choices),
         }))),
@@ -820,7 +822,9 @@ function channelPage() {
     view.upcoming.length > 0 && group('即將開始', show(view.upcoming)),
     group('沒有優惠時的基本回饋', h('ul', { class: 'base-list' }, view.base.slice(0, BASE_LIMIT).map((item) =>
       h('li', {}, h('span', {}, cardName(item.card)), h('span', {}, baseRateText(item))))),
-    view.base.length > BASE_LIMIT && `只列出最高的 ${BASE_LIMIT} 張。`));
+    view.base.length > BASE_LIMIT && `只列出最高的 ${BASE_LIMIT} 張。`),
+    view.skipped.length > 0 && h('section', { class: 'group' },
+      fold('channel:skipped', `不符資格（${countItems(view.skipped)}）`, () => show(view.skipped), '不符資格')));
 }
 
 function baseRateText({ card, rate, text, excluded, exceptions }) {
@@ -882,12 +886,15 @@ function fold(key, label, content, name) {
   open && h('div', { class: 'group' }, content(), closeButton(key, `open:${key}`, `收起${/^\w/.test(name) ? ' ' : ''}${name}`)));
 }
 
-// 消費回饋直接列出，禮遇、限量活動、帳戶活動、新戶與新卡優惠依序收合在後面。
+const isSkipped = (promo) => registrationState(promo, registered, now()).state === 'skipped';
+
+// 消費回饋直接列出，禮遇、限量活動、帳戶活動、新戶與新卡優惠、不符資格依序收合在後面。
 // 帳戶活動不必持有卡片，就算限新戶也放在自己那一區。
 function promoList(promos, options, key) {
-  const forNew = promos.filter(isNewOnly);
+  const skipped = promos.filter(isSkipped);
+  const forNew = promos.filter((p) => isNewOnly(p) && !isSkipped(p));
   const cards = (items) => promoCards(items.map((promo) => ({ promo })), () => options);
-  const others = promos.filter((p) => !isNewOnly(p));
+  const others = promos.filter((p) => !isNewOnly(p) && !isSkipped(p));
   return [
     ...cards(others.filter(isReward)),
     ...Object.entries(KIND).map(([kind, name]) => {
@@ -895,6 +902,7 @@ function promoList(promos, options, key) {
       return items.length > 0 && fold(`${key}:${kind}`, `${name}（${countPromos(items)}）`, () => cards(items), name);
     }),
     forNew.length > 0 && fold(`${key}:new`, `新戶與新卡優惠（${countPromos(forNew)}）`, () => cards(forNew), '新戶與新卡優惠'),
+    skipped.length > 0 && fold(`${key}:skipped`, `不符資格（${countPromos(skipped)}）`, () => cards(skipped), '不符資格'),
   ];
 }
 
@@ -931,6 +939,7 @@ function cardItem(card) {
     fold(card.id, `${countPromos(promos)} 則優惠與卡片資料`, () => [
       facts([
         ['基本回饋', baseText(card)],
+        ['基本回饋期限', card.base_end_date ? `到 ${dateText(card.base_end_date)}` : '未載明'],
         ['沒有基本回饋', noBaseText(card)],
         ['正卡年費', card.annual_fee === null ? '未載明' : money(card.annual_fee)],
         ['附卡年費', card.supplementary_fee ?? '未載明'],
@@ -990,7 +999,7 @@ function render() {
   if (mine.size === 0) ui.picking = true;
   const picking = ui.picking && !query && ui.tab === 'pending';
   const groups = pendingGroups(db.promos, myDb().cards, mine, registered, now());
-  const active = db.promos.filter((p) => isMine(p) && !isNewOnly(p) && promoStatus(p, now()) === 'active');
+  const active = db.promos.filter((p) => isMine(p) && !isNewOnly(p) && !isSkipped(p) && promoStatus(p, now()) === 'active');
   const closingSoon = groups.open.filter(({ promo, reg }) => {
     const closes = reg.window?.closes_at ?? promo.end_date;
     return closes && daysUntil(closes, now()) <= SOON_DAYS;

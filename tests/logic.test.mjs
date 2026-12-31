@@ -155,6 +155,34 @@ test('待處理只列訪客勾選的卡', () => {
   assert.equal(L.pendingGroups([p], [card], new Set(), {}, at1228).open.length, 0);
 });
 
+test('不符資格：免登錄的優惠移出快截止和通路比較，取消後恢復', () => {
+  const now = at('2026-12-28T09:00:00');
+  const free = promo({ components: [part(5)] });
+  const text = promo({ id: 't', reward_text: '滿額禮' });
+  const later = promo({ id: 'l', components: [part(9)], start_date: '2027-01-01', end_date: '2027-03-31' });
+  const all = [free, text, later];
+  const marks = Object.fromEntries(all.map((p) => [L.skipKey(p), true]));
+  assert.equal(L.registrationState(free, {}, now).state, 'none');
+  assert.equal(L.registrationState(free, marks, now).state, 'skipped');
+
+  const pending = (registered) => {
+    const g = L.pendingGroups(all, [card], mine, registered, now);
+    return [g.ending.length, g.skipped.length];
+  };
+  assert.deepEqual(pending({}), [2, 0]);
+  assert.deepEqual(pending(marks), [0, 3]);
+
+  const channel = (registered) => {
+    const v = L.channelView(all, [card], '網購', registered, now);
+    return [v.ranked.length, v.unranked.length, v.upcoming.length, v.next?.promo.id, v.skipped.length];
+  };
+  assert.deepEqual(channel({}), [1, 1, 1, 'l', 0]);
+  assert.deepEqual(channel(marks), [0, 0, 0, undefined, 3]);
+
+  // 活動結束後不再列出。
+  assert.equal(L.channelView([free], [card], '網購', marks, at('2027-01-02T09:00:00')).skipped.length, 0);
+});
+
 test('不符資格：移出尚未登錄，換期後仍有效，取消後恢復', () => {
   const now = at('2026-12-28T09:00:00');
   const p = promo({ registration: { frequency: 'month', windows: [] }, components: [part(1), part(9, true)] });

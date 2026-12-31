@@ -24,15 +24,21 @@ def period_start(today, cycle):
 def due_reasons(card, promos, today):
     checked = date.fromisoformat(card["checked_at"])
     reasons = []
-    if checked < period_start(today, card["review_cycle"]):
-        reasons.append(f"{CYCLES[card['review_cycle']][1]}查核一次，這一期還沒查")
-    for promo in promos:
-        if card["id"] not in promo["cards"] or not promo["end_date"]:
-            continue
-        end = date.fromisoformat(promo["end_date"])
+
+    def ending(name, end_date):
+        if not end_date:
+            return
+        end = date.fromisoformat(end_date)
         # 已經結束但還沒查的也要列，否則錯過一次就不會再提醒。
         if checked < end - BEFORE_END <= today:
-            reasons.append(f"「{promo['title']}」{promo['end_date']} {'已結束' if end < today else '結束'}")
+            reasons.append(f"{name} {end_date} {'已結束' if end < today else '結束'}")
+
+    if checked < period_start(today, card["review_cycle"]):
+        reasons.append(f"{CYCLES[card['review_cycle']][1]}查核一次，這一期還沒查")
+    ending("基本回饋", card["base_end_date"])
+    for promo in promos:
+        if card["id"] in promo["cards"]:
+            ending(f"「{promo['title']}」", promo["end_date"])
     return reasons
 
 
