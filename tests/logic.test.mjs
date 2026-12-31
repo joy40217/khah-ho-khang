@@ -208,6 +208,14 @@ test('分組：同組收在第一筆的位置，只留共同條件，差異留�
   assert.deepEqual(L.ownLists(a, merged).requirements, []);
 });
 
+test('疊加說明：把 {優惠 id} 換成那則優惠，找不到時寫其他優惠', () => {
+  const a = { id: 'a-1', title: '甲' };
+  assert.deepEqual(L.splitRefs('可和{a-1}雙享；{b}除外', [a]), ['可和', a, '雙享；', '其他優惠', '除外']);
+  assert.deepEqual(L.splitRefs('{a-1}', [a]), [a]);
+  assert.deepEqual(L.splitRefs('不能併用', [a]), ['不能併用']);
+  assert.deepEqual(L.splitRefs(null, [a]), []);
+});
+
 test('超過一個更新週期沒查核才算過時', () => {
   const outdated = (review_cycle, checked_at, now) => L.isOutdated({ review_cycle, checked_at }, at(now));
   assert.equal(outdated('quarter', '2026-10-03', '2027-01-03T23:59:00'), false);

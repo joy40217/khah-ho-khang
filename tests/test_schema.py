@@ -36,7 +36,7 @@ GROUP_SAME = [
 ]
 
 # 銀行限制連結時，source_url 只能放這些主辦方的活動網頁，和 app.js 的 EVENT_SITES 相同。
-EVENT_HOSTS = {"web-tw-pay.line.me"}
+EVENT_HOSTS = {"web-tw-pay.line.me", "www.shopback.com.tw"}
 BANK = {"id": "x", "name": "測試銀行", "link_note": None}
 CARD = {
     "id": "x-card", "bank": "x", "name": "測試卡", "tiers": ["御璽卡", "晶緻卡"], "reward_unit": "現金",
@@ -81,6 +81,13 @@ def consistency_errors(data, promos):
         known = {t for c in data["cards"] if shared or c["id"] in promo["cards"] for t in c["tiers"]}
         if not set(promo["tiers"] or []) <= known:
             found.append(f"{promo['id']}：卡片沒有這個卡別")
+    # 疊加裡的 {優惠 id} 會變成可以點開的優惠，要指向同一家銀行的另一則優惠，並且有共同適用的卡片。
+    by_id = {p["id"]: p for p in promos}
+    for promo in promos:
+        for ref in re.findall(r"\{(.*?)\}", promo["stacking"] or ""):
+            other = by_id.get(ref)
+            if other is None or other is promo or other["bank"] != promo["bank"] or not set(other["cards"]) & set(promo["cards"]):
+                found.append(f"{promo['id']}：疊加指名的優惠不正確 {ref}")
     # 同組的優惠在畫面上共用一張卡，這些欄位不同就不能放在一起。
     groups = {}
     for promo in promos:
@@ -153,7 +160,7 @@ class SchemaTest(unittest.TestCase):
         grouped = {**PROMO, "group": "指定商店"}
         other = {**CARD, "id": "x-other", "tiers": []}
         shared = {**PROMO, "cards": ["x-card", "x-other"], "tiers": ["御璽卡"]}
-        ok = [(info(), [{**PROMO, "tiers": ["御璽卡"]}]), (info(cards=[CARD, other]), [shared]), (info(), [grouped, {**grouped, "merchants": ["甲"], "requirements": ["限門市"]}]), (info(), [PROMO]), (info(limited, {"review_urls": []}), [no_link]), (info(limited, {"review_urls": []}), [{**PROMO, "source_url": "https://web-tw-pay.line.me/cms/event/x"}])]
+        ok = [(info(), [{**PROMO, "tiers": ["御璽卡"]}]), (info(cards=[CARD, other]), [shared]), (info(), [grouped, {**grouped, "merchants": ["甲"], "requirements": ["限門市"]}]), (info(), [PROMO]), (info(), [PROMO, {**PROMO, "id": "x-2", "stacking": "可和{%s}雙享" % PROMO["id"]}]), (info(limited, {"review_urls": []}), [no_link]), (info(limited, {"review_urls": []}), [{**PROMO, "source_url": "https://web-tw-pay.line.me/cms/event/x"}])]
         bad = {
             "限制連結卻有官網連結": (info(limited, {"review_urls": []}), [PROMO]),
             "限制連結卻有假冒的活動連結": (info(limited, {"review_urls": []}), [{**PROMO, "source_url": "https://web-tw-pay.line.me.example.com/"}]),
@@ -166,6 +173,8 @@ class SchemaTest(unittest.TestCase):
             "同組只有一筆": (info(), [grouped]),
             "卡片沒有這個卡別": (info(), [{**PROMO, "tiers": ["御璽卡", "鈦金卡"]}]),
             "共用優惠的卡別名稱不存在": (info(cards=[CARD, other]), [{**shared, "tiers": ["鈦金卡"]}]),
+            "疊加指名的優惠不存在": (info(), [{**PROMO, "stacking": "可和{x-none}雙享"}]),
+            "疊加指名自己": (info(), [{**PROMO, "stacking": "可和{%s}雙享" % PROMO["id"]}]),
             "銀行不存在": (info(card={"bank": "y"}), []),
             "卡片重複": (info(cards=[CARD, CARD]), []),
         }

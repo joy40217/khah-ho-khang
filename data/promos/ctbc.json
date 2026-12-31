@@ -48,7 +48,7 @@
     "exclusions": [
       "在其他加油站加油（只有一般紅利）"
     ],
-    "stacking": "可和中油會員點數同時累積",
+    "stacking": "可和{ctbc-2027-cpc-member-points}同時累積",
     "start_date": "2027-01-01",
     "end_date": "2027-12-31",
     "registration": null,
@@ -97,7 +97,7 @@
     "exclusions": [
       "自助加油機"
     ],
-    "stacking": "可和中信紅利點數同時累積",
+    "stacking": "可和{ctbc-2027-cpc-fuel-bonus}同時累積",
     "start_date": "2027-01-01",
     "end_date": "2027-12-31",
     "registration": null,
@@ -456,7 +456,7 @@
     "exclusions": [
       "自助加油機"
     ],
-    "stacking": "2 倍包含原本的 1 倍；可和中信紅利點數同時累積",
+    "stacking": "2 倍包含原本的 1 倍；可和{ctbc-2027-cpc-fuel-bonus}同時累積",
     "start_date": "2027-01-01",
     "end_date": "2027-02-28",
     "registration": null,
@@ -595,7 +595,7 @@
     "exclusions": [
       "附卡"
     ],
-    "stacking": "和新卡禮只能擇一；中信各卡的新戶活動只能參加一種",
+    "stacking": "和{ctbc-2027h1-linepay-new-card}只能擇一；中信各卡的新戶活動只能參加一種",
     "start_date": "2027-01-01",
     "end_date": "2027-06-30",
     "registration": null,
@@ -643,7 +643,7 @@
     "exclusions": [
       "附卡"
     ],
-    "stacking": "和新戶禮只能擇一",
+    "stacking": "和{ctbc-2027h1-linepay-new-customer}只能擇一",
     "start_date": "2027-01-01",
     "end_date": "2027-06-30",
     "registration": null,
@@ -3190,7 +3190,7 @@
     "group": null,
     "title": "從 ShopBack 專區網購，2% 點數加商家回饋",
     "official_name": "SHOPBACK 指定合作網路商家",
-    "source_url": null,
+    "source_url": "https://www.shopback.com.tw/ctbc-line-pay",
     "kind": "reward",
     "audience": "existing",
     "reward_unit": "LINE POINTS、ShopBack 現金回饋",
@@ -3545,7 +3545,7 @@
     "min_spend": null,
     "quota": "每月總量：LINE Pay 70 萬點、Visa 110 萬點、中信 24 萬點，發完為止",
     "exclusions": [],
-    "stacking": "可同時參加「韓國指定商店抽 LINE POINTS」；不能和中信國外實體店 2.2% 加碼合併",
+    "stacking": "可同時參加{ctbc-2027q1-linepay-korea-draw}；不能和{ctbc-2027q1-linepay-overseas-bonus}的 2.2% 加碼合併",
     "start_date": "2027-01-01",
     "end_date": "2027-03-31",
     "registration": null,
@@ -3622,7 +3622,7 @@
     "min_spend": null,
     "quota": "每月總量：Visa 220 萬點，發完為止",
     "exclusions": [],
-    "stacking": "可同時參加「韓國指定商店抽 LINE POINTS」；用 LINE Pay 條碼付款，拿不到中信國外實體店 2.2% 加碼",
+    "stacking": "可同時參加{ctbc-2027q1-linepay-korea-draw}；用 LINE Pay 條碼付款，拿不到{ctbc-2027q1-linepay-overseas-bonus}的 2.2% 加碼",
     "start_date": "2027-01-01",
     "end_date": "2027-03-31",
     "registration": null,
@@ -3706,7 +3706,7 @@
     "min_spend": null,
     "quota": "每月總量：LINE Pay 70 萬點、中信 2.1 萬點，發完為止",
     "exclusions": [],
-    "stacking": "可同時參加「韓國指定商店抽 LINE POINTS」；不能和中信國外實體店 2.2% 加碼合併",
+    "stacking": "可同時參加{ctbc-2027q1-linepay-korea-draw}；不能和{ctbc-2027q1-linepay-overseas-bonus}的 2.2% 加碼合併",
     "start_date": "2027-01-01",
     "end_date": "2027-03-31",
     "registration": null,
@@ -3782,7 +3782,7 @@
     "min_spend": null,
     "quota": "每月總量：中信 7.3 萬點，發完為止",
     "exclusions": [],
-    "stacking": "可同時參加「韓國指定商店抽 LINE POINTS」；不能和中信國外實體店 2.2% 加碼合併",
+    "stacking": "可同時參加{ctbc-2027q1-linepay-korea-draw}；不能和{ctbc-2027q1-linepay-overseas-bonus}的 2.2% 加碼合併",
     "start_date": "2027-01-01",
     "end_date": "2027-03-31",
     "registration": null,
@@ -3875,7 +3875,7 @@
     "min_spend": null,
     "quota": "每月總量：LINE Pay 90 萬點、Visa 60 萬點、中信 24 萬點，發完為止",
     "exclusions": [],
-    "stacking": "不能和中信國外實體店 2.2% 加碼合併",
+    "stacking": "不能和{ctbc-2027q1-linepay-overseas-bonus}的 2.2% 加碼合併",
     "start_date": "2027-01-01",
     "end_date": "2027-02-28",
     "registration": null,
@@ -3959,7 +3959,7 @@
     "min_spend": null,
     "quota": "每月總量：LINE Pay 90 萬點、中信 4 萬點，發完為止",
     "exclusions": [],
-    "stacking": "不能和中信國外實體店 2.2% 加碼合併",
+    "stacking": "不能和{ctbc-2027q1-linepay-overseas-bonus}的 2.2% 加碼合併",
     "start_date": "2027-01-01",
     "end_date": "2027-02-28",
     "registration": null,
@@ -4058,6 +4058,655 @@
     "updated_at": "2026-12-31T04:36:36+08:00"
   },
   {
+    "id": "ctbc-2027-linepay-foodpanda-points",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "foodpanda 滿 NT$200 送 10 點",
+    "official_name": "foodpanda 享折扣+ LINE POINTS",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [],
+    "reward_text": "10 點",
+    "is_max_rate": false,
+    "channels": [
+      "外送",
+      "餐飲"
+    ],
+    "merchants": [
+      "foodpanda"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "限中信 LINE Pay 卡友，在 foodpanda APP 登入會員後訂購",
+      "每人每月限一次",
+      "搭配優惠碼時，滿 NT$200 是折扣前或折扣後，官網沒寫"
+    ],
+    "reward_usage": [
+      "點數在商店請款後 90 個營業日發放"
+    ],
+    "min_spend": 200,
+    "quota": "每月 25,000 組",
+    "exclusions": [],
+    "stacking": "可和{ctbc-2027-linepay-foodpanda-delivery}、{ctbc-2027-linepay-foodpanda-pickup}、{ctbc-2027-linepay-foodpanda-new-user}雙享",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "單筆消費滿NT200元享 LINE POINTS 10點",
+      "quota": "每月限量25,000組，每人每月可使用1次",
+      "stacking": "優惠雙享，加碼送 LINE POINTS"
+    },
+    "updated_at": "2027-01-01T02:01:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-foodpanda-delivery",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "foodpanda 外送與生鮮滿 NT$300 折 NT$30",
+    "official_name": "foodpanda 享折扣+ LINE POINTS",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "折 NT$30",
+    "is_max_rate": false,
+    "channels": [
+      "外送"
+    ],
+    "merchants": [
+      "foodpanda"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "限中信 LINE Pay 卡友，在 foodpanda APP 登入會員後訂購",
+      "輸入優惠碼 psctbcd7XX，最後兩碼是月份，例如 1 月是 psctbcd701；適用美食外送和生鮮雜貨",
+      "優惠碼每人每月限用一次",
+      "滿額只算商品金額，不含服務費、小費、包材費和平台費",
+      "取消或退貨時，優惠碼視同已使用"
+    ],
+    "reward_usage": [],
+    "min_spend": 300,
+    "quota": "每月 5,000 組",
+    "exclusions": [],
+    "stacking": "優惠碼不能和其他行銷活動併用；可和{ctbc-2027-linepay-foodpanda-points}雙享",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "單筆消費滿NT300元享現折30元優惠",
+      "quota": "每月限量5,000組，每人每月可使用1次",
+      "cards": "含簽帳金融卡及信用卡"
+    },
+    "updated_at": "2027-01-01T02:01:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-foodpanda-pickup",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "foodpanda 外帶自取滿 NT$200 折 NT$20",
+    "official_name": "foodpanda 享折扣+ LINE POINTS",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "折 NT$20",
+    "is_max_rate": false,
+    "channels": [
+      "餐飲"
+    ],
+    "merchants": [
+      "foodpanda"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "限中信 LINE Pay 卡友，在 foodpanda APP 登入會員後訂購",
+      "輸入優惠碼 psctbcp7XX，最後兩碼是月份，例如 1 月是 psctbcp701；適用外帶自取",
+      "優惠碼每人每月限用一次",
+      "滿額只算商品金額，不含服務費、小費、包材費和平台費",
+      "取消或退貨時，優惠碼視同已使用"
+    ],
+    "reward_usage": [],
+    "min_spend": 200,
+    "quota": "每月 5,000 組",
+    "exclusions": [],
+    "stacking": "優惠碼不能和其他行銷活動併用；可和{ctbc-2027-linepay-foodpanda-points}雙享",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "單筆消費滿NT200元享現折20元優惠",
+      "quota": "每月限量5,000組，每人每月可使用1次",
+      "cards": "含簽帳金融卡及信用卡"
+    },
+    "updated_at": "2027-01-01T02:01:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-foodpanda-new-user",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "foodpanda 新用戶首購 3 折，最高折 NT$250",
+    "official_name": "指定新用戶首購",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "3 折",
+    "is_max_rate": false,
+    "channels": [
+      "外送",
+      "餐飲"
+    ],
+    "merchants": [
+      "foodpanda"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "限從未用 foodpanda 訂購美食外送和生鮮雜貨的用戶，第一次消費時使用",
+      "在 foodpanda APP 綁定這張卡，輸入優惠碼 psctbclp27",
+      "三種擇一：外送滿 NT$99，最高折 NT$200；生鮮雜貨滿 NT$300，最高折 NT$250；外帶自取滿 NT$99，最高折 NT$200",
+      "滿額只算商品金額，不含服務費、小費、包材費和平台費",
+      "取消或退貨時，優惠碼視同已使用"
+    ],
+    "reward_usage": [],
+    "min_spend": 99,
+    "quota": "活動期間共 10,000 組",
+    "exclusions": [],
+    "stacking": "優惠碼不能和其他行銷活動併用；可和{ctbc-2027-linepay-foodpanda-points}雙享",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "享優惠三擇一(限量10,000組)",
+      "requirements": "首購定義為從未使用 foodpanda 訂購美食外送及生鮮雜貨之用戶",
+      "cards": "含簽帳金融卡及信用卡",
+      "stacking": "優惠雙享，加碼送 LINE POINTS"
+    },
+    "updated_at": "2027-01-01T02:01:00+08:00"
+  },
+  {
+    "id": "ctbc-2027h1-linepay-dining",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "精選飯店與餐廳用 LINE Pay 滿額 5%",
+    "official_name": "精選飯店/餐廳 享滿額送券＋5%點數回饋",
+    "source_url": "https://web-tw-pay.line.me/cms/event/template1.3/d4166325-c330-41e4-9b6d-5246a21e96a0",
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "中信加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 200,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "餐飲",
+      "旅遊",
+      "行動支付"
+    ],
+    "merchants": [
+      "指定飯店和餐廳，以 LINE Pay 活動網頁的清單為準"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "LINE Pay"
+    ],
+    "requirements": [
+      "在指定飯店或餐廳現場，用 LINE Pay 條碼或掃描付款，並選這張卡",
+      "單筆實付滿 NT$2,500；LINE POINTS 和優惠券折抵的部分不算",
+      "付款前先在 LINE Pay 同意「行銷資訊提供政策」"
+    ],
+    "reward_usage": [
+      "加碼點數在付款成功 24 小時後陸續發放"
+    ],
+    "min_spend": 2500,
+    "quota": "每月總量：VISA 卡 127,500 點、JCB 卡 22,500 點，發完為止",
+    "exclusions": [
+      "網站和旅展交易"
+    ],
+    "stacking": "可和{ctbc-2027h1-linepay-dining-gift}同時拿",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "中國信託額外提供4%點數回饋＋原中國信託LINE Pay卡一般消費1%點數回饋",
+      "quota": "中信LINE Pay Visa卡：每月限量127,500點",
+      "exclusions": "網站或旅展交易不適用"
+    },
+    "updated_at": "2027-01-01T02:01:00+08:00"
+  },
+  {
+    "id": "ctbc-2027h1-linepay-dining-gift",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "精選飯店與餐廳用 LINE Pay 滿額送券和 250 點",
+    "official_name": "精選飯店/餐廳 享滿額送券＋5%點數回饋",
+    "source_url": "https://web-tw-pay.line.me/cms/event/template1.3/d4166325-c330-41e4-9b6d-5246a21e96a0",
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "優惠券、LINE POINTS",
+    "components": [],
+    "reward_text": "NT$200 優惠券＋250 點",
+    "is_max_rate": false,
+    "channels": [
+      "餐飲",
+      "旅遊",
+      "行動支付"
+    ],
+    "merchants": [
+      "指定飯店和餐廳，以 LINE Pay 活動網頁的清單為準"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "LINE Pay"
+    ],
+    "requirements": [
+      "每月第一筆滿 NT$2,500，送 NT$200 優惠券，每月限一次",
+      "同一個月累計 2 筆都滿 NT$2,500，再送 250 點，每月限一次",
+      "在指定飯店或餐廳現場，用 LINE Pay 條碼或掃描付款",
+      "金額以實付計算，LINE POINTS 和優惠券折抵的部分不算",
+      "付款前先在 LINE Pay 同意「行銷資訊提供政策」",
+      "不限這張卡，LINE Pay 綁定的信用卡或簽帳金融卡都能參加"
+    ],
+    "reward_usage": [
+      "優惠券要在 21 天內用完，限在指定飯店或餐廳單筆滿 NT$1,500 時折抵",
+      "250 點從次月 15 日起發放"
+    ],
+    "min_spend": 2500,
+    "quota": "250 點每月總量 20 萬點；優惠券數量未載明，發完為止",
+    "exclusions": [
+      "網站和旅展交易"
+    ],
+    "stacking": "可和{ctbc-2027h1-linepay-dining}同時拿",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "reward_text": "贈200元優惠券；單月累計2筆，享LINE POINTS 250點回饋",
+      "quota": "每月限量20萬點，發完為止",
+      "reward_usage": "優惠券必須自獲贈日起21天內使用完畢"
+    },
+    "updated_at": "2027-01-01T02:01:00+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-linepay-vacanza-points",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "VACANZA 線上滿額 4%",
+    "official_name": "VACANZA 滿額優惠雙享",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "VACANZA 加碼",
+        "rate": 3,
+        "cap_type": "amount",
+        "cap": 200,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購"
+    ],
+    "merchants": [
+      "VACANZA 線上商城"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡"
+    ],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "在 VACANZA 線上商城結帳時直接刷卡，單筆滿 NT$1,800"
+    ],
+    "reward_usage": [
+      "加碼點數在商店請款後 90 個營業日發放"
+    ],
+    "min_spend": 1800,
+    "quota": null,
+    "exclusions": [
+      "LINE Pay、Apple Pay、Google Pay 等行動支付"
+    ],
+    "stacking": "可和{ctbc-2027q1-linepay-vacanza-discount}雙享",
+    "start_date": "2027-01-01",
+    "end_date": "2027-03-31",
+    "registration": null,
+    "evidence": {
+      "components": "含一般消費1%、加碼3%每人限200點/月",
+      "payment_methods": "本活動以中信LINE Pay實體卡刷卡，方得享有回饋資格"
+    },
+    "updated_at": "2027-01-01T02:01:00+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-linepay-vacanza-discount",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "VACANZA 線上滿額折 NT$80 或 NT$150",
+    "official_name": "VACANZA 滿額優惠雙享",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "折 NT$80–150",
+    "is_max_rate": false,
+    "channels": [
+      "網購"
+    ],
+    "merchants": [
+      "VACANZA 線上商城"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡"
+    ],
+    "requirements": [
+      "在 VACANZA 線上商城結帳時直接刷卡",
+      "單筆滿 NT$1,800 折 80，滿 NT$2,800 折 150，兩者不能累加"
+    ],
+    "reward_usage": [],
+    "min_spend": 1800,
+    "quota": null,
+    "exclusions": [
+      "LINE Pay、Apple Pay、Google Pay 等行動支付",
+      "VACANZA 官網公告的排除商品"
+    ],
+    "stacking": "可和{ctbc-2027q1-linepay-vacanza-points}雙享；指定會員等級可和會員 85 折併用，合計最高 8 折",
+    "start_date": "2027-01-01",
+    "end_date": "2027-03-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "單筆滿NT1,800元，現折NT80元；單筆滿NT2,800元，現折NT150元",
+      "stacking": "指定會員等級可與會員權益最高85折併用，合計最高享8折優惠"
+    },
+    "updated_at": "2027-01-01T02:01:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-pinkoi",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Pinkoi 每週二和每月 20 號 5%",
+    "official_name": "Pinkoi 享最高 LINE POINTS 5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "Pinkoi 加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 150,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購"
+    ],
+    "merchants": [
+      "Pinkoi（官網、APP）"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "限每週二和每月 20 號",
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "單筆滿 NT$2,000，以商品加運費計算；不含金流手續費、優惠折扣、P Coins 和禮物卡",
+      "限 Pinkoi 台灣地區會員",
+      "帳單上要看得出是 Pinkoi"
+    ],
+    "reward_usage": [
+      "加碼點數在商店請款後 90 個營業日發放"
+    ],
+    "min_spend": 2000,
+    "quota": null,
+    "exclusions": [
+      "購買 Pinkoi 禮物卡（不計入滿額）"
+    ],
+    "stacking": "可和 Pinkoi 站上優惠併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "含國內外一般消費1%，加碼4%每人每月回饋上限150點",
+      "requirements": "每週二及每月20號單筆滿NT2,000元享 LINE POINTS 5%",
+      "exclusions": "滿額交易之認定不適用於購買Pinkoi禮物卡"
+    },
+    "updated_at": "2027-01-01T02:01:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-dietician",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "營養師輕食官網滿額 5%",
+    "official_name": "營養師輕食 享最高 LINE POINTS 5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "營養師輕食加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 200,
+        "cap_period": "campaign",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購",
+      "行動支付"
+    ],
+    "merchants": [
+      "營養師輕食官方網站"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "LINE Pay"
+    ],
+    "requirements": [
+      "在營養師輕食官方網站用 LINE Pay 付款，並選這張卡",
+      "單筆結帳滿 NT$5,000",
+      "付款前先在 LINE Pay 同意「行銷資訊提供政策」"
+    ],
+    "reward_usage": [
+      "加碼點數在付款成功 24 小時後陸續發放"
+    ],
+    "min_spend": 5000,
+    "quota": "活動期間總量 1,000,000 點，發完為止",
+    "exclusions": [
+      "分期付款"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "本活動加碼4%點數回饋+國內外一般消費1%點數回饋",
+      "quota": "活動期間限量1,000,000點",
+      "cards": "綁定中國信託LINE Pay信用卡或中國信託LINE Pay簽帳金融卡"
+    },
+    "updated_at": "2027-01-01T02:01:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-damo",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "達摩本草官網滿額 10%",
+    "official_name": "達摩本草 享最高 LINE POINTS 10%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "達摩本草加碼",
+        "rate": 9,
+        "cap_type": "amount",
+        "cap": 200,
+        "cap_period": "campaign",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購",
+      "行動支付"
+    ],
+    "merchants": [
+      "達摩本草官方網站"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "LINE Pay"
+    ],
+    "requirements": [
+      "在達摩本草官方網站用 LINE Pay 付款，並選這張卡",
+      "單筆結帳滿 NT$2,000",
+      "付款前先在 LINE Pay 同意「行銷資訊提供政策」"
+    ],
+    "reward_usage": [
+      "加碼點數在付款成功 24 小時後陸續發放"
+    ],
+    "min_spend": 2000,
+    "quota": "活動期間總量 300,000 點，發完為止",
+    "exclusions": [
+      "分期付款"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "本活動加碼9%點數回饋+國內外一般消費1%點數回饋",
+      "quota": "活動期間限量300,000點",
+      "cards": "綁定中國信託LINE Pay信用卡或中國信託LINE Pay簽帳金融卡"
+    },
+    "updated_at": "2027-01-01T02:01:00+08:00"
+  },
+  {
     "id": "ctbc-2027q1-linepay-debit-korea-food",
     "bank": "ctbc",
     "cards": [
@@ -4129,7 +4778,7 @@
     "min_spend": null,
     "quota": "每月總量：LINE Pay 70 萬點、Visa 110 萬點、中信 24 萬點，發完為止",
     "exclusions": [],
-    "stacking": "可同時參加「韓國指定商店抽 LINE POINTS」",
+    "stacking": "可同時參加{ctbc-2027q1-linepay-korea-draw}",
     "start_date": "2027-01-01",
     "end_date": "2027-03-31",
     "registration": null,
@@ -4195,7 +4844,7 @@
     "min_spend": null,
     "quota": "每月總量：Visa 220 萬點，發完為止",
     "exclusions": [],
-    "stacking": "可同時參加「韓國指定商店抽 LINE POINTS」",
+    "stacking": "可同時參加{ctbc-2027q1-linepay-korea-draw}",
     "start_date": "2027-01-01",
     "end_date": "2027-03-31",
     "registration": null,
