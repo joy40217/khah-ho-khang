@@ -201,6 +201,8 @@ class SchemaTest(unittest.TestCase):
             "日期未載明": {"start_date": None, "end_date": None},
             "只有文字回饋": {"components": [], "reward_text": "NT$15＝1 哩"},
             "上限未載明": {"components": [{**PART, "cap_type": "unknown", "cap": None, "cap_period": None}]},
+            "單筆上限": {"components": [{**PART, "cap_period": "transaction"}]},
+            "有注意事項": {"notes": ["上限是每筆還是每月，官網沒寫"]},
             "回饋率只有範圍": {"components": [PART, RANGE], "reward_text": "合計 6%–25%"},
             "登錄頻率與時間未載明": {"registration": {**REGISTRATION, "frequency": None}},
             "原文短句": {"evidence": {"end_date": "活動至 12/31 止"}},
