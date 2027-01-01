@@ -1,6 +1,6 @@
 import {
   SOON_DAYS, appliesToCard, attainableRate, calendarEvents, calendarFile, capSummary, channelView, daysUntil, diffRows, findUpdates, fullRate, groupPromos,
-  ignoreKey, isAccount, isIgnored, isNewOnly, isOutdated, isReward, markSeen, mergeChanges, mergeGroup, ownLists, pendingGroups, promoStatus, registrationKey, registrationState, search, seenCard, skipKey, splitRefs, takeSnapshots, twDate, withTiers,
+  ignoreKey, isAccount, isIgnored, isNewOnly, isOutdated, isReward, markSeen, mergeChanges, mergeGroup, needsCode, ownLists, pendingGroups, promoStatus, registrationKey, registrationState, search, seenCard, skipKey, splitCodes, splitRefs, takeSnapshots, twDate, withTiers,
 } from './logic.js';
 
 // 本機從 repo 根目錄開 /site/；部署時 data/ 會放在網站根目錄底下。
@@ -165,6 +165,15 @@ function showError(message) {
 }
 
 const money = (n) => `NT$${n.toLocaleString('en-US')}`;
+const CURRENCY = { JPY: '日圓' };
+const SPEND_TYPE = { single: '單筆', total: '累積' };
+
+// 例如「單筆 NT$1,000」「累積 NT$3,000」。官網沒寫怎麼算時寫「滿 NT$1,000」。
+function minSpendText(p) {
+  if (p.min_spend === null) return null;
+  const amount = p.min_spend_currency ? `${p.min_spend.toLocaleString('en-US')} ${CURRENCY[p.min_spend_currency]}` : money(p.min_spend);
+  return `${SPEND_TYPE[p.min_spend_type] ?? '滿'} ${amount}`;
+}
 
 function dateText(s) {
   const [y, m, d] = twDate(Date.parse(s.length === 10 ? `${s}T00:00:00+08:00` : s)).split('-').map(Number);
@@ -237,11 +246,12 @@ function openReport(promo, cards, count) {
   dialog.showModal();
 }
 
-const stackingParts = (promo) => splitRefs(promo.stacking, db.promos);
+// 只有文字，用在比對更新和計算長度。
+const refPlain = (text) => splitRefs(text, db.promos).map((part) => (part.title ? `「${part.title}」` : part)).join('');
 
-// 疊加說明裡指名的優惠可以點開來看。已經結束的只寫名稱。
-function stackingText(promo) {
-  return stackingParts(promo).map((part) => {
+// 疊加和注意事項裡指名的優惠可以點開來看。已經結束的只寫名稱。
+function refText(text) {
+  return splitRefs(text, db.promos).map((part) => {
     if (!part.title) return part;
     if (promoStatus(part, now()) === 'ended') return `「${part.title}」`;
     // 用連結而不用按鈕，標題太長時才能跟著文字換行。
@@ -287,6 +297,35 @@ function openPeek(promo) {
   body.firstChild.focus({ preventScroll: true });
 }
 
+const codePlain = (promo) => (text) => splitCodes(text, promo, now()).map((part) => part.code ?? part).join('');
+
+// 點優惠碼就複製。瀏覽器不允許時改為選取文字，讓訪客自己複製。
+// 不用按鈕元件，才能和前後的文字對齊，也才選取得到。
+const codeText = (promo) => (text) => splitCodes(text, promo, now()).map((part) => {
+  if (!part.code) return part;
+  const status = h('span', { class: 'copied', role: 'status' });
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(part.code);
+      status.textContent = '已複製';
+    } catch {
+      window.getSelection().selectAllChildren(code);
+      status.textContent = '請手動複製';
+    }
+    setTimeout(() => { status.textContent = ''; }, 2000);
+  };
+  const code = h('code', {
+    role: 'button', tabindex: '0', title: '點一下複製', 'aria-label': `複製優惠碼 ${part.code}`,
+    onclick: copy,
+    onkeydown: (e) => {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      e.preventDefault();
+      copy();
+    },
+  }, part.code);
+  return h('span', { class: 'code' }, code, status);
+});
+
 function downloadCalendar(promo, cards) {
   const file = new Blob([calendarFile(promo, cardNames(cards), now())], { type: 'text/calendar;charset=utf-8' });
   const url = URL.createObjectURL(file);
@@ -310,13 +349,13 @@ function promoRows(p) {
     ['指定商店', p.merchants],
     ['地區', p.regions],
     ['付款方式', p.payment_methods],
-    ['條件', p.requirements],
-    ['最低消費', p.min_spend !== null ? money(p.min_spend) : null],
+    ['條件', p.requirements.map(codePlain(p))],
+    ['最低消費', minSpendText(p)],
     ['回饋用法', p.reward_usage],
     ['排除項目', p.exclusions],
-    ['疊加', stackingParts(p).map((part) => part.title ? `「${part.title}」` : part).join('')],
+    ['疊加', refPlain(p.stacking)],
     ['回饋名額', p.quota],
-    ['注意事項', p.notes],
+    ['注意事項', p.notes?.map(refPlain)],
     ['登錄', reg ? FREQUENCY[reg.frequency] ?? '需登錄' : '免登錄'],
     ['登錄時間', reg?.windows.map(({ opens_at: opens, closes_at: closes }) =>
       [opens && `${dateText(opens)} 開放`, closes && `${dateText(closes)} 截止`].filter(Boolean).join('、'))],
@@ -396,12 +435,16 @@ function facts(rows) {
   return h('dl', { class: 'facts' }, shown.map(([name, value]) => [h('dt', {}, name), h('dd', {}, value)]));
 }
 
-// 短的用頓號連成一行，長的改成列點。
-function lines(items = []) {
-  const text = items.join('、');
-  if (items.length < 2 || text.length <= 30) return text;
-  return h('ul', { class: 'points' }, items.map((item) => h('li', {}, item)));
+// 短的用頓號連成一行，長的改成列點。plain 是純文字，用來算長度；rich 是畫面上的內容，可以有連結。
+function lines(items = [], plain = (text) => text, rich = plain) {
+  if (items.length === 0) return null;
+  if (items.length < 2 || items.map(plain).join('、').length <= 30) {
+    return h('span', {}, items.map((item, i) => [i > 0 && '、', rich(item)]));
+  }
+  return h('ul', { class: 'points' }, items.map((item) => h('li', {}, rich(item))));
 }
+const requirementLines = (promo, items = promo.requirements) => lines(items, codePlain(promo), codeText(promo));
+const noteLines = (notes) => lines(notes, refPlain, refText);
 
 // 回饋率依商家而定時，商店名稱後面寫的是合計，要說明清楚。
 const merchantText = ({ components, merchants }) => (merchants.length > 0 && components.some((c) => c.rate_text)
@@ -496,10 +539,10 @@ function memberList(promo, states, groupReg, detailKey) {
     const own = ownLists(member, promo);
     const details = facts([
       ['限制', [...own.regions, ...own.payment_methods.map((m) => `限 ${m}`)].join('、')],
-      ['條件', lines(own.requirements)],
+      ['條件', requirementLines(member, own.requirements)],
       ['回饋用法', lines(own.reward_usage)],
       ['不適用', lines(own.exclusions)],
-      ['注意事項', lines(own.notes)],
+      ['注意事項', noteLines(own.notes)],
     ]);
     if (!ticks && !details) return null;
     const ignored = isIgnored(member, registered, reg.state);
@@ -553,7 +596,8 @@ function keyFacts(promo, cards, { outdated, badge, kind }) {
     cap?.type === 'mixed' && ['各段上限不同'],
     cap?.type === 'unknown' && ['上限未載明'],
     cap?.type === 'none' && ['無上限'],
-    promo.min_spend !== null && [`最低消費 ${money(promo.min_spend)}`],
+    promo.min_spend !== null && [minSpendText(promo)],
+    needsCode(promo) && ['要輸入優惠碼'],
     tierNames.length > 0 && [`限${tierNames.length > 1 ? tierNames.join('、') : tierName(tierNames[0])}`],
     promo.regions.length > 0 && [promo.regions.length > 2 ? '限指定地區' : `限${promo.regions.join('、')}`],
     promo.payment_methods.length > 0 && [promo.payment_methods.length > 2 ? '限指定付款方式' : `限${/^\w/.test(promo.payment_methods[0]) ? ' ' : ''}${promo.payment_methods.join('、')}`],
@@ -662,15 +706,15 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
         ['地區', promo.regions.join('、')],
         ['付款方式', promo.payment_methods.join('、')],
         ['指定商店', merchantText(promo)],
-        ['條件', lines(promo.requirements)],
-        ['最低消費', promo.min_spend !== null && money(promo.min_spend)],
+        ['條件', requirementLines(promo)],
+        ['最低消費', minSpendText(promo)],
         ['登錄', promo.registration && [FREQUENCY[promo.registration.frequency],
           promo.registration.quota && `名額 ${promo.registration.quota}`, promo.registration.method].filter(Boolean).join('・')],
         ['回饋用法', lines(promo.reward_usage)],
         ['不適用', lines(promo.exclusions)],
-        ['疊加', stackingParts(promo).length > 0 && h('span', {}, stackingText(promo))],
+        ['疊加', promo.stacking && h('span', {}, refText(promo.stacking))],
         [promo.kind === 'limited' || isAccount(promo) ? '名額' : '回饋名額', promo.quota],
-        ['注意事項', promo.notes?.length > 0 && lines(promo.notes)],
+        ['注意事項', noteLines(promo.notes)],
       ]),
 
       members && memberList(promo, states, reg, detailKey),
@@ -783,6 +827,7 @@ function leadText({ promo, reg, rate }, cards) {
     promo.merchants.length > 0 && '限指定商店',
     promo.payment_methods.length > 0 && '限指定付款方式',
     promo.min_spend !== null && '有最低消費',
+    needsCode(promo) && '要輸入優惠碼',
     promo.requirements.length > 0 && '須符合條件',
     isOutdated(card, now()) && '資料可能不是最新',
   ].filter(Boolean);
@@ -928,7 +973,11 @@ function cardItem(card) {
   const others = promos.filter((p) => !appliesToCard(p, own));
   return h('article', { class: 'card-item' },
     h('div', { class: 'card-head' },
-      h('h3', { class: 'card-title' }, cardIcon(card.bank), cardName(card)),
+      h('div', { class: 'card-id' },
+        h('h3', { class: 'card-title' }, cardIcon(card.bank), cardName(card)),
+        h('ul', { class: 'chips' },
+          h('li', {}, `最後查核 ${dateText(card.checked_at)}`),
+          isOutdated(card, now()) && h('li', { class: 'warn' }, '可能不是最新'))),
       h('label', { class: 'check' },
         h('input', {
           type: 'checkbox', checked: mine.has(card.id), 'data-focus': `mine:${card.id}`,
@@ -936,9 +985,6 @@ function cardItem(card) {
           onchange: (e) => setMine(card.id, e.target.checked),
         }), '有這張卡')),
     tierPicker(card),
-    h('ul', { class: 'chips' },
-      h('li', {}, `最後查核 ${dateText(card.checked_at)}`),
-      isOutdated(card, now()) && h('li', { class: 'warn' }, '可能不是最新')),
     fold(card.id, `${countPromos(promos)} 則優惠與卡片資料`, () => [
       facts([
         ['基本回饋', baseText(card)],
@@ -996,7 +1042,10 @@ function searchPage(query) {
     section(own.length > 0 ? '其他卡片的優惠' : '優惠', others, 'search'));
 }
 
+let drawnOn = null;
+
 function render() {
+  drawnOn = twDate(now());
   const focus = document.activeElement?.dataset?.focus;
   const query = searchInput.value.trim();
   if (mine.size === 0) ui.picking = true;
@@ -1112,6 +1161,11 @@ window.addEventListener('storage', (e) => {
   seen = load(SEEN_KEY, null);
   snapshots = load(SNAPSHOT_KEY, {});
   render();
+});
+
+// 手機上的網頁常留在背景，隔天再打開時重畫，日期和每月更換的優惠碼才會正確。
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && drawnOn && drawnOn !== twDate(now())) render();
 });
 
 const showOffline = () => { document.getElementById('offline').hidden = navigator.onLine; };

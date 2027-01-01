@@ -153,7 +153,18 @@ export function pendingGroups(promos, cards, mine, registered, now) {
   };
 }
 
-// 「疊加」用 {優惠 id} 指名另一則優惠。拆成文字和優惠交錯的陣列，找不到時寫「其他優惠」。
+// 條件裡用 ` 框起來的是優惠碼。拆成文字和 { code } 交錯的陣列。
+// {MM} 換成當月的兩位數月份，活動還沒開始時用開始的那個月。
+export function splitCodes(text, promo, now) {
+  const at = promo.start_date ? Math.max(now, startMs(promo.start_date)) : now;
+  return text.split('`')
+    .map((part, i) => (i % 2 === 0 ? part : { code: part.replace('{MM}', twDate(at).slice(5, 7)) }))
+    .filter((part) => part !== '');
+}
+
+export const needsCode = (promo) => promo.requirements.some((text) => text.includes('`'));
+
+// 「疊加」和「注意事項」用 {優惠 id} 指名另一則優惠。拆成文字和優惠交錯的陣列，找不到時寫「其他優惠」。
 export function splitRefs(text, promos) {
   return (text ?? '').split(/\{([^{}]+)\}/)
     .map((part, i) => (i % 2 === 0 ? part : promos.find((p) => p.id === part) ?? '其他優惠'))
@@ -278,7 +289,7 @@ export function markSeen({ promos, cards }, seen, updates, keepMissing = false) 
 // 「這次更新」會比對的欄位。
 const SNAPSHOT_FIELDS = [
   'title', 'kind', 'audience', 'tiers', 'reward_unit', 'reward_text', 'components', 'is_max_rate', 'channels', 'merchants', 'regions',
-  'payment_methods', 'requirements', 'reward_usage', 'min_spend', 'quota', 'exclusions', 'stacking', 'notes', 'start_date', 'end_date', 'registration',
+  'payment_methods', 'requirements', 'reward_usage', 'min_spend', 'min_spend_type', 'min_spend_currency', 'quota', 'exclusions', 'stacking', 'notes', 'start_date', 'end_date', 'registration',
 ];
 
 // 記下我的卡片上每則優惠看過的內容。還沒看過的更新保留舊內容，才能列出差異。

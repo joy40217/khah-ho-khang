@@ -470,3 +470,18 @@ test('有選卡別時只列適用的優惠，沒選就全部列出', () => {
   const updates = L.findUpdates({ promos, cards: L.withTiers(cards, { c1: ['晶緻卡'] }) }, mine, { all: '舊', visa: '舊', jcb: '舊', unknown: '舊' }, now);
   assert.deepEqual(updates.promos.map((u) => u.promo.id), ['all', 'jcb', 'unknown']);
 });
+
+test('條件裡的優惠碼可以拆出來，每月更換的用台灣時間的月份', () => {
+  const at = (s) => Date.parse(s);
+  const promo = { start_date: '2027-02-01' };
+  const month = (s, p = promo) => L.splitCodes('輸入 `ABC{MM}`', p, at(s))[1].code;
+  assert.deepEqual(L.splitCodes('輸入 `ABC27`，限訂房', promo, at('2027-03-01T00:00:00+08:00')), ['輸入 ', { code: 'ABC27' }, '，限訂房']);
+  assert.deepEqual(L.splitCodes('限訂房', promo, at('2027-03-01T00:00:00+08:00')), ['限訂房']);
+  assert.equal(month('2027-02-28T23:59:59+08:00'), 'ABC02');
+  assert.equal(month('2027-03-01T00:00:00+08:00'), 'ABC03');
+  // 還沒開始的活動用開始那個月。
+  assert.equal(month('2027-01-05T00:00:00+08:00'), 'ABC02');
+  assert.equal(month('2027-12-31T23:00:00+08:00', { start_date: null }), 'ABC12');
+  assert.equal(L.needsCode({ requirements: ['限訂房', '輸入 `ABC27`'] }), true);
+  assert.equal(L.needsCode({ requirements: ['限訂房'] }), false);
+});

@@ -118,13 +118,25 @@
         "merchants": { "$ref": "#/$defs/textList" },
         "regions": { "$ref": "#/$defs/textList" },
         "payment_methods": { "$ref": "#/$defs/textList" },
-        "requirements": { "$ref": "#/$defs/textList" },
+        "requirements": {
+          "description": "優惠碼用 ` 框起來，網頁會變成點一下就複製。{MM} 會換成當月的兩位數月份。",
+          "type": "array", "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text",
+            "pattern": "^[^`]*(`[^`\\s{}]+(\\{MM\\}[^`\\s{}]*)?`[^`]*)*$"
+          }
+        },
         "reward_usage": { "$ref": "#/$defs/textList" },
         "notes": {
           "description": "注意事項：官網沒寫清楚或前後不一致的地方，以及寫在共通規則、不在活動說明裡的規定。沒有就不用寫這個欄位。",
           "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1, "uniqueItems": true
         },
         "min_spend": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "min_spend_type": {
+          "description": "最低消費怎麼算：single 單筆、total 累積、null 官網沒寫。有最低消費時必填。",
+          "enum": ["single", "total", null]
+        },
+        "min_spend_currency": { "description": "選填。最低消費不是新臺幣時使用。", "enum": ["JPY"] },
         "quota": { "$ref": "#/$defs/nullableText" },
         "exclusions": { "$ref": "#/$defs/textList" },
         "stacking": {
@@ -149,6 +161,12 @@
         "updated_at": { "$ref": "#/$defs/dateTime" }
       },
       "allOf": [
+        {
+          "$comment": "有最低消費時要寫明怎麼算，沒有時不能寫。",
+          "if": { "properties": { "min_spend": { "type": "number" } } },
+          "then": { "required": ["min_spend_type"] },
+          "else": { "properties": { "min_spend_type": false, "min_spend_currency": false } }
+        },
         {
           "$comment": "沒有回饋組成時，必須用文字說明回饋。",
           "if": { "properties": { "components": { "maxItems": 0 } } },

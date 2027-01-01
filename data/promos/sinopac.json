@@ -144,6 +144,7 @@
     ],
     "reward_usage": [],
     "min_spend": 888,
+    "min_spend_type": "total",
     "quota": "2,000 名，額滿提前結束",
     "exclusions": [],
     "stacking": null,
@@ -204,6 +205,7 @@
     ],
     "reward_usage": [],
     "min_spend": 600,
+    "min_spend_type": "total",
     "quota": null,
     "exclusions": [
       "JCB 卡不適用 Samsung Pay"
@@ -360,6 +362,7 @@
     ],
     "reward_usage": [],
     "min_spend": 888,
+    "min_spend_type": "total",
     "quota": "4,000 名，額滿提前結束",
     "exclusions": [],
     "stacking": null,
@@ -420,6 +423,7 @@
     ],
     "reward_usage": [],
     "min_spend": 600,
+    "min_spend_type": "total",
     "quota": null,
     "exclusions": [
       "JCB 卡不適用 Samsung Pay"
@@ -464,6 +468,7 @@
     ],
     "reward_usage": [],
     "min_spend": 888,
+    "min_spend_type": "total",
     "quota": "每季抽出 6 名",
     "exclusions": [],
     "stacking": null,
@@ -577,6 +582,7 @@
     ],
     "reward_usage": [],
     "min_spend": 3000,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "玉山人壽（含原三商美邦人壽）的非傳統型壽險"
@@ -656,6 +662,7 @@
     ],
     "reward_usage": [],
     "min_spend": 1000,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [],
     "stacking": "與{sinopac-2027h1-general-points}二選一",
@@ -811,6 +818,7 @@
     ],
     "reward_usage": [],
     "min_spend": 20000,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "超過 5 天的停車費",
@@ -869,6 +877,7 @@
     ],
     "reward_usage": [],
     "min_spend": 30000,
+    "min_spend_type": "total",
     "quota": null,
     "exclusions": [
       "以新臺幣計價的交易",
@@ -1011,6 +1020,7 @@
     ],
     "reward_usage": [],
     "min_spend": 30000,
+    "min_spend_type": "total",
     "quota": null,
     "exclusions": [
       "以新臺幣計價的交易",
@@ -1247,6 +1257,7 @@
     ],
     "reward_usage": [],
     "min_spend": 1000,
+    "min_spend_type": "total",
     "quota": null,
     "exclusions": [
       "館內不開立 MITSUI OUTLET PARK 發票的店舖，例如 UNIQLO、GU、MUJI、星巴克、7-ELEVEN"
@@ -1337,6 +1348,7 @@
     ],
     "reward_usage": [],
     "min_spend": 1000,
+    "min_spend_type": "total",
     "quota": null,
     "exclusions": [
       "館內不開立 MITSUI OUTLET PARK 發票的店舖，例如 UNIQLO、GU、MUJI、星巴克、7-ELEVEN"
@@ -1468,6 +1480,7 @@
     ],
     "reward_usage": [],
     "min_spend": 3000,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "沒有提供分期的店舖",
@@ -1515,6 +1528,7 @@
       "商場 APP 會員另有抵用券和抽獎，請看商場公告"
     ],
     "min_spend": 15000,
+    "min_spend_type": "total",
     "quota": "岩盤浴 50 份、足底課程 20 份",
     "exclusions": [],
     "stacking": null,
@@ -1556,6 +1570,7 @@
     ],
     "reward_usage": [],
     "min_spend": 2000,
+    "min_spend_type": "single",
     "quota": "收納袋 120 個、電烤盤 8 台",
     "exclusions": [],
     "stacking": null,
@@ -1597,6 +1612,7 @@
     ],
     "reward_usage": [],
     "min_spend": 35000,
+    "min_spend_type": "total",
     "quota": "8 台",
     "exclusions": [],
     "stacking": null,
@@ -1638,6 +1654,7 @@
     ],
     "reward_usage": [],
     "min_spend": 30000,
+    "min_spend_type": "single",
     "quota": "30 份",
     "exclusions": [],
     "stacking": null,
@@ -1681,6 +1698,7 @@
     ],
     "reward_usage": [],
     "min_spend": 5000,
+    "min_spend_type": "total",
     "quota": null,
     "exclusions": [
       "LINE Pay 付款",
@@ -1741,6 +1759,7 @@
     ],
     "reward_usage": [],
     "min_spend": 6000,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "LINE Pay 付款",
@@ -1802,6 +1821,7 @@
     ],
     "reward_usage": [],
     "min_spend": 100,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "行動支付"
@@ -1847,6 +1867,7 @@
     ],
     "reward_usage": [],
     "min_spend": 6000,
+    "min_spend_type": "total",
     "quota": null,
     "exclusions": [
       "LINE Pay 付款",
@@ -2464,6 +2485,7 @@
     ],
     "reward_usage": [],
     "min_spend": 8000,
+    "min_spend_type": "total",
     "quota": "705 名（8,000 元 5 名、800 元 100 名、300 元 600 名）",
     "exclusions": [],
     "stacking": "每人限中獎一次",
@@ -3227,6 +3249,7 @@
     ],
     "reward_usage": [],
     "min_spend": 5000,
+    "min_spend_type": "total",
     "quota": "13 名（20,000 元 3 名、5,000 元 10 名）",
     "exclusions": [
       "由臺灣的銀行收單的交易"
@@ -3270,6 +3293,7 @@
     ],
     "reward_usage": [],
     "min_spend": 30000,
+    "min_spend_type": "total",
     "quota": null,
     "exclusions": [
       "由臺灣的銀行收單的交易"
@@ -3485,6 +3509,7 @@
     ],
     "reward_usage": [],
     "min_spend": 30000,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "同行親友，每人每次 NT$900"

@@ -93,6 +93,7 @@
       "點數每兩年到期歸零一次"
     ],
     "min_spend": 50,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "自助加油機"
@@ -403,6 +404,7 @@
     ],
     "reward_usage": [],
     "min_spend": 500,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "用現金儲值"
@@ -452,6 +454,7 @@
       "5,000 點折 NT$25 加油金，或 100 點折 NT$1 複合商店消費"
     ],
     "min_spend": 50,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "自助加油機"
@@ -543,6 +546,7 @@
       "電子油券：加油時折抵，加油金額要達到面額；3 個月內有效"
     ],
     "min_spend": 500,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "捷利卡儲值或加油",
@@ -4178,6 +4182,7 @@
       "搭配優惠碼時，滿 NT$200 是折扣前或折扣後，官網沒寫"
     ],
     "min_spend": 200,
+    "min_spend_type": "single",
     "quota": "每月 25,000 組",
     "exclusions": [],
     "stacking": "可和{ctbc-2027-linepay-foodpanda-delivery}、{ctbc-2027-linepay-foodpanda-pickup}、{ctbc-2027-linepay-foodpanda-new-user}雙享",
@@ -4219,13 +4224,14 @@
     "payment_methods": [],
     "requirements": [
       "限中信 LINE Pay 卡友，在 foodpanda APP 登入會員後訂購",
-      "輸入優惠碼 psctbcd7XX，最後兩碼是月份，例如 1 月是 psctbcd701；適用美食外送和生鮮雜貨",
+      "輸入優惠碼 `psctbcd7{MM}`，適用美食外送和生鮮雜貨；最後兩碼是月份，這裡會自動換成當月的",
       "優惠碼每人每月限用一次",
       "滿額只算商品金額，不含服務費、小費、包材費和平台費",
       "取消或退貨時，優惠碼視同已使用"
     ],
     "reward_usage": [],
     "min_spend": 300,
+    "min_spend_type": "single",
     "quota": "每月 5,000 組",
     "exclusions": [],
     "stacking": "優惠碼不能和其他行銷活動併用；可和{ctbc-2027-linepay-foodpanda-points}雙享",
@@ -4267,13 +4273,14 @@
     "payment_methods": [],
     "requirements": [
       "限中信 LINE Pay 卡友，在 foodpanda APP 登入會員後訂購",
-      "輸入優惠碼 psctbcp7XX，最後兩碼是月份，例如 1 月是 psctbcp701；適用外帶自取",
+      "輸入優惠碼 `psctbcp7{MM}`，適用外帶自取；最後兩碼是月份，這裡會自動換成當月的",
       "優惠碼每人每月限用一次",
       "滿額只算商品金額，不含服務費、小費、包材費和平台費",
       "取消或退貨時，優惠碼視同已使用"
     ],
     "reward_usage": [],
     "min_spend": 200,
+    "min_spend_type": "single",
     "quota": "每月 5,000 組",
     "exclusions": [],
     "stacking": "優惠碼不能和其他行銷活動併用；可和{ctbc-2027-linepay-foodpanda-points}雙享",
@@ -4316,13 +4323,14 @@
     "payment_methods": [],
     "requirements": [
       "限從未用 foodpanda 訂購美食外送和生鮮雜貨的用戶，第一次消費時使用",
-      "在 foodpanda APP 綁定這張卡，輸入優惠碼 psctbclp27",
+      "在 foodpanda APP 綁定這張卡，輸入優惠碼 `psctbclp27`",
       "三種擇一：外送滿 NT$99，最高折 NT$200；生鮮雜貨滿 NT$300，最高折 NT$250；外帶自取滿 NT$99，最高折 NT$200",
       "滿額只算商品金額，不含服務費、小費、包材費和平台費",
       "取消或退貨時，優惠碼視同已使用"
     ],
     "reward_usage": [],
     "min_spend": 99,
+    "min_spend_type": "single",
     "quota": "活動期間共 10,000 組",
     "exclusions": [],
     "stacking": "優惠碼不能和其他行銷活動併用；可和{ctbc-2027-linepay-foodpanda-points}雙享",
@@ -4393,6 +4401,7 @@
       "加碼點數在付款成功 24 小時後陸續發放"
     ],
     "min_spend": 2500,
+    "min_spend_type": "single",
     "quota": "每月總量：VISA 卡 127,500 點、JCB 卡 22,500 點，發完為止",
     "exclusions": [
       "網站和旅展交易"
@@ -4451,6 +4460,7 @@
       "250 點從次月 15 日起發放"
     ],
     "min_spend": 2500,
+    "min_spend_type": "single",
     "quota": "250 點每月總量 20 萬點；優惠券數量未載明，發完為止",
     "exclusions": [
       "網站和旅展交易"
@@ -4519,6 +4529,7 @@
       "加碼點數在商店請款後 90 個營業日發放"
     ],
     "min_spend": 1800,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "LINE Pay、Apple Pay、Google Pay 等行動支付"
@@ -4567,6 +4578,7 @@
     ],
     "reward_usage": [],
     "min_spend": 1800,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "LINE Pay、Apple Pay、Google Pay 等行動支付",
@@ -4636,6 +4648,7 @@
       "加碼點數在商店請款後 90 個營業日發放"
     ],
     "min_spend": 2000,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "購買 Pinkoi 禮物卡（不計入滿額）"
@@ -4706,6 +4719,7 @@
       "加碼點數在付款成功 24 小時後陸續發放"
     ],
     "min_spend": 5000,
+    "min_spend_type": "single",
     "quota": "活動期間總量 1,000,000 點，發完為止",
     "exclusions": [
       "分期付款"
@@ -4776,6 +4790,7 @@
       "加碼點數在付款成功 24 小時後陸續發放"
     ],
     "min_spend": 2000,
+    "min_spend_type": "single",
     "quota": "活動期間總量 300,000 點，發完為止",
     "exclusions": [
       "分期付款"
@@ -4849,6 +4864,7 @@
       "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
     ],
     "min_spend": 888,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "結帳內容含屈臣氏玩美儲值卡、電子儲值卡或電子禮物卡時，整筆都沒有加碼"
@@ -4899,6 +4915,7 @@
     ],
     "reward_usage": [],
     "min_spend": 888,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "用第三方支付綁定卡片付款",
@@ -5585,6 +5602,7 @@
       "簽帳金融卡：官網這一頁沒有明寫包含，使用前請先向銀行確認"
     ],
     "min_spend": 2500,
+    "min_spend_type": "total",
     "quota": null,
     "exclusions": [
       "便利商店和量販店的複合門市、機場店、金門店、榮總店",
@@ -5651,6 +5669,7 @@
       "簽帳金融卡：官網這一頁沒有明寫包含，使用前請先向銀行確認"
     ],
     "min_spend": 2500,
+    "min_spend_type": "total",
     "quota": null,
     "exclusions": [
       "便利商店和量販店的複合門市、機場店、金門店、榮總店",
@@ -5727,6 +5746,7 @@
       "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
     ],
     "min_spend": 12000,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "美麗華、微風、大葉高島屋、板橋誠品、板橋遠百、新莊宏匯、新店裕隆城、新竹遠百、竹北遠百、中壢大江、桃園台茂、台中金典、台中豐原、高雄大立、高雄夢時代、岡山秀泰等百貨內的 STUDIO A",
@@ -5798,6 +5818,7 @@
       "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
     ],
     "min_spend": 10000,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "實體店面和其他通路",
@@ -5872,6 +5893,7 @@
       "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
     ],
     "min_spend": 399,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "菸品和依法不得促銷的商品"
@@ -6000,6 +6022,7 @@
       "中信回饋計劃沒有寫明上面兩項規定是否也適用贈品"
     ],
     "min_spend": 15000,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "LINE Pay、街口支付等行動支付"
@@ -6073,6 +6096,7 @@
       "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
     ],
     "min_spend": 15000,
+    "min_spend_type": "single",
     "quota": null,
     "exclusions": [
       "LINE Pay、街口支付等行動支付"
