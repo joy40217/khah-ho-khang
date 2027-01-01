@@ -175,12 +175,13 @@ export function groupPromos(items, key = () => null) {
   return [...groups.values()];
 }
 
-const SHARED_LISTS = ['regions', 'payment_methods', 'requirements', 'reward_usage', 'exclusions'];
+const SHARED_LISTS = ['regions', 'payment_methods', 'requirements', 'reward_usage', 'exclusions', 'notes'];
+const listOf = (promo, field) => promo[field] ?? [];
 
 // 整組的內容：商店和通路全部列出，條件等清單只留每家店都有的。
 export function mergeGroup(promos) {
   const all = (field) => [...new Set(promos.flatMap((p) => p[field]))];
-  const shared = (field) => promos[0][field].filter((v) => promos.every((p) => p[field].includes(v)));
+  const shared = (field) => listOf(promos[0], field).filter((v) => promos.every((p) => listOf(p, field).includes(v)));
   return {
     ...promos[0],
     title: `${promos[0].group}（${promos.length} 家）`,
@@ -192,7 +193,7 @@ export function mergeGroup(promos) {
 
 // 這家店和整組不同的地方。
 export const ownLists = (promo, merged) =>
-  Object.fromEntries(SHARED_LISTS.map((field) => [field, promo[field].filter((v) => !merged[field].includes(v))]));
+  Object.fromEntries(SHARED_LISTS.map((field) => [field, listOf(promo, field).filter((v) => !merged[field].includes(v))]));
 
 const BASE_KIND = { 海外: 'overseas', 保費: 'insurance' };
 
@@ -277,7 +278,7 @@ export function markSeen({ promos, cards }, seen, updates, keepMissing = false) 
 // 「這次更新」會比對的欄位。
 const SNAPSHOT_FIELDS = [
   'title', 'kind', 'audience', 'tiers', 'reward_unit', 'reward_text', 'components', 'is_max_rate', 'channels', 'merchants', 'regions',
-  'payment_methods', 'requirements', 'reward_usage', 'min_spend', 'quota', 'exclusions', 'stacking', 'start_date', 'end_date', 'registration',
+  'payment_methods', 'requirements', 'reward_usage', 'min_spend', 'quota', 'exclusions', 'stacking', 'notes', 'start_date', 'end_date', 'registration',
 ];
 
 // 記下我的卡片上每則優惠看過的內容。還沒看過的更新保留舊內容，才能列出差異。

@@ -223,7 +223,7 @@ test('分組：同組收在第一筆的位置，只留共同條件，差異留�
     requirements: ['先綁定'], reward_usage: [], exclusions: [], ...extra,
   });
   const a = store('a');
-  const b = store('b', { channels: ['餐飲'], requirements: ['先綁定', '限門市'] });
+  const b = store('b', { channels: ['餐飲'], requirements: ['先綁定', '限門市'], notes: ['官網沒寫上限'] });
   const items = [a, promo({ id: 'z', group: null }), b, store('c', { bank: 'b2' })].map((p) => ({ promo: p }));
   const ids = (groups) => groups.map((g) => g.map((i) => i.promo.id).join(''));
   assert.deepEqual(ids(L.groupPromos(items)), ['ab', 'z', 'c']);
@@ -234,6 +234,8 @@ test('分組：同組收在第一筆的位置，只留共同條件，差異留�
     ['指定商店（2 家）', ['a', 'b'], ['網購', '餐飲'], ['先綁定']]);
   assert.deepEqual(L.ownLists(b, merged).requirements, ['限門市']);
   assert.deepEqual(L.ownLists(a, merged).requirements, []);
+  // 注意事項可以不寫。
+  assert.deepEqual([merged.notes, L.ownLists(a, merged).notes, L.ownLists(b, merged).notes], [[], [], ['官網沒寫上限']]);
 });
 
 test('疊加說明：把 {優惠 id} 換成那則優惠，找不到時寫其他優惠', () => {

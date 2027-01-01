@@ -24,7 +24,7 @@ const BASE_LIMIT = 5;
 const STUB_LENGTH = 9; // 回饋文字超過這個長度就不放進左邊的票根
 const QUOTA_LENGTH = 20; // 名額文字超過這個長度就只放在細節
 const TABS = [['pending', '待處理'], ['channel', '依通路'], ['cards', '依卡片']];
-const PERIOD = { month: '每月', quarter: '每季', statement: '每期帳單', campaign: '活動期間' };
+const PERIOD = { transaction: '單筆', month: '每月', quarter: '每季', statement: '每期帳單', campaign: '活動期間' };
 const KIND = { perk: '卡片禮遇', limited: '限量活動', account: '帳戶活動' };
 const AUDIENCE = { existing: '既有卡友', new: '新戶或新卡', payroll: '薪轉戶' };
 const FREQUENCY = { month: '每月登錄', quarter: '每季登錄' };
@@ -316,6 +316,7 @@ function promoRows(p) {
     ['排除項目', p.exclusions],
     ['疊加', stackingParts(p).map((part) => part.title ? `「${part.title}」` : part).join('')],
     ['回饋名額', p.quota],
+    ['注意事項', p.notes],
     ['登錄', reg ? FREQUENCY[reg.frequency] ?? '需登錄' : '免登錄'],
     ['登錄時間', reg?.windows.map(({ opens_at: opens, closes_at: closes }) =>
       [opens && `${dateText(opens)} 開放`, closes && `${dateText(closes)} 截止`].filter(Boolean).join('、'))],
@@ -498,6 +499,7 @@ function memberList(promo, states, groupReg, detailKey) {
       ['條件', lines(own.requirements)],
       ['回饋用法', lines(own.reward_usage)],
       ['不適用', lines(own.exclusions)],
+      ['注意事項', lines(own.notes)],
     ]);
     if (!ticks && !details) return null;
     const ignored = isIgnored(member, registered, reg.state);
@@ -554,7 +556,7 @@ function keyFacts(promo, cards, { outdated, badge, kind }) {
     promo.min_spend !== null && [`最低消費 ${money(promo.min_spend)}`],
     tierNames.length > 0 && [`限${tierNames.length > 1 ? tierNames.join('、') : tierName(tierNames[0])}`],
     promo.regions.length > 0 && [promo.regions.length > 2 ? '限指定地區' : `限${promo.regions.join('、')}`],
-    promo.payment_methods.length > 0 && [promo.payment_methods.length > 2 ? '限指定付款方式' : `限 ${promo.payment_methods.join('、')}`],
+    promo.payment_methods.length > 0 && [promo.payment_methods.length > 2 ? '限指定付款方式' : `限${/^\w/.test(promo.payment_methods[0]) ? ' ' : ''}${promo.payment_methods.join('、')}`],
     promo.quota && promo.quota.length <= QUOTA_LENGTH && (promo.kind === 'limited' || isAccount(promo)) && [`名額 ${promo.quota}`],
     promo.end_date
       ? [`到 ${dateText(promo.end_date)}`, daysUntil(promo.end_date, now()) <= SOON_DAYS && 'urgent']
@@ -668,6 +670,7 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
         ['不適用', lines(promo.exclusions)],
         ['疊加', stackingParts(promo).length > 0 && h('span', {}, stackingText(promo))],
         [promo.kind === 'limited' || isAccount(promo) ? '名額' : '回饋名額', promo.quota],
+        ['注意事項', promo.notes?.length > 0 && lines(promo.notes)],
       ]),
 
       members && memberList(promo, states, reg, detailKey),

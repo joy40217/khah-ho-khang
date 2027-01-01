@@ -34,7 +34,7 @@
         },
         "cap_type": { "enum": ["amount", "none", "unknown"] },
         "cap": { "type": ["number", "null"], "exclusiveMinimum": 0 },
-        "cap_period": { "enum": ["month", "quarter", "statement", "campaign", null] },
+        "cap_period": { "enum": ["transaction", "month", "quarter", "statement", "campaign", null] },
         "needs_registration": { "type": "boolean" }
       },
       "if": { "properties": { "cap_type": { "const": "amount" } } },
@@ -94,7 +94,7 @@
         "title": { "$ref": "#/$defs/text" },
         "official_name": {
           "description": "官網上的活動名稱，方便訪客到官網搜尋。只放短名稱，官網沒有明確名稱就填 null。",
-          "anyOf": [{ "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" }, { "type": "null" }]
+          "anyOf": [{ "type": "string", "minLength": 1, "maxLength": 60, "pattern": "\\S" }, { "type": "null" }]
         },
         "source_url": {
           "description": "官網連結。銀行限制連結（cards.json 的 link_note 有值）時填 null，或主辦方自己的活動網頁（例如 LINE Pay），測試會檢查。",
@@ -120,6 +120,10 @@
         "payment_methods": { "$ref": "#/$defs/textList" },
         "requirements": { "$ref": "#/$defs/textList" },
         "reward_usage": { "$ref": "#/$defs/textList" },
+        "notes": {
+          "description": "注意事項：官網沒寫清楚或前後不一致的地方，以及寫在共通規則、不在活動說明裡的規定。沒有就不用寫這個欄位。",
+          "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1, "uniqueItems": true
+        },
         "min_spend": { "type": ["number", "null"], "exclusiveMinimum": 0 },
         "quota": { "$ref": "#/$defs/nullableText" },
         "exclusions": { "$ref": "#/$defs/textList" },

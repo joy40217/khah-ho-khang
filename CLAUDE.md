@@ -10,7 +10,7 @@
 - 欄位已鎖定在 `schema/promo.schema.json`（2026-12-28 使用者確認）。
 - 2026-12-28 決定不做爬蟲，改為人工維護。
 - 階段 2（人工維護工具）：檔案都已完成。`main` 的保護規則在 GitHub 設定，不在 repo 內。已完成卡片查核欄位與格式檢查、網頁標示、issue 表單、Google 表單、每週查核提醒、PR 自動檢查。
-- 階段 3（真實資料與公開）：進行中。已整理永豐保倍卡、三井 OUTLET 聯名卡、DAWHO 簽帳金融卡、DAWHO 信用卡、幣倍卡、星展傳說對決聯名卡、中信中油聯名卡，以及中信 LINE Pay 信用卡（主要優惠和餐廳、購物商家，其餘商家分批補上）、中信 LINE Pay 簽帳金融卡。repo 已公開，網站由 `deploy.yml` 部署到 <https://joy40217.github.io/khah-ho-khang/>。
+- 階段 3（真實資料與公開）：進行中。已整理永豐保倍卡、三井 OUTLET 聯名卡、DAWHO 簽帳金融卡、DAWHO 信用卡、幣倍卡、星展傳說對決聯名卡、中信中油聯名卡，以及中信 LINE Pay 信用卡（主要優惠和餐廳、購物、美妝、居家商家，其餘商家分批補上）、中信 LINE Pay 簽帳金融卡。repo 已公開，網站由 `deploy.yml` 部署到 <https://joy40217.github.io/khah-ho-khang/>。
 - 階段 4（試跑一季後檢討）：尚未開始。
 
 ## 指令
@@ -66,17 +66,18 @@ py -3.13 -m venv .venv          # 只需做一次
 | `bank`、`cards`、`tiers` | 銀行、適用卡片 id、適用卡別（`null`＝不分卡別）。卡別名稱要和 `cards.json` 的 `tiers` 相同，不加國際組織，網頁會自動加上 |
 | `group` | 組名，不分組填 `null`。見下方「分組」 |
 | `title`、`source_url` | 自己改寫的標題、官網連結（銀行限制連結時填 `null`，或主辦方自己的活動網頁，見「連結限制」） |
-| `official_name` | 官網上的活動名稱，讓訪客能到官網搜尋。照官網文字連續抄短名稱（最多 40 字），不放整句說明；沒有明確名稱就填 `null` |
+| `official_name` | 官網上的活動名稱，讓訪客能到官網搜尋。照官網文字連續抄短名稱（最多 60 字），不放整句說明；一筆合併多個活動時，把各活動的名稱都寫上；沒有明確名稱就填 `null` |
 | `kind` | 優惠類型：`reward` 消費回饋（含折扣、分期、滿額禮）／`perk` 卡片禮遇（持卡可用的服務或優惠價，例如停車、住宿）／`limited` 限量活動（限量贈品、抽獎）／`account` 帳戶活動（有銀行帳戶就能參加，不必持有卡片） |
 | `audience` | `existing` 既有卡友／`new` 新戶或新卡（實際條件寫在 `requirements`）／`payroll` 薪轉戶 |
 | `reward_unit` | 回饋單位，例如現金、LINE POINTS、哩程 |
-| `components[]` | 回饋組成。每段有 `label`、`rate`、`cap_type`（`amount`／`none`／`unknown`）、`cap`、`cap_period`（`month`／`quarter`／`statement`／`campaign`）、`needs_registration`。回饋率依商家而定時，`rate` 填 `null`，另外加 `rate_text` 寫範圍（例如「1%–20%」，平常不用寫），並在 `reward_text` 寫合計範圍；`merchants` 每家寫合計回饋率，由高到低排 |
+| `components[]` | 回饋組成。每段有 `label`、`rate`、`cap_type`（`amount`／`none`／`unknown`）、`cap`、`cap_period`（`transaction` 單筆／`month`／`quarter`／`statement`／`campaign`）、`needs_registration`。回饋率依商家而定時，`rate` 填 `null`，另外加 `rate_text` 寫範圍（例如「1%–20%」，平常不用寫），並在 `reward_text` 寫合計範圍；`merchants` 每家寫合計回饋率，由高到低排 |
 | `reward_text` | 無法換成百分比的回饋，例如「NT$15＝1 哩」。有填時不參與回饋率排序 |
 | `is_max_rate` | 是「最高」還是「一律」 |
 | `channels`、`merchants` | 通路（只能用 `channels.json` 的詞）、指定商店（空陣列＝不限） |
 | `regions`、`payment_methods` | 地區、付款方式限制（空陣列＝不限） |
 | `requirements` | 達成條件，例如自動扣繳、電子帳單 |
 | `reward_usage` | 拿到回饋後怎麼用，例如點數折抵比例、折抵方式、使用期限。這些不是達成條件，不寫在 `requirements`；沒有就填空陣列 |
+| `notes` | 注意事項，沒有就不用寫這個欄位。放兩種內容：官網沒寫清楚或前後不一致的地方（例如「上限是每筆還是每月，官網沒寫」），以及寫在銀行共通規則、不在該活動說明裡的規定。後者開頭寫明出處，例如「中信回饋計劃：分期付款不適用」，不混進 `requirements` 或 `exclusions` |
 | `min_spend`、`quota`、`exclusions`、`stacking` | 最低消費、回饋名額、排除項目、可否疊加。`stacking` 提到另一則已收錄的優惠時，用 `{優惠 id}` 指名，網頁會換成可以點開的標題；只能指同一家銀行、有共同適用卡片的優惠 |
 | `start_date`、`end_date` | 活動期間，只寫日期。沒寫就填 `null` |
 | `registration` | `null`＝免登錄。否則含 `frequency`（`once`／`month`／`quarter`，沒寫填 `null`）、`windows[]`（`opens_at`、`closes_at`）、`quota`、`method`、`url` |
@@ -124,7 +125,7 @@ py -3.13 -m venv .venv          # 只需做一次
 
 「沒興趣」只把需要登錄的優惠從「待處理」移到最下方的收合區，跟著整個活動有效，不影響「依通路」的回饋率和排序。
 
-**分組**：回饋、期間、登錄方式都相同，但官網上每家店是各自的活動、要各自登錄時，每家店一筆，`group` 填同一個組名（例如「VISA 卡指定商店 5%」）。畫面收成一張卡，商店合併列出，共同條件只顯示一次，每家店各自勾選，也能整組選「皆不符資格」或「皆沒興趣」。同組可以不同的只有標題、商店、通路、地區、付款方式、條件、回饋用法和排除項目，其他欄位不同就不能同組，測試會檢查。
+**分組**：回饋、期間、登錄方式都相同，但官網上每家店是各自的活動、要各自登錄時，每家店一筆，`group` 填同一個組名（例如「VISA 卡指定商店 5%」）。畫面收成一張卡，商店合併列出，共同條件只顯示一次，每家店各自勾選，也能整組選「皆不符資格」或「皆沒興趣」。同組可以不同的只有標題、商店、通路、地區、付款方式、條件、回饋用法、排除項目和注意事項，其他欄位不同就不能同組，測試會檢查。
 
 內容完全相同的優惠共用一筆，用 `cards` 列出適用卡片；贈品、門檻或期間有任何不同就各自獨立。同一家銀行各卡共用的機場停車和旅遊保險也要收錄，類型填 `perk`；新增卡片時，依卡片等級加進對應的那一筆。
 
