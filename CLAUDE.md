@@ -159,7 +159,7 @@ py -3.13 -m venv .venv          # 只需做一次
 
 - 條款限制連結的銀行，網頁不放任何指向該銀行的連結（官網公告、登錄頁都是），改為註明該平台的原則，請使用者自行到官網查詢。
 - 銀行的 `link_note` 有值時，網頁顯示這段說明，不顯示連結。該銀行的 `source_url`、`registration.url` 填 `null`，`review_urls` 留空，網址只留在 issue。測試會檢查。
-- 例外：活動由其他單位主辦，且對方的條款沒有限制連結時，`source_url` 可以放主辦方的活動網頁（目前有 LINE Pay 和 ShopBack，2027-01-01 查看條款）。可用的網站列在 `app.js` 的 `EVENT_SITES` 和 `test_schema.py` 的 `EVENT_HOSTS`，要一起改。補連結不算內容變更，不改 `updated_at`。
+- 例外：活動由其他單位主辦，且對方的條款沒有限制連結時，`source_url` 可以放主辦方的活動網頁（目前有 LINE Pay、ShopBack 和全國加油站，2027-01-01 至 01-02 查看條款）。可用的網站列在 `app.js` 的 `EVENT_SITES` 和 `test_schema.py` 的 `EVENT_HOSTS`，要一起改。補連結不算內容變更，不改 `updated_at`。
 - 收錄新銀行前先看網站條款。這是對條款的理解，不是法律意見。
 
 ### 定期查核

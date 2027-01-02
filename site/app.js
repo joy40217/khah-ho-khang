@@ -198,7 +198,7 @@ function daysText(s) {
 
 const bankName = (id) => db.banks.find((b) => b.id === id)?.name ?? id;
 // 銀行限制連結時，只有這些主辦方自己的活動網頁可以放連結。增加前先看對方的網站條款，測試裡的 EVENT_HOSTS 也要一起改。
-const EVENT_SITES = { 'web-tw-pay.line.me': 'LINE Pay 活動網頁', 'www.shopback.com.tw': 'ShopBack 專區' };
+const EVENT_SITES = { 'web-tw-pay.line.me': 'LINE Pay 活動網頁', 'www.shopback.com.tw': 'ShopBack 專區', 'www.npcgas.com.tw': '全國加油站活動網頁' };
 const linkNote = (id) => db.banks.find((b) => b.id === id)?.link_note ?? null;
 const cardName = (card) => `${bankName(card.bank)} ${card.name}`;
 // 同一則優惠的卡片都屬於同一家銀行，銀行名稱只寫一次。
