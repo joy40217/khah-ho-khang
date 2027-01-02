@@ -1156,6 +1156,11 @@ async function start() {
       `最後更新 ${twDate(Date.parse(info.updated_at)).replaceAll('-', '/')}・收錄 ${db.cards.length} 張卡`;
     render();
     searchInput.addEventListener('input', render);
+    document.getElementById('search-clear').addEventListener('click', () => {
+      searchInput.value = '';
+      render();
+      searchInput.focus();
+    });
   } catch (error) {
     console.error(error);
     app.replaceChildren(h('p', { class: 'empty' }, '讀不到優惠資料，請稍後重新整理。'));

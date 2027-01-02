@@ -361,7 +361,7 @@ details summary { min-height: 32px; padding: 4px 0; color: var(--muted); font-si
 .search input {
   width: 100%;
   min-height: 48px;
-  padding: 0 14px;
+  padding: 0 48px 0 14px;
   border: 0;
   border-radius: 10px;
   background: var(--surface);
@@ -370,6 +370,25 @@ details summary { min-height: 32px; padding: 4px 0; color: var(--muted); font-si
 }
 .search input::placeholder { color: var(--muted); opacity: 1; }
 .search p:empty { display: none; }
+/* 瀏覽器內建的清除鈕在手機上不一定會出現，改用自己的；有輸入文字才顯示。 */
+.search input::-webkit-search-cancel-button { display: none; }
+.search-box { position: relative; }
+.search-box button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.search-box button:hover { color: var(--text); }
+.search-box button:focus-visible { outline-color: var(--accent); outline-offset: -4px; }
+.search-box input:placeholder-shown + button { display: none; }
 .empty .buttons { justify-content: center; margin-top: 12px; }
 .base-list { list-style: none; background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); font-size: 14px; }
 .base-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 16px; }
