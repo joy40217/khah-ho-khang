@@ -70,7 +70,8 @@
 
 * { box-sizing: border-box; }
 /* 留出固定在上方的切換列，跳過去的內容才不會被蓋住。 */
-html { scroll-padding-top: 56px; }
+/* 一直保留捲軸，內容長短不同時版面才不會左右移動。 */
+html { overflow-y: scroll; scroll-padding-top: 56px; }
 
 body {
   margin: 0;
@@ -171,6 +172,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .group > h2 { font-size: 17px; }
 .lead { font-size: 15px; }
 .empty {
+  overflow-wrap: anywhere;
   border: 1px dashed var(--line-strong);
   border-radius: 12px;
   padding: 20px;
