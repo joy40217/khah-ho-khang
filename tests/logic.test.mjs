@@ -493,3 +493,51 @@ test('條件裡的優惠碼可以拆出來，每月更換的用台灣時間的�
   assert.equal(L.needsCode({ requirements: ['限訂房', '輸入 `ABC27`'] }), true);
   assert.equal(L.needsCode({ requirements: ['限訂房'] }), false);
 });
+
+test('已額滿：等下次開放，開放後自動回到可登錄並排最前面', () => {
+  const windows = ['2026-10-02', '2026-11-02', '2026-12-02'].map((d) => ({ opens_at: `${d}T12:00:00+08:00`, closes_at: null }));
+  const p = promo({ registration: { frequency: 'quarter', quota: '每月 8,000 名', windows }, components: [part(1), part(4, true)] });
+  const marked = at('2026-10-02T12:30:00');
+  const full = { [L.fullKey(p, marked)]: true };
+  const state = (registered, s) => L.registrationState(p, registered, at(s));
+  assert.equal(state({}, '2026-10-02T12:30:00').state, 'open');
+  assert.equal(state(full, '2026-10-02T12:30:00').state, 'full');
+  assert.equal(state(full, '2026-11-02T11:59:00').window.opens_at, windows[1].opens_at);
+  assert.deepEqual([state(full, '2026-11-02T12:00:00').state, state(full, '2026-11-02T12:00:00').reopened], ['open', true]);
+  assert.equal(state({}, '2026-11-02T12:00:00').reopened, false);
+  assert.equal(state({ ...full, [L.registrationKey(p, marked)]: true }, '2026-10-03T00:00:00').state, 'done');
+  assert.equal(state({ ...full, [L.skipKey(p)]: true }, '2026-10-03T00:00:00').state, 'skipped');
+
+  const groups = (registered, s) => {
+    const g = L.pendingGroups([promo({ id: 'other', end_date: '2026-12-01', registration: { frequency: 'once', windows: [] } }), p], [card], mine, registered, at(s));
+    return Object.fromEntries(['open', 'waiting', 'full', 'ignored'].map((key) => [key, g[key].map((i) => i.promo.id)]));
+  };
+  assert.deepEqual(groups(full, '2026-10-03T00:00:00'), { open: ['other'], waiting: ['x'], full: [], ignored: [] });
+  assert.deepEqual(groups(full, '2026-11-02T12:00:00').open, ['x', 'other']);
+  assert.deepEqual(groups({ ...full, [L.ignoreKey(p)]: true }, '2026-10-03T00:00:00').ignored, ['x']);
+
+  // 後面沒有已公布的開放時間。
+  const last = { [L.fullKey(p, at('2026-12-05T09:00:00'))]: true };
+  assert.equal(state(last, '2026-12-05T09:00:00').window, null);
+  assert.deepEqual(groups(last, '2026-12-05T09:00:00').full, ['x']);
+
+  const rate = (registered) => L.channelView([p], [card], '網購', registered, at('2026-10-03T00:00:00')).ranked[0].rate;
+  assert.deepEqual([rate({}), rate(full)], [5, 1]);
+});
+
+test('已額滿：沒寫登錄時間的每月失效，只寫截止日的換期失效，沒寫名額的不能標', () => {
+  const monthly = promo({ registration: { frequency: 'month', quota: '5,000 名', windows: [] } });
+  const full = { [L.fullKey(monthly, at('2026-11-05T09:00:00'))]: true };
+  assert.equal(L.registrationState(monthly, full, at('2026-11-30T23:00:00')).state, 'full');
+  assert.equal(L.registrationState(monthly, full, at('2026-12-01T00:00:00')).state, 'open');
+
+  const closing = promo({ registration: { frequency: 'once', quota: '5,000 名', windows: ['2026-10-31', '2026-12-31'].map((closes_at) => ({ opens_at: null, closes_at })) } });
+  const october = { [L.fullKey(closing, at('2026-10-05T09:00:00'))]: true };
+  assert.equal(L.registrationState(closing, october, at('2026-10-31T23:00:00')).state, 'full');
+  assert.equal(L.registrationState(closing, october, at('2026-11-01T00:00:00')).state, 'open');
+
+  assert.equal(L.canBeFull(monthly, 'open'), true);
+  assert.equal(L.canBeFull(monthly, 'waiting'), false);
+  assert.equal(L.canBeFull(promo({ registration: { frequency: 'once', quota: null, windows: [] } }), 'open'), false);
+  assert.equal(L.canBeFull(promo(), 'none'), false);
+});
