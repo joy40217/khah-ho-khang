@@ -8107,6 +8107,1356 @@
     "updated_at": "2027-01-02T03:20:00+08:00"
   },
   {
+    "id": "ctbc-2027-linepay-hotels-overseas",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Hotels.com 國外飯店 18%",
+    "official_name": "Hotels.com 享最高 LINE POINTS 18%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "Hotels.com 加碼",
+        "rate": 17,
+        "cap_type": "amount",
+        "cap": 1800,
+        "cap_period": "transaction",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Hotels.com"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "從中信「LINE Pay 卡旅遊住宿優惠」頁的連結進入 Hotels.com 專屬網頁，線上刷這張卡付款",
+      "輸入優惠碼 `CTBCLP18`",
+      "每筆訂 1 到 28 晚",
+      "2027/12/31 前預訂，2028/6/30 前入住"
+    ],
+    "reward_usage": [
+      "回饋以線上付的新臺幣總價計算，包含房價、線上付的稅金和服務費",
+      "用新臺幣付款，但會收國外交易手續費；取消訂房時手續費不退",
+      "加碼點數在實際入住後 90 個營業日內發放"
+    ],
+    "notes": [
+      "上限 1,800 點是只算加碼，還是連基本 1% 一起算，官網沒寫清楚",
+      "中信回饋計劃：商家回饋率已經包含一般消費的 1%",
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": "每月前 350 筆預訂",
+    "exclusions": [
+      "到飯店才付款的訂房",
+      "加人費、取消費、停車費，以及入住時才付的稅金"
+    ],
+    "stacking": "可以搭配 Hotels.com 的折扣價，不能和其他優惠併用；不能累積 Hotels.com Rewards",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "18% LINE POINTS回饋(單一交易最高可獲1,800 LINE POINTS回饋)",
+      "quota": "優惠代碼只限所有顧客合計每月的首 350次預訂使用",
+      "end_date": "預訂期間由2027年1月1日至2027年12月31日"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-hotels-taiwan",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Hotels.com 國內飯店 10%",
+    "official_name": "Hotels.com 享最高 LINE POINTS 18%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "Hotels.com 加碼",
+        "rate": 9,
+        "cap_type": "amount",
+        "cap": 1000,
+        "cap_period": "transaction",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Hotels.com"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "從中信「LINE Pay 卡旅遊住宿優惠」頁的連結進入 Hotels.com 專屬網頁，線上刷這張卡付款",
+      "輸入優惠碼 `CTBCLP10T`",
+      "每筆訂 1 到 28 晚",
+      "2027/12/31 前預訂，2028/6/30 前入住"
+    ],
+    "reward_usage": [
+      "回饋以線上付的新臺幣總價計算，包含房價、線上付的稅金和服務費",
+      "用新臺幣付款，但會收國外交易手續費；取消訂房時手續費不退",
+      "加碼點數在實際入住後 90 個營業日內發放"
+    ],
+    "notes": [
+      "上限 1,000 點是只算加碼，還是連基本 1% 一起算，官網沒寫清楚",
+      "中信回饋計劃：商家回饋率已經包含一般消費的 1%",
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": "每月前 150 筆預訂",
+    "exclusions": [
+      "到飯店才付款的訂房",
+      "加人費、取消費、停車費，以及入住時才付的稅金"
+    ],
+    "stacking": "可以搭配 Hotels.com 的折扣價，不能和其他優惠併用；可以累積 Hotels.com Rewards",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "10% LINE POINTS回饋(單一交易最高可獲1,000 LINE POINTS回饋)",
+      "quota": "優惠代碼只限所有顧客合計每月的首 150次預訂使用",
+      "end_date": "預訂期間由2027年1月1日至2027年12月31日"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-hotels-nocode",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Hotels.com 不用優惠碼 6%",
+    "official_name": "Hotels.com 享最高 LINE POINTS 18%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "Hotels.com 加碼",
+        "rate": 5,
+        "cap_type": "unknown",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Hotels.com"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "從中信「LINE Pay 卡旅遊住宿優惠」頁的連結進入 Hotels.com 專屬網頁，線上刷這張卡付款",
+      "2027/12/31 前預訂，2028/6/30 前入住"
+    ],
+    "reward_usage": [
+      "回饋以線上付的新臺幣總價計算，包含房價、線上付的稅金和服務費",
+      "用新臺幣付款，但會收國外交易手續費；取消訂房時手續費不退",
+      "加碼點數在實際入住後 90 個營業日內發放"
+    ],
+    "notes": [
+      "中信回饋計劃：商家回饋率已經包含一般消費的 1%",
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "到飯店才付款的訂房",
+      "加人費、取消費、停車費，以及入住時才付的稅金"
+    ],
+    "stacking": "可以搭配 Hotels.com 的折扣價，不能和其他優惠併用；可以累積 Hotels.com Rewards",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "可線上付款，於實際完成入住後可獲得6% LINE POINTS回饋",
+      "end_date": "預訂期間由2027年1月1日至2027年12月31日"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-trip-flight",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Trip.com 國際機票 5%",
+    "official_name": "Trip.com 機票享 LINE POINTS 5%、消費最高享10%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "Trip.com 加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 900,
+        "cap_period": "transaction",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Trip.com"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "從中信「LINE Pay 卡旅遊住宿優惠」頁的連結進入 Trip.com，登入會員並刷這張卡；地區選台灣、幣別選新臺幣",
+      "輸入優惠碼 `LINEPAYCARD27F`",
+      "2027/12/31 前預訂，2028/6/30 前出發"
+    ],
+    "reward_usage": [
+      "只算成人票價",
+      "每個帳號每月限用 1 次",
+      "會收國外交易手續費"
+    ],
+    "notes": [
+      "上限 900 點是只算加碼，還是連基本 1% 一起算，官網沒寫清楚",
+      "中信回饋計劃：商家回饋率已經包含一般消費的 1%",
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：分期付款不適用",
+      "中信回饋計劃：加碼點數在商店請款後 90 個營業日發放"
+    ],
+    "min_spend": null,
+    "quota": "每月 600 名",
+    "exclusions": [
+      "中國境內航班",
+      "稅金和附加費",
+      "機加酒、門票加飯店等套票"
+    ],
+    "stacking": "不能和其他折扣、優惠或 Trip Coins 併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "5% LINE POINTS，900點",
+      "quota": "600名",
+      "end_date": "「機票優惠」預訂日期：2027/1/1至2027/12/31"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-trip-discount",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Trip.com 訂房、租車、機場接送折扣",
+    "official_name": "Trip.com 機票享 LINE POINTS 5%、消費最高享10%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "最高折 10%",
+    "is_max_rate": true,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Trip.com"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "從中信「LINE Pay 卡旅遊住宿優惠」頁的連結進入 Trip.com，登入會員並刷這張卡；地區選台灣、幣別選新臺幣",
+      "依預訂項目輸入優惠碼：訂房 `LINEPAYCARD27H` 或 `CTBC27H`、租車 `CTBC27C`、機場接送 `CTBC27A`",
+      "2027/12/31 前預訂，訂房要在 2028/6/30 前入住"
+    ],
+    "reward_usage": [
+      "訂房：用 LINEPAYCARD27H 折 7%，最高折 NT$800",
+      "訂房：用 CTBC27H，滿 NT$10,000 折 6%，未滿折 5%，無上限",
+      "租車：折 10%，最高折 NT$800",
+      "機場接送：折 8%，無上限",
+      "訂房只折房價",
+      "每組優惠碼每個帳號每月限用 1 次",
+      "會收國外交易手續費；取消訂房時手續費不退"
+    ],
+    "notes": [
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "稅金和附加費",
+      "機加酒、門票加飯店等套票",
+      "部分飯店房型"
+    ],
+    "stacking": "不能和其他折扣、優惠或 Trip Coins 併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "租車 10%折扣 CTBC27C NT800元",
+      "reward_usage": "6%折扣(滿NT10,000元適用)、5%折扣 CTBC27H 無上限",
+      "end_date": "「訂房優惠」預訂日期：2027/1/1至2027/12/31"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-klook-holiday",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay"
+    ],
+    "tiers": [
+      "商務御璽卡",
+      "御璽卡"
+    ],
+    "group": null,
+    "title": "VISA 卡 Klook 連假訂台日港澳飯店 10%，再送 9 折券",
+    "official_name": "Klook Visa卡連假專屬優惠",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "Klook 連假加碼",
+        "rate": 9,
+        "cap_type": "amount",
+        "cap": 500,
+        "cap_period": "transaction",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Klook"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "從中信「LINE Pay 卡旅遊住宿優惠」頁的連結進入 Klook，從 LINE 旅遊、ShopBack 等其他網站進入不算",
+      "訂台灣、日本、港澳的飯店，在當檔期內購買並入住",
+      "線上輸入卡號，或用 LINE Pay 綁定這張卡付款",
+      "農曆連假（1/1–2/10）：輸入優惠碼 `CTBCLP27CH1`",
+      "228 連假（1/20–3/1）：輸入優惠碼 `CTBCLP27CH2`",
+      "清明連假（3/10–4/6）：輸入優惠碼 `CTBCLP27CH3`",
+      "勞動連假（3/20–5/2）：輸入優惠碼 `CTBCLP27CH4`",
+      "暑假（6/10–8/31）：輸入優惠碼 `CTBCLP27CH5`",
+      "國慶連假（9/10–10/11）：輸入優惠碼 `CTBCLP27CH6`",
+      "光復連假（9/20–10/25）：輸入優惠碼 `CTBCLP27CH7`",
+      "聖誕連假（11/20–12/31）：輸入優惠碼 `CTBCLP27CH8`"
+    ],
+    "reward_usage": [
+      "用優惠碼訂房後，自動送 Klook 台灣、日本、港澳商品 9 折券到帳戶，單筆最高折 NT$500",
+      "9 折券不適用美食品嚐類、JR、日本環球影城、東京迪士尼、機票，以及標示獨家或優惠的商品",
+      "每組優惠碼每個帳號限用 1 次",
+      "回饋以實際刷卡金額計算，折價券和點數折抵的部分不算",
+      "加碼點數在出發、入住或使用後 150 天內發放"
+    ],
+    "notes": [
+      "上限 500 點是只算加碼，還是連基本 1% 一起算，官網沒寫清楚",
+      "中信回饋計劃：商家回饋率已經包含一般消費的 1%",
+      "官網寫 LINE Pay Visa 信用卡持卡人，沒有提到簽帳金融卡，所以只列信用卡",
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": "每檔 375 組",
+    "exclusions": [
+      "延後付款（Pay Later）的訂單"
+    ],
+    "stacking": "不能和 {ctbc-2027-linepay-klook-sitewide}、{ctbc-2027-linepay-klook-overseas}或其他優惠併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "台日港澳飯店10% LINE POINTS回饋，500 LINE POINTS",
+      "reward_usage": "台日港澳全站商品9折優惠，單筆訂單最高折抵NT500元",
+      "tiers": "中國信託LINE Pay Visa信用卡持卡人",
+      "quota": "優惠組數 375組"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-klook-sitewide",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Klook 全站 4%",
+    "official_name": "Klook 全站、海外商品最高享 LINE POINTS 10%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "Klook 加碼",
+        "rate": 3,
+        "cap_type": "amount",
+        "cap": 80,
+        "cap_period": "transaction",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Klook"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "從中信「LINE Pay 卡旅遊住宿優惠」頁的連結進入 Klook，從 LINE 旅遊、ShopBack 等其他網站進入不算",
+      "結帳時輸入優惠碼，1 月是 `CTBCLP27401`；每月更換，其他月份請到中信優惠頁查看",
+      "線上輸入卡號，或用 LINE Pay 綁定這張卡付款",
+      "2027/12/31 前購買，2028/3/31 前使用、出發或入住"
+    ],
+    "reward_usage": [
+      "優惠碼每個帳號每月限用 1 次",
+      "回饋以實際刷卡金額計算，折價券和點數折抵的部分不算",
+      "加碼點數在出發、入住或使用後 150 天內發放"
+    ],
+    "notes": [
+      "上限 80 點是只算加碼，還是連基本 1% 一起算，官網沒寫清楚",
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": "全年 2,400 組",
+    "exclusions": [
+      "美食品嚐類商品",
+      "延後付款（Pay Later）的訂單",
+      "JR、日本環球影城、東京迪士尼、機票",
+      "Klook 標示獨家或優惠的商品"
+    ],
+    "stacking": "不能和其他優惠併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "回饋%(含一般消費1%) 4%，每筆上限點數 80",
+      "quota": "全年限2,400組",
+      "requirements": "CTBCLP27401(每月更新代碼)",
+      "end_date": "須於2027/12/31前購買，並於2028/3/31前完成商品使用"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-klook-overseas",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Klook 海外商品 10%",
+    "official_name": "Klook 全站、海外商品最高享 LINE POINTS 10%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "Klook 加碼",
+        "rate": 9,
+        "cap_type": "amount",
+        "cap": 1000,
+        "cap_period": "transaction",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "Klook"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "從中信「LINE Pay 卡旅遊住宿優惠」頁的連結進入 Klook，從 LINE 旅遊、ShopBack 等其他網站進入不算",
+      "結帳時輸入優惠碼，1 月是 `CTBCLP271001`；每月更換，其他月份請到中信優惠頁查看",
+      "線上輸入卡號，或用 LINE Pay 綁定這張卡付款",
+      "2027/12/31 前購買，2028/3/31 前使用、出發或入住"
+    ],
+    "reward_usage": [
+      "優惠碼每個帳號每月限用 1 次",
+      "回饋以實際刷卡金額計算，折價券和點數折抵的部分不算",
+      "加碼點數在出發、入住或使用後 150 天內發放"
+    ],
+    "notes": [
+      "上限 1,000 點是只算加碼，還是連基本 1% 一起算，官網沒寫清楚",
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": "全年 1,800 組",
+    "exclusions": [
+      "美食品嚐類商品",
+      "延後付款（Pay Later）的訂單",
+      "JR、日本環球影城、東京迪士尼、機票",
+      "Klook 標示獨家或優惠的商品"
+    ],
+    "stacking": "不能和其他優惠併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "回饋%(含一般消費1%) 10%，每筆上限點數 1,000",
+      "quota": "全年限1,800組",
+      "requirements": "CTBCLP271001(每月更新代碼)",
+      "end_date": "須於2027/12/31前購買，並於2028/3/31前完成商品使用"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-eztravel-package",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "易遊網每月 5–10 日機加酒滿 NT$25,000 折 NT$1,200",
+    "official_name": "易遊網 享機加酒最高現折NT1,200元",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "折 NT$1,200",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "易遊網（官網、APP）"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡"
+    ],
+    "requirements": [
+      "限每月 5–10 日",
+      "在易遊網官網或 APP 輸入卡號刷卡，訂購機加酒商品",
+      "輸入優惠碼 `27fwhmb`",
+      "2028/3/31 前出發"
+    ],
+    "reward_usage": [
+      "每位持卡人每月限用 1 次"
+    ],
+    "notes": [
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明"
+    ],
+    "min_spend": 25000,
+    "min_spend_type": "single",
+    "quota": "每月 50 組",
+    "exclusions": [
+      "易遊網門市刷卡、傳真刷卡單",
+      "LINE Pay、Apple Pay 等行動支付",
+      "分期付款"
+    ],
+    "stacking": "不能和其他優惠併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "機加酒滿NT25,000元，最高現折NT1,200元(每月限50組)",
+      "requirements": "限2028/3/31前出發完畢"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-eztravel-points",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "易遊網每月 5–10 日國內旅遊、訂房、高鐵聯票 3%",
+    "official_name": "易遊網 享機加酒最高現折NT1,200元",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "易遊網加碼",
+        "rate": 2,
+        "cap_type": "unknown",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "易遊網（官網、APP）"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡"
+    ],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "限每月 5–10 日",
+      "在易遊網官網或 APP 輸入卡號刷卡，訂購國內旅遊、全球訂房或高鐵聯票",
+      "2027 年內購買，並在 2027 年內出發或入住"
+    ],
+    "reward_usage": [
+      "回饋以實際刷卡金額計算，eMoney 點數折抵的部分不算",
+      "加碼點數在出發或入住後 90 個營業日內發放"
+    ],
+    "notes": [
+      "每月 5–10 日的限制寫在注意事項，優惠內容的摘要沒有寫",
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "易遊網門市刷卡、傳真刷卡單",
+      "LINE Pay、Apple Pay 等行動支付",
+      "分期付款、延後付款"
+    ],
+    "stacking": "不能和其他優惠併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "LINE POINTS 3%回饋(含國內外一般消費1%回饋)",
+      "requirements": "每月5-10日易遊網會員日",
+      "end_date": "於2027/1/1至2027/12/31期間內出發/入住"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027h1-linepay-goyokikiya-discount",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "日本代購 GOYOKIKIYA COMPASS 滿 NT$6,000 折 6%",
+    "official_name": "GOYOKIKIYA COMPASS 享日本代購滿額6%OFF + LINE POINTS 6%加碼",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "折 6%",
+    "is_max_rate": false,
+    "channels": [
+      "網購"
+    ],
+    "merchants": [
+      "GOYOKIKIYA COMPASS（日本代購）"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "網頁上方的幣別選「TWD」，用新臺幣結帳",
+      "滿額只算商品金額，不含國際運費",
+      "結帳時輸入優惠碼，1 月是 `TLPCTBCAXQ`；每月更換，其他月份請到中信優惠頁或中信的 LINE 通知查看"
+    ],
+    "reward_usage": [
+      "折扣無上限，只折商品金額",
+      "優惠碼每次消費限用 1 次",
+      "優惠碼的使用期限以日本時間計算"
+    ],
+    "min_spend": 6000,
+    "min_spend_type": "single",
+    "quota": null,
+    "exclusions": [
+      "國際運費",
+      "酒類、醫藥品、折扣商品和部分規定商品"
+    ],
+    "stacking": "可以和 {ctbc-2027h1-linepay-goyokikiya-points}一起拿；不能和其他優惠碼併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "reward_text": "購物車金額滿NT 6,000元，享最高6%OFF(折扣無上限)",
+      "cards": "限須持中國信託LINE Pay信用卡",
+      "requirements": "每月皆會更換優惠代碼"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027h1-linepay-goyokikiya-points",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "日本代購 GOYOKIKIYA COMPASS 滿 NT$6,000 享 7%",
+    "official_name": "GOYOKIKIYA COMPASS 享日本代購滿額6%OFF + LINE POINTS 6%加碼",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "GOYOKIKIYA 加碼",
+        "rate": 6,
+        "cap_type": "amount",
+        "cap": 2000,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購"
+    ],
+    "merchants": [
+      "GOYOKIKIYA COMPASS（日本代購）"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "網頁上方的幣別選「TWD」，用新臺幣結帳",
+      "滿額以折扣後的金額計算"
+    ],
+    "reward_usage": [
+      "回饋以帳單上的新臺幣金額計算，不含國外交易手續費",
+      "加碼點數在商店請款後 90 個營業日內發放"
+    ],
+    "notes": [
+      "「滿額以折扣後計算」寫在 GOYOKIKIYA 網頁，中信只寫單筆結帳金額",
+      "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
+    ],
+    "min_spend": 6000,
+    "min_spend_type": "single",
+    "quota": null,
+    "exclusions": [
+      "分期付款"
+    ],
+    "stacking": "可以和 {ctbc-2027h1-linepay-goyokikiya-discount}一起拿",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "含國內外一般消費1%，加碼6%每人每月上限2,000點",
+      "min_spend": "單筆結帳金額滿NT 6,000元(含)以上",
+      "cards": "限須持中國信託LINE Pay信用卡"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-kkday-points",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "KKday 團體、迷你團、一日遊、多日遊 15%",
+    "official_name": "kkday 最高享 LINE POINTS 15%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "KKday 加碼",
+        "rate": 14,
+        "cap_type": "amount",
+        "cap": 1000,
+        "cap_period": "transaction",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "KKday"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡"
+    ],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "從中信「LINE Pay 卡旅遊住宿優惠」頁的連結進入 KKday 專屬網頁",
+      "結帳時輸入優惠碼 `CTBCLP1527{MM}`；最後兩碼是月份，這裡會自動換成當月的",
+      "2027/12/31 前訂購，2028/3/31 前出發"
+    ],
+    "reward_usage": [
+      "每位會員每月限用 1 次",
+      "同商品、同出發日算一筆訂單；不同商品或不同日期分開算",
+      "回饋以實際刷卡金額計算，折價券和點數折抵的部分不算",
+      "加碼點數在出發、入住或使用後 150 天內發放"
+    ],
+    "notes": [
+      "部分商品不適用，以結帳時能不能輸入優惠碼為準",
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": "每月 80 組",
+    "exclusions": [
+      "當地政府規定的稅金和服務費",
+      "LINE Pay、Apple Pay、街口支付等第三方支付"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "含國內外一般消費回饋1%，加碼14%每筆回饋上限1,000點",
+      "cards": "持中國信託LINE Pay卡(含LINE Pay簽帳金融卡)",
+      "quota": "每月限量80組，每位會員每月限使用1次",
+      "requirements": "CTBCLP152701(2027/1適用)"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027-kkday-global",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-cpc",
+      "ctbc-line-pay"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "KKday 全球商品折 4%",
+    "official_name": "kkday 最高享 LINE POINTS 15%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "折 4%",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "KKday"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡"
+    ],
+    "requirements": [
+      "限 KKday 台灣會員，刷台灣發行的中國信託信用卡",
+      "結帳時輸入優惠碼 `CTBC27`",
+      "2027/12/31 前訂購，2028/6/30 前出發"
+    ],
+    "reward_usage": [
+      "折抵無上限",
+      "每位會員限用 3 次",
+      "同商品、同出發日算一筆訂單；不同商品或不同日期分開算"
+    ],
+    "notes": [
+      "中信 LINE Pay 卡頁面的前段寫包含 LINE Pay 簽帳金融卡，但這項優惠的說明寫限中國信託信用卡，所以只列信用卡"
+    ],
+    "min_spend": null,
+    "quota": "限量，用完為止",
+    "exclusions": [
+      "Xpark、香港迪士尼、東京迪士尼、環球影城、JR PASS",
+      "國內餐券和票券、機票，以及部分票券商品",
+      "當地政府規定的稅金和服務費",
+      "LINE Pay、Apple Pay、街口支付等第三方支付"
+    ],
+    "stacking": "不能和其他優惠併用",
+    "start_date": "2026-12-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "KKday 全球商品折抵 4%，折抵金額無上限",
+      "cards": "本活動僅限台灣發行之中國信託信用卡持卡人",
+      "end_date": "訂購期限：2026/12/01 至 2027/12/31"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027h1-kkday-threshold",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-cpc",
+      "ctbc-line-pay"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "KKday 滿 NT$4,000 起，最高折 NT$1,100",
+    "official_name": "kkday 最高享 LINE POINTS 15%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "最高折 NT$1,100",
+    "is_max_rate": true,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "KKday"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡"
+    ],
+    "requirements": [
+      "限 KKday 台灣會員，刷台灣發行的中國信託信用卡",
+      "依金額輸入優惠碼：滿 NT$4,000 用 `CTBC271`、滿 NT$8,000 用 `CTBC272`、滿 NT$12,000 用 `CTBC273`",
+      "2027/6/30 前訂購，2027/12/30 前出發"
+    ],
+    "reward_usage": [
+      "滿 NT$4,000 折 NT$400，每位會員限用 8 次",
+      "滿 NT$8,000 折 NT$800，每位會員限用 3 次",
+      "滿 NT$12,000 折 NT$1,100，每位會員限用 3 次",
+      "同商品、同出發日算一筆訂單；不同商品或不同日期分開算"
+    ],
+    "notes": [
+      "中信 LINE Pay 卡頁面的前段寫包含 LINE Pay 簽帳金融卡，但這項優惠的說明寫限中國信託信用卡，所以只列信用卡"
+    ],
+    "min_spend": 4000,
+    "min_spend_type": "single",
+    "min_spend_from": true,
+    "quota": "限量，用完為止",
+    "exclusions": [
+      "Xpark、香港迪士尼、東京迪士尼、環球影城、JR PASS",
+      "國內餐券和票券、機票，以及部分票券商品",
+      "當地政府規定的稅金和服務費",
+      "LINE Pay、Apple Pay、街口支付等第三方支付"
+    ],
+    "stacking": "不能和其他優惠併用",
+    "start_date": "2026-12-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "reward_text": "單筆訂單滿額現折，最高折 NT1,100元",
+      "cards": "本活動僅限台灣發行之中國信託信用卡持卡人",
+      "end_date": "訂購期限：2026/12/01 至 2027/06/30"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-aircool",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "酷遊卡 eSIM 20%",
+    "official_name": "酷遊卡eSIM 享最高 LINE POINTS 20%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "酷遊卡加碼",
+        "rate": 19,
+        "cap_type": "amount",
+        "cap": 500,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "旅遊",
+      "網購"
+    ],
+    "merchants": [
+      "酷遊卡（官網）"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "在酷遊卡官網刷這張卡"
+    ],
+    "reward_usage": [
+      "全站商品都適用"
+    ],
+    "notes": [
+      "官網前面寫 LINE Pay 卡，活動說明寫僅限 LINE Pay 信用卡，所以只列信用卡",
+      "中信回饋計劃：加碼點數在商店請款後 90 個營業日發放"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "超商機台購買",
+      "分期付款"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "含國內外一般消費1%，加碼19%每人每月上限500點",
+      "cards": "活動僅限以「中國信託LINE Pay信用卡」刷卡支付費用(不含分期)"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-npcgas",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "全國加油站自助加油 5%",
+    "official_name": "NPC全國加油站 享 LINE POINTS 5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "全國加油站加碼",
+        "rate": 4,
+        "cap_type": "unknown",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "加油"
+    ],
+    "merchants": [
+      "全國加油站（自助加油）"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "在指定站點的自助加油機刷這張卡加汽油",
+      "單筆最多 NT$2,250 或汽油 100 公升"
+    ],
+    "reward_usage": [
+      "加碼點數在商店請款後 90 個營業日內發放"
+    ],
+    "notes": [
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "台北撫遠、桃園大興西路、桃園龍岡、龜山、楊梅幼獅、大園國際路、新竹經國、台中大雅、台南安定交流道、台南新市交流道、台南永成路、高雄仁武站",
+      "條碼支付、全國 APP 大利 PAY",
+      "用行動支付綁定 JCB 卡"
+    ],
+    "stacking": "不能和加油站其他優惠或降價併用",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "自助加油機刷卡加油，即享 LINE POINTS 5%回饋(含國內外一般消費1%回饋)",
+      "requirements": "單筆刷卡加油最高交易限額為新台幣2,250元為上限或汽油100公升為上限",
+      "exclusions": "全國加油站不適用條碼支付"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-npcpower-charging",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "全國特急電離峰每度 NT$5.9，充滿 30 度送 7 天洗車",
+    "official_name": "全國特急電 享 LINE POINTS 10%",
+    "source_url": null,
+    "kind": "perk",
+    "audience": "existing",
+    "reward_unit": "優惠價、洗車",
+    "components": [],
+    "reward_text": "離峰每度 NT$5.9",
+    "is_max_rate": false,
+    "channels": [
+      "交通"
+    ],
+    "merchants": [
+      "全國特急電（超充站）"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "下載全國特急電 APP 並註冊，用特急 PAY 綁定這張卡付款",
+      "洗車：單次充電滿 30 度，並出示 APP 的充電交易明細",
+      "不限這張卡，其他能綁定特急 PAY 的信用卡也可以（全國特急電網頁說明）"
+    ],
+    "reward_usage": [
+      "離峰每度 NT$5.9：週一到週五 00:00–15:00、21:00–24:00，週六、週日和指定國定連假全天",
+      "尖峰每度 NT$12.9：週一到週五 15:00–21:00",
+      "洗車：同一輛車 7 天內在當站不限次數手工打蠟洗車，時間依現場公告"
+    ],
+    "notes": [
+      "全國特急電網頁寫這個價格到 5/31，6/1–9/30 的尖峰時段改為 16:00–22:00，和中信寫的不一樣",
+      "全國特急電網頁寫 1/30–2/14 充電不送洗車"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "簽帳金融卡、美國運通卡"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "平日離峰時段、週六週日全天，每度5.9元",
+      "exclusions": "不含簽帳金融卡及美國運通卡",
+      "reward_usage": "當次充電滿30度(含)以上"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-npcpower-points",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "全國特急電充電滿 NT$100 享 10%",
+    "official_name": "全國特急電 享 LINE POINTS 10%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "全國特急電加碼",
+        "rate": 9,
+        "cap_type": "amount",
+        "cap": 500,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "交通"
+    ],
+    "merchants": [
+      "全國特急電（超充站）"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "用全國特急電 APP 的特急 PAY 綁定這張卡付款"
+    ],
+    "reward_usage": [
+      "加碼點數在商店請款後 90 天內發放"
+    ],
+    "notes": [
+      "全國特急電網頁寫活動到 6/30，中信寫到 12/31",
+      "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
+    ],
+    "min_spend": 100,
+    "min_spend_type": "single",
+    "quota": null,
+    "exclusions": [
+      "簽帳金融卡",
+      "分期付款"
+    ],
+    "stacking": "和 {ctbc-2027-linepay-npcpower-charging}是同一個活動的優惠",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "含國內外一般消費1%回饋，每人每月上限500點",
+      "min_spend": "單筆刷滿100元(含)以上",
+      "exclusions": "不含簽帳金融卡及美國運通卡"
+    },
+    "updated_at": "2027-01-02T09:47:26+08:00"
+  },
+  {
     "id": "ctbc-2027q1-linepay-debit-korea-food",
     "bank": "ctbc",
     "cards": [

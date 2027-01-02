@@ -184,7 +184,10 @@ function dateText(s) {
 function periodText({ start_date: start, end_date: end }) {
   if (!start && !end) return '活動期間未載明';
   if (!end) return `${dateText(start)} 起・結束日未載明`;
-  return start ? `${dateText(start)}–${dateText(end)}` : `至 ${dateText(end)}・開始日未載明`;
+  if (!start) return `至 ${dateText(end)}・開始日未載明`;
+  // 跨年的活動兩邊都寫年份，只有一邊寫會看不出在哪一年結束。
+  const text = start.slice(0, 4) === end.slice(0, 4) ? dateText : (s) => s.split('-').map(Number).join('/');
+  return `${text(start)}–${text(end)}`;
 }
 
 function daysText(s) {
