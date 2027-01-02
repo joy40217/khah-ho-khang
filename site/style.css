@@ -336,8 +336,10 @@ details summary { min-height: 32px; padding: 4px 0; color: var(--muted); font-si
 .card-item details .group { padding: 8px 0 6px; }
 /* 整張卡片的展開和收合同一個顏色。 */
 .card-item > details > summary, .card-item > details > .group > .close { color: var(--muted); font-weight: 500; }
-.card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
+.card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 16px; }
 .card-head h3 { font-size: 16px; }
+/* 放不下時查核日期換到卡名下一行，「有這張卡」留在右邊。 */
+.card-id { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; padding-block: 9px; }
 .tiers { min-width: 0; margin: 0 0 10px; padding: 8px 0 0; border: 0; border-top: 1px solid var(--line); }
 .tiers legend { float: left; width: 100%; padding: 0; font-size: 14px; font-weight: 500; }
 .tiers legend span { margin-left: 8px; font-size: 13px; font-weight: 400; }
@@ -416,7 +418,15 @@ details summary { min-height: 32px; padding: 4px 0; color: var(--muted); font-si
 .report a:hover { border-color: var(--accent); }
 .report-close { border-color: transparent; color: var(--muted); font-size: 14px; }
 
-/* 疊加說明裡的另一則優惠。 */
+/* 條件裡的優惠碼，點一下就複製。 */
+.code { position: relative; }
+.code code { padding: 3px 7px; border-radius: 6px; background: var(--accent-bg); color: var(--accent); font-size: .95em; font-weight: 700; cursor: pointer; user-select: all; }
+.code code:hover { background: color-mix(in srgb, var(--accent) 16%, var(--accent-bg)); }
+/* 手機上把可以點的範圍加大，不影響文字的位置。 */
+.code code::after { content: ''; position: absolute; inset: -8px -4px; }
+.copied:not(:empty) { position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 1; padding: 2px 8px; border-radius: 6px; background: var(--text); color: var(--surface); font-size: 12px; white-space: nowrap; }
+
+/* 疊加說明和注意事項裡的另一則優惠。 */
 .ref { padding: 6px 0; color: var(--accent); text-underline-offset: 3px; }
 .ref::before { content: '「'; }
 .ref::after { content: '」'; }

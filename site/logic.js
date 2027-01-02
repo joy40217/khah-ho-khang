@@ -119,7 +119,7 @@ export function appliesToCard(promo, card) {
   return limits.length === 0 || limits.some((t) => card.picked.includes(t));
 }
 
-// 新戶和新卡優惠：不列入待處理和通路比較，在卡片頁和搜尋結果收合顯示。
+// 新戶和新卡優惠：不列入通路比較，在待處理、卡片頁和搜尋結果收合顯示。
 // 帳戶活動例外：持卡人也可能是帳戶新戶，照一般優惠處理。
 export const isNewOnly = (promo) => promo.audience === 'new' && !isAccount(promo);
 
@@ -134,26 +134,39 @@ const byKey = (key) => (a, b) => key(a) - key(b);
 export function pendingGroups(promos, cards, mine, registered, now) {
   const myCards = cards.filter((c) => mine.has(c.id));
   const items = promos
-    .filter((p) => promoStatus(p, now) !== 'ended' && !isNewOnly(p) && myCards.some((c) => appliesToCard(p, c)))
+    .filter((p) => promoStatus(p, now) !== 'ended' && myCards.some((c) => appliesToCard(p, c)))
     .map((promo) => ({ promo, reg: registrationState(promo, registered, now) }));
   const ignored = ({ promo, reg }) => isIgnored(promo, registered, reg.state);
   const inState = (state) => items.filter((i) => i.reg.state === state && !ignored(i));
   const endsAt = ({ promo }) => (promo.end_date ? endMs(promo.end_date) : Infinity);
   const closesAt = ({ promo, reg }) => endMs(reg.window?.closes_at ?? promo.end_date ?? '9999-12-31');
 
+  const endsSoon = ({ promo }) => isReward(promo) && promo.end_date && daysUntil(promo.end_date, now) <= SOON_DAYS;
+
   return {
     open: inState('open').sort(byKey(closesAt)),
     waiting: inState('waiting').sort(byKey((i) => startMs(i.reg.window.opens_at))),
-    ending: inState('none')
-      .filter(({ promo }) => isReward(promo) && promo.end_date && daysUntil(promo.end_date, now) <= SOON_DAYS)
-      .sort(byKey(endsAt)),
+    ending: inState('none').filter(endsSoon).sort(byKey(endsAt)),
+    // 免登錄的新戶與新卡優惠，還沒快結束的也列出，剛辦卡的人才不會錯過。
+    newcomer: inState('none').filter((i) => isNewOnly(i.promo) && !endsSoon(i)).sort(byKey(endsAt)),
     done: inState('done').sort(byKey(endsAt)),
     ignored: items.filter(ignored).sort(byKey(endsAt)),
     skipped: inState('skipped').sort(byKey(endsAt)),
   };
 }
 
-// 「疊加」用 {優惠 id} 指名另一則優惠。拆成文字和優惠交錯的陣列，找不到時寫「其他優惠」。
+// 條件裡用 ` 框起來的是優惠碼或推薦代碼。拆成文字和 { code } 交錯的陣列。
+// {MM} 換成當月的兩位數月份，活動還沒開始時用開始的那個月。
+export function splitCodes(text, promo, now) {
+  const at = promo.start_date ? Math.max(now, startMs(promo.start_date)) : now;
+  return text.split('`')
+    .map((part, i) => (i % 2 === 0 ? part : { code: part.replace('{MM}', twDate(at).slice(5, 7)) }))
+    .filter((part) => part !== '');
+}
+
+export const needsCode = (promo) => promo.requirements.some((text) => text.includes('`'));
+
+// 「優惠說明」「不適用」「疊加」和「注意事項」用 {優惠 id} 指名另一則優惠。拆成文字和優惠交錯的陣列，找不到時寫「其他優惠」。
 export function splitRefs(text, promos) {
   return (text ?? '').split(/\{([^{}]+)\}/)
     .map((part, i) => (i % 2 === 0 ? part : promos.find((p) => p.id === part) ?? '其他優惠'))
@@ -278,7 +291,7 @@ export function markSeen({ promos, cards }, seen, updates, keepMissing = false) 
 // 「這次更新」會比對的欄位。
 const SNAPSHOT_FIELDS = [
   'title', 'kind', 'audience', 'tiers', 'reward_unit', 'reward_text', 'components', 'is_max_rate', 'channels', 'merchants', 'regions',
-  'payment_methods', 'requirements', 'reward_usage', 'min_spend', 'quota', 'exclusions', 'stacking', 'notes', 'start_date', 'end_date', 'registration',
+  'payment_methods', 'requirements', 'reward_usage', 'min_spend', 'min_spend_type', 'min_spend_from', 'min_spend_currency', 'quota', 'exclusions', 'stacking', 'notes', 'start_date', 'end_date', 'registration',
 ];
 
 // 記下我的卡片上每則優惠看過的內容。還沒看過的更新保留舊內容，才能列出差異。

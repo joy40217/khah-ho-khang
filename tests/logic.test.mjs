@@ -120,7 +120,7 @@ test('沒有基本回饋的通路不參與基本回饋排名', () => {
   assert.deepEqual(base('量販').map((b) => [b.card.id, b.rate, b.exceptions]), [['c2', 3, ['全聯']], ['c1', 1, []]]);
 });
 
-test('新戶與新卡優惠：卡片頁和搜尋看得到，待處理和通路比較不列', () => {
+test('新戶與新卡優惠：卡片頁、搜尋和待處理看得到，通路比較不列', () => {
   const p = promo({ audience: 'new', title: '首刷禮', merchants: [], regions: [], payment_methods: [] });
   const now = at('2026-12-28T09:00:00');
   assert.equal(L.appliesToCard(p, card), true);
@@ -128,8 +128,16 @@ test('新戶與新卡優惠：卡片頁和搜尋看得到，待處理和通路�
   // 官網名稱也搜尋得到，沒有名稱時不出錯。
   const named = { ...p, official_name: '一卡雙點數' };
   assert.equal(L.search('一卡雙點數', { cards: [card], banks: [], promos: [named, { ...p, official_name: null }] }, now).promos.length, 1);
-  const pending = L.pendingGroups([p], [card], mine, {}, now);
-  assert.equal(Object.values(pending).flat().length, 0);
+  // 要登錄的和快結束的照一般優惠列出，其餘放在「新戶與新卡優惠」，每則只出現一次。
+  const pending = (q, registered = {}) => Object.entries(L.pendingGroups([{ ...p, ...q }], [card], mine, registered, now))
+    .flatMap(([name, items]) => items.map(() => name));
+  assert.deepEqual(pending({}), ['ending']);
+  assert.deepEqual(pending({ end_date: '2027-06-30' }), ['newcomer']);
+  assert.deepEqual(pending({ end_date: null }), ['newcomer']);
+  assert.deepEqual(pending({ kind: 'limited' }), ['newcomer']);
+  assert.deepEqual(pending({ registration: { frequency: 'once', windows: [] } }), ['open']);
+  assert.deepEqual(pending({ end_date: '2027-06-30' }, { [L.skipKey(p)]: true }), ['skipped']);
+  assert.deepEqual(pending({ audience: 'existing', end_date: '2027-06-30' }), []);
   const view = L.channelView([p], [card], '網購', {}, now);
   assert.equal(view.ranked.length + view.unranked.length + view.upcoming.length, 0);
 });
@@ -469,4 +477,19 @@ test('有選卡別時只列適用的優惠，沒選就全部列出', () => {
   assert.deepEqual(ids({ c1: ['已下架的卡別'] }), ['all', 'visa', 'jcb', 'unknown']);
   const updates = L.findUpdates({ promos, cards: L.withTiers(cards, { c1: ['晶緻卡'] }) }, mine, { all: '舊', visa: '舊', jcb: '舊', unknown: '舊' }, now);
   assert.deepEqual(updates.promos.map((u) => u.promo.id), ['all', 'jcb', 'unknown']);
+});
+
+test('條件裡的優惠碼可以拆出來，每月更換的用台灣時間的月份', () => {
+  const at = (s) => Date.parse(s);
+  const promo = { start_date: '2027-02-01' };
+  const month = (s, p = promo) => L.splitCodes('輸入 `ABC{MM}`', p, at(s))[1].code;
+  assert.deepEqual(L.splitCodes('輸入 `ABC27`，限訂房', promo, at('2027-03-01T00:00:00+08:00')), ['輸入 ', { code: 'ABC27' }, '，限訂房']);
+  assert.deepEqual(L.splitCodes('限訂房', promo, at('2027-03-01T00:00:00+08:00')), ['限訂房']);
+  assert.equal(month('2027-02-28T23:59:59+08:00'), 'ABC02');
+  assert.equal(month('2027-03-01T00:00:00+08:00'), 'ABC03');
+  // 還沒開始的活動用開始那個月。
+  assert.equal(month('2027-01-05T00:00:00+08:00'), 'ABC02');
+  assert.equal(month('2027-12-31T23:00:00+08:00', { start_date: null }), 'ABC12');
+  assert.equal(L.needsCode({ requirements: ['限訂房', '輸入 `ABC27`'] }), true);
+  assert.equal(L.needsCode({ requirements: ['限訂房'] }), false);
 });
