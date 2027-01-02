@@ -4558,6 +4558,9 @@
     "reward_usage": [
       "加碼點數在商店請款後 90 個營業日發放"
     ],
+    "notes": [
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明"
+    ],
     "min_spend": 1800,
     "min_spend_type": "single",
     "quota": null,
@@ -4572,7 +4575,7 @@
       "components": "含一般消費1%、加碼3%每人限200點/月",
       "payment_methods": "本活動以中信LINE Pay實體卡刷卡，方得享有回饋資格"
     },
-    "updated_at": "2027-01-01T02:01:00+08:00"
+    "updated_at": "2027-01-02T09:36:32+08:00"
   },
   {
     "id": "ctbc-2027q1-linepay-vacanza-discount",
@@ -4608,6 +4611,9 @@
     "reward_usage": [
       "單筆滿 NT$1,800 折 80，滿 NT$2,800 折 150，兩者不能累加"
     ],
+    "notes": [
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明"
+    ],
     "min_spend": 1800,
     "min_spend_type": "single",
     "min_spend_from": true,
@@ -4624,7 +4630,7 @@
       "reward_text": "單筆滿NT1,800元，現折NT80元；單筆滿NT2,800元，現折NT150元",
       "stacking": "指定會員等級可與會員權益最高85折併用，合計最高享8折優惠"
     },
-    "updated_at": "2027-01-01T02:01:00+08:00"
+    "updated_at": "2027-01-02T09:36:32+08:00"
   },
   {
     "id": "ctbc-2027-linepay-pinkoi",
@@ -4679,6 +4685,9 @@
     "reward_usage": [
       "加碼點數在商店請款後 90 個營業日發放"
     ],
+    "notes": [
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明"
+    ],
     "min_spend": 2000,
     "min_spend_type": "single",
     "quota": null,
@@ -4694,7 +4703,7 @@
       "requirements": "每週二及每月20號單筆滿NT2,000元享 LINE POINTS 5%",
       "exclusions": "滿額交易之認定不適用於購買Pinkoi禮物卡"
     },
-    "updated_at": "2027-01-01T02:01:00+08:00"
+    "updated_at": "2027-01-02T09:36:32+08:00"
   },
   {
     "id": "ctbc-2027-linepay-dietician",
@@ -4890,6 +4899,7 @@
     ],
     "notes": [
       "加碼上限 150 點是每筆還是每月，官網沒寫",
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
       "中信回饋計劃：分期付款不適用",
       "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
     ],
@@ -4907,7 +4917,7 @@
       "components": "中國信託活動加碼 6% 點數回饋＋原國內外一般消費 1% 回饋，加碼回饋上限 150 點",
       "payment_methods": "不限實體卡消費，含以LINE Pay、行動支付及第三方支付等綁定消費"
     },
-    "updated_at": "2027-01-01T04:47:00+08:00"
+    "updated_at": "2027-01-02T09:36:32+08:00"
   },
   {
     "id": "ctbc-2027h1-linepay-watsons-sunday",
@@ -5775,6 +5785,7 @@
       "加碼點數在商店請款後 90 天內發放"
     ],
     "notes": [
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
       "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
     ],
     "min_spend": 12000,
@@ -5792,7 +5803,7 @@
       "components": "2%含國內外一般消費1%回饋，加碼1%每人每月上限1,000點",
       "exclusions": "部分百貨店內門市除外；分期交易恕不提供回饋"
     },
-    "updated_at": "2027-01-01T04:47:00+08:00"
+    "updated_at": "2027-01-02T09:36:32+08:00"
   },
   {
     "id": "ctbc-2027-linepay-dyson",
@@ -5846,6 +5857,7 @@
     ],
     "notes": [
       "中信「居家生活」優惠頁的 Dyson 簡介寫「購買指定新品」，點開的活動詳情沒有這項限制，兩處不一致",
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
       "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
     ],
     "min_spend": 10000,
@@ -5863,7 +5875,7 @@
       "components": "6%含國內外一般消費1%回饋，加碼5%每人每月上限700點",
       "exclusions": "實體店面與其他通路恕不適用"
     },
-    "updated_at": "2027-01-01T04:47:00+08:00"
+    "updated_at": "2027-01-02T09:36:32+08:00"
   },
   {
     "id": "ctbc-2027-linepay-showba",
@@ -5920,6 +5932,7 @@
       "官網另一句寫其他行動支付也可以，和上面的付款方式不一致",
       "上限 40 點是只算加碼，還是連基本 1% 一起算，官網沒寫清楚",
       "參加的商品和門市以門市公告為準",
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
       "中信回饋計劃：分期付款不適用",
       "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
     ],
@@ -5938,7 +5951,7 @@
       "requirements": "以中信LINE Pay實體卡刷卡，或LINE Pay成功綁定LINE Pay卡掃碼支付",
       "exclusions": "本優惠活動排除菸品或其它依法令規定不得促銷商品"
     },
-    "updated_at": "2027-01-01T04:47:00+08:00"
+    "updated_at": "2027-01-02T09:36:32+08:00"
   },
   {
     "id": "ctbc-2027h1-linepay-goamazing",
@@ -5994,6 +6007,7 @@
       "加碼點數在消費後 90 個營業日內發放"
     ],
     "notes": [
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
       "中信回饋計劃：分期付款不適用"
     ],
     "min_spend": null,
@@ -6009,7 +6023,7 @@
       "components": "含國內一般消費 1% 基本回饋+加碼 5%回饋每人每月限400點",
       "payment_methods": "直接刷卡支付或綁定於 LINE Pay App 支付"
     },
-    "updated_at": "2027-01-01T04:47:00+08:00"
+    "updated_at": "2027-01-02T09:36:32+08:00"
   },
   {
     "id": "ctbc-2027h1-linepay-funte-gift",
@@ -6194,6 +6208,1903 @@
       "cards": "刷中國信託LINE Pay卡(含簽帳金融卡)方享本活動優惠"
     },
     "updated_at": "2027-01-01T04:47:00+08:00"
+  },
+  {
+    "id": "ctbc-2027h1-linepay-funnow-points",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "FunNow 輸入代碼享 7%",
+    "official_name": "FunNow 最高享7%、新戶最高享20%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "FunNow 加碼",
+        "rate": 6,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "娛樂"
+    ],
+    "merchants": [
+      "FunNow"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡"
+    ],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "在 FunNow APP 或網頁綁定這張卡並直接刷卡",
+      "每筆結帳時輸入優惠碼 `CBLPFN`，無低消"
+    ],
+    "reward_usage": [
+      "加碼點數在消費後 90 個營業日內發放"
+    ],
+    "notes": [
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": "每月 500 名",
+    "exclusions": [
+      "休息類服務",
+      "LINE Pay、Pi 錢包等其他支付方式"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "筆筆LINE POINTS 7%回饋(含國內外一般消費1%回饋，加碼6%回饋無上限)",
+      "quota": "每月限500名，除休息類服務皆適用",
+      "cards": "綁定中國信託LINE Pay卡(含簽帳金融卡)"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027h1-linepay-funnow-first",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "FunNow 首筆訂單現折 11%，再享 10%",
+    "official_name": "FunNow 最高享7%、新戶最高享20%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "FunNow 加碼",
+        "rate": 9,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": "現折 11%＋10%",
+    "is_max_rate": true,
+    "channels": [
+      "娛樂"
+    ],
+    "merchants": [
+      "FunNow"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡"
+    ],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "限 FunNow 首筆訂單",
+      "在 FunNow APP 或網頁綁定這張卡並直接刷卡",
+      "結帳時輸入優惠碼 `CBLPFNEW`"
+    ],
+    "reward_usage": [
+      "可現折 11%",
+      "加碼點數在消費後 90 個營業日內發放"
+    ],
+    "notes": [
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "休息類服務",
+      "LINE Pay、Pi 錢包等其他支付方式"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "LINE POINTS 10%回饋(含國內外一般消費1%回饋，加碼9%回饋無上限)",
+      "requirements": "享首筆訂單現折11%",
+      "cards": "綁定中國信託LINE Pay卡(含簽帳金融卡)"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-linepay-carplus-coupon",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": [
+      "商務御璽卡",
+      "御璽卡",
+      "簽帳金融卡"
+    ],
+    "group": null,
+    "title": "VISA 卡格上租車輸入優惠碼，最高折 NT$480",
+    "official_name": "格上租車 享最高折抵NT480元+ LINE POINTS 6%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折抵券",
+    "components": [],
+    "reward_text": "最高折 NT$480",
+    "is_max_rate": false,
+    "channels": [
+      "交通"
+    ],
+    "merchants": [
+      "格上租車（門市、線上租車平台）"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡"
+    ],
+    "requirements": [
+      "輸入優惠碼 `想開租格上` 領租車禮包"
+    ],
+    "reward_usage": [
+      "每人限領一次",
+      "新會員：日租折 NT$300 一張、共享折 NT$180 一張",
+      "舊會員：日租折 NT$150 一張、共享折 NT$80 一張"
+    ],
+    "notes": [
+      "新舊會員由格上租車判定",
+      "日租折抵寫限 A–D 級國產客車，活動說明另一句寫全車款適用（貨車除外），兩處不一致",
+      "簽帳金融卡：官網這一頁沒有明寫包含，使用前請先向銀行確認"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "貨車",
+      "LINE Pay、街口支付等行動支付"
+    ],
+    "stacking": "可和 {ctbc-2027q1-linepay-carplus-points}同時拿",
+    "start_date": "2027-01-01",
+    "end_date": "2027-02-28",
+    "registration": null,
+    "evidence": {
+      "reward_text": "最高享租車禮包折抵NT480元，再享最高 LINE POINTS 6%",
+      "requirements": "輸入優惠碼後立即生效，全車款適用(貨車除外)，每人限領一次",
+      "tiers": "持LINE Pay Visa卡於格上租車門市或官方線上租車平台"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-linepay-carplus-points",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": [
+      "商務御璽卡",
+      "御璽卡",
+      "簽帳金融卡"
+    ],
+    "group": null,
+    "title": "VISA 卡格上租車 6%",
+    "official_name": "格上租車 享最高折抵NT480元+ LINE POINTS 6%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "格上租車加碼",
+        "rate": 5,
+        "cap_type": "amount",
+        "cap": 150,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "交通"
+    ],
+    "merchants": [
+      "格上租車（門市、線上租車平台）"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡"
+    ],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "在格上租車門市或線上租車平台直接刷卡，無低消"
+    ],
+    "reward_usage": [
+      "加碼點數在消費後 90 個營業日內發放"
+    ],
+    "notes": [
+      "中信回饋計劃：分期付款不適用",
+      "簽帳金融卡：官網這一頁沒有明寫包含，使用前請先向銀行確認"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "LINE Pay、街口支付等行動支付"
+    ],
+    "stacking": "可和 {ctbc-2027q1-linepay-carplus-coupon}同時拿",
+    "start_date": "2027-01-01",
+    "end_date": "2027-02-28",
+    "registration": null,
+    "evidence": {
+      "components": "含國內外一般消費1%回饋，加碼5%回饋每人每月上限150點",
+      "tiers": "持LINE Pay Visa卡於格上租車門市或官方線上租車平台",
+      "exclusions": "以其它行動支付 (如街口、LINE Pay…等) 恕不適用本活動"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-kkbox",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "KKBOX 個人方案 365 天優惠價 NT$1,440，再享 5%",
+    "official_name": "KKBOX 享最高省432元",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "KKBOX 加碼",
+        "rate": 4,
+        "cap_type": "unknown",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "娛樂"
+    ],
+    "merchants": [
+      "KKBOX（官網付費中心）"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "到 KKBOX 官網付費中心購買「中信LINE Pay卡友優惠—個人方案365天」，原價 NT$1,800",
+      "實體卡、LINE Pay、行動支付都可以",
+      "限台灣區用戶",
+      "免費和付費會員都能買"
+    ],
+    "reward_usage": [
+      "每個 KKBOX 帳號限一次",
+      "加碼點數在商店請款後 90 個營業日內發放",
+      "方案隨時可以取消，但不能退款；365 天到期後不會自動續扣"
+    ],
+    "notes": [
+      "用 LINE POINTS 折抵的部分沒有回饋",
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "透過中華電信、台灣大哥大、亞太電信、台灣之星申租的 KKBOX 付費用戶"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "LINE POINTS 5%(含國內外一般消費1%基本回饋)點數",
+      "requirements": "享優惠價NT $1,440元(原價1,800元)；一個KKBOX帳號只能享有此優惠一次"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027h1-linepay-uspace-parking",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "USPACE 停車 7%",
+    "official_name": "USPACE停車 享最高 LINE POINTS 7%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "USPACE 加碼",
+        "rate": 6,
+        "cap_type": "amount",
+        "cap": 200,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "交通"
+    ],
+    "merchants": [
+      "USPACE（停車）"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "直接刷卡，或用 LINE Pay 綁定這張卡掃碼付款"
+    ],
+    "reward_usage": [
+      "加碼點數在商店請款後 90 個營業日發放"
+    ],
+    "notes": [
+      "和 {ctbc-2027h1-linepay-uspace-carwash}的 200 點上限是分開還是合併計算，官網沒寫",
+      "官網另一句寫其他行動支付也可以，和上面的付款方式不一致",
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "停車月租費"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "含一般消費1%，加碼6%每人限200點/月",
+      "exclusions": "停車月租費不適用",
+      "requirements": "以中信LINE Pay實體卡刷卡，或LINE Pay成功綁定LINE Pay卡掃碼支付"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027h1-linepay-cashbox",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "錢櫃每週五滿 NT$2,000 送 100 點",
+    "official_name": "錢櫃 享 LINE POINTS 100點",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [],
+    "reward_text": "100 點",
+    "is_max_rate": false,
+    "channels": [
+      "娛樂"
+    ],
+    "merchants": [
+      "錢櫃 PARTYWORLD（門市）"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡",
+      "LINE Pay"
+    ],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "限每週五 00:00–23:59 結帳",
+      "每間包廂一筆結帳，不能拆單",
+      "直接刷卡，或用 LINE Pay 綁定這張卡掃碼付款",
+      "用 LINE POINTS 折抵的部分不算進滿額"
+    ],
+    "reward_usage": [
+      "加碼點數在商店請款後 90 個營業日內發放"
+    ],
+    "notes": [
+      "每人每月可以拿幾次，官網沒寫",
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：分期付款不適用",
+      "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
+    ],
+    "min_spend": 2000,
+    "min_spend_type": "single",
+    "quota": null,
+    "exclusions": [
+      "錢櫃會所、錢櫃宴會廳"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "reward_text": "每週五單筆刷卡消費滿NT 2,000元(含)以上，即享 LINE POINTS 100點回饋",
+      "requirements": "刷卡消費金額不含 LINE POINTS點數折抵之金額",
+      "payment_methods": "以中信LINE Pay卡刷卡，或LINE Pay成功綁定LINE Pay卡掃碼支付"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-daijia-points",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "台灣代駕 8%",
+    "official_name": "台灣代駕 享最高折抵NT800元+ LINE POINTS 8%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "台灣代駕加碼",
+        "rate": 7,
+        "cap_type": "amount",
+        "cap": 200,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "交通"
+    ],
+    "merchants": [
+      "台灣代駕（APP）"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "在台灣代駕 APP 完成即時代駕服務，並用這張卡付款"
+    ],
+    "reward_usage": [
+      "加碼點數在消費後 90 個營業日內發放"
+    ],
+    "notes": [
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": "和 {ctbc-2027-linepay-daijia-coupon}是同一個活動的兩項優惠",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "國內一般消費1%回饋及本活動加碼7%回饋；加碼回饋每人每月上限200點",
+      "cards": "本活動限中國信託 LINE Pay 信用卡之卡友參加"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-daijia-coupon",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "首次註冊台灣代駕 APP 送 NT$800 優惠券",
+    "official_name": "台灣代駕 享最高折抵NT800元+ LINE POINTS 8%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "優惠券",
+    "components": [],
+    "reward_text": "NT$800 優惠券",
+    "is_max_rate": false,
+    "channels": [
+      "交通"
+    ],
+    "merchants": [
+      "台灣代駕（APP）"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "限 LINE Pay 信用卡卡友，活動期間第一次下載並註冊台灣代駕 APP"
+    ],
+    "reward_usage": [
+      "註冊後自動發放，結帳時在 APP 折抵，不限消費金額和付款方式",
+      "NT$800 是優惠券的總價值，每筆訂單限用 1 張",
+      "使用期限以 APP 顯示為準"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "和台灣代駕其他優惠碼、優惠券或折扣活動併用"
+    ],
+    "stacking": "和 {ctbc-2027-linepay-daijia-points}是同一個活動的兩項優惠",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "首次完成台灣代駕APP註冊，總價值NT800元優惠券",
+      "reward_usage": "優惠券不限消費金額及付款方式；每筆訂單限使用 1 張優惠券",
+      "cards": "本活動限中國信託 LINE Pay 信用卡之卡友參加"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027h1-linepay-uspace-carwash",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "USPACE 洗車 7%",
+    "official_name": "USPACE洗車 享最高 LINE POINTS 7%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "USPACE 加碼",
+        "rate": 6,
+        "cap_type": "amount",
+        "cap": 200,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "交通"
+    ],
+    "merchants": [
+      "USPACE（洗車）"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "直接刷卡，或用 LINE Pay 綁定這張卡掃碼付款"
+    ],
+    "reward_usage": [
+      "加碼點數在商店請款後 90 個營業日發放"
+    ],
+    "notes": [
+      "和 {ctbc-2027h1-linepay-uspace-parking}的 200 點上限是分開還是合併計算，官網沒寫",
+      "官網另一句寫其他行動支付也可以，和上面的付款方式不一致",
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "含一般消費1%，加碼6%每人限200點/月",
+      "requirements": "以中信LINE Pay實體卡刷卡，或LINE Pay成功綁定LINE Pay卡掃碼支付"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027h1-linepay-ugo",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "UGO 機場接送 7%",
+    "official_name": "UGO 享最高 LINE POINTS 7%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "UGO 加碼",
+        "rate": 6,
+        "cap_type": "amount",
+        "cap": 200,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "交通",
+      "旅遊"
+    ],
+    "merchants": [
+      "UGO（機場接送）"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "直接刷卡，或用 LINE Pay 綁定這張卡掃碼付款"
+    ],
+    "reward_usage": [
+      "加碼點數在商店請款後 90 個營業日發放"
+    ],
+    "notes": [
+      "官網這檔活動的說明寫的是 USPACE，沒有 UGO 自己的說明",
+      "200 點上限是否和 {ctbc-2027h1-linepay-uspace-parking}、{ctbc-2027h1-linepay-uspace-carwash}合併計算，官網沒寫",
+      "官網另一句寫其他行動支付也可以，和上面的付款方式不一致",
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "UGO機場接送享LINE POINTS 7%（含一般消費1%，加碼6%每人限200點/月）",
+      "requirements": "以中信LINE Pay實體卡刷卡，或LINE Pay成功綁定LINE Pay卡掃碼支付"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-linepay-wamazing-discount",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "完美行滑雪纜車券滿 15,000 日圓折 800 日圓",
+    "official_name": "完美行滑雪 享滿額最高現折800日圓 + LINE POINTS 5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "折 800 日圓",
+    "is_max_rate": false,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "完美行（WAmazing）滑雪"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "滿額以折扣前的總金額計算",
+      "用這張卡付款，並輸入優惠碼 `MLL56TLL`（完美行活動網頁公布）"
+    ],
+    "reward_usage": [
+      "每人限用一次",
+      "活動時間：2026/12/31 23:00 到 2027/1/31 22:59"
+    ],
+    "min_spend": 15000,
+    "min_spend_type": "single",
+    "min_spend_currency": "JPY",
+    "quota": "100 名",
+    "exclusions": [
+      "簽帳金融卡",
+      "飯店住宿預約"
+    ],
+    "stacking": "不能和其他優惠代碼併用；和 {ctbc-2027q1-linepay-wamazing-points}是同一個活動的雙重優惠",
+    "start_date": "2026-12-31",
+    "end_date": "2027-01-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "單筆滿15,000日圓現折800日圓（限100名，每位用戶限用一次",
+      "cards": "LINE Pay簽帳金融卡恕不適用本活動",
+      "exclusions": "此優惠不適用於飯店住宿預約"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-linepay-wamazing-points",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "完美行滑雪當月滿 NT$3,000 享 5%",
+    "official_name": "完美行滑雪 享滿額最高現折800日圓 + LINE POINTS 5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "完美行加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 200,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "旅遊"
+    ],
+    "merchants": [
+      "完美行（WAmazing）滑雪"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "滿額以當月累計，用帳單上換算後的新臺幣計算，不含國外交易手續費"
+    ],
+    "reward_usage": [
+      "活動時間：2026/12/31 23:00 到 2027/1/31 22:59",
+      "加碼點數在商店請款後 90 個營業日內發放"
+    ],
+    "min_spend": 3000,
+    "min_spend_type": "total",
+    "quota": null,
+    "exclusions": [
+      "簽帳金融卡",
+      "分期付款"
+    ],
+    "stacking": "和 {ctbc-2027q1-linepay-wamazing-discount}是同一個活動的雙重優惠",
+    "start_date": "2026-12-31",
+    "end_date": "2027-01-31",
+    "registration": null,
+    "evidence": {
+      "components": "含一般消費1%，加碼4%每人每月限200點",
+      "cards": "LINE Pay簽帳金融卡恕不適用本活動",
+      "exclusions": "分期交易恕不提供回饋"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-linepay-taroko",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "大魯閣棒壘球打擊場每週四滿 NT$1,000 送代幣再加球",
+    "official_name": "大魯閣棒壘球打擊場 享國球日滿額贈3枚代幣",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "代幣、加球",
+    "components": [],
+    "reward_text": "3 枚代幣，打擊每局再加 5 顆球",
+    "is_max_rate": false,
+    "channels": [
+      "娛樂"
+    ],
+    "merchants": [
+      "大魯閣棒壘球打擊場（汐止、新莊、中正、中壢、嘉義、仁德、中華、楠梓、花蓮館）"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡"
+    ],
+    "requirements": [
+      "限每週四",
+      "要刷實體卡"
+    ],
+    "reward_usage": [
+      "代幣每卡每月限 1 次"
+    ],
+    "notes": [
+      "代幣和加球的詳情以現場公告為準",
+      "官網前面寫 LINE Pay 卡，活動說明寫僅限 LINE Pay 信用卡，所以只列信用卡"
+    ],
+    "min_spend": 1000,
+    "min_spend_type": "single",
+    "quota": null,
+    "exclusions": [
+      "LINE Pay、街口支付等行動支付",
+      "分期付款"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-03-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "每週四單筆消費滿NT1,000元加贈3枚代幣再享打擊每局+5顆球",
+      "payment_methods": "活動限刷實體卡(綁定行動支付不適用)",
+      "cards": "本活動僅限以「中國信託LINE Pay信用卡」刷卡支付費用(不含分期)"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027q1-linepay-decathlon",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "迪卡儂門市每週四、五用 LINE Pay 滿 NT$2,000 享 6%",
+    "official_name": "【迪卡儂門市】每週四五用LINE Pay",
+    "source_url": "https://web-tw-pay.line.me/cms/event/template1.3/4cbebea9-a878-4e6a-baa7-d54e28667d0f",
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "LINE Pay 活動回饋",
+        "rate": 6,
+        "cap_type": "amount",
+        "cap": 125,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "百貨",
+      "行動支付"
+    ],
+    "merchants": [
+      "迪卡儂（獨立門市）"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "LINE Pay"
+    ],
+    "requirements": [
+      "限每週四、五，在門市用 LINE Pay 條碼付款",
+      "滿額以實付計算，折扣、LINE POINTS 和優惠券折抵的部分不算",
+      "付款前先在 LINE Pay 同意「行銷資訊提供政策」",
+      "限台灣 LINE 帳號（帳號設定台灣手機門號）",
+      "不限這張卡，LINE Pay 綁定的信用卡、簽帳金融卡或 LINE Pay Money 都能參加"
+    ],
+    "reward_usage": [
+      "點數在付款成功 24 小時後陸續發放"
+    ],
+    "notes": [
+      "6% 有沒有包含這張卡的 1%，官網沒寫"
+    ],
+    "min_spend": 2000,
+    "min_spend_type": "single",
+    "quota": "每月 500,000 點，發完為止；額滿訊息在 LINE Pay 官方帳號公告",
+    "exclusions": [
+      "迪卡儂官網、蝦皮官方旗艦店",
+      "不是開立迪卡儂發票的門市"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-03-26",
+    "registration": null,
+    "evidence": {
+      "components": "享LINE POINTS 6％回饋；每LINE Pay帳號每月最高限得125點",
+      "quota": "每月限量50萬點，發完為止",
+      "cards": "使用已綁定的任一發卡銀行信用卡/簽帳金融卡或LINE Pay Money餘額"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027h1-linepay-verve-discount",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "VERVE 官網滿 NT$3,000 享 95 折，最高折 NT$150",
+    "official_name": "VERVE 享滿額95折+ LINE POINTS 4%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "折扣",
+    "components": [],
+    "reward_text": "95 折",
+    "is_max_rate": false,
+    "channels": [
+      "網購"
+    ],
+    "merchants": [
+      "VERVE 官網"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡"
+    ],
+    "requirements": [
+      "在 VERVE 官網結帳時直接刷卡"
+    ],
+    "reward_usage": [],
+    "notes": [
+      "滿 NT$3,000 是折扣前還是折扣後，官網沒寫",
+      "VERVE 官網寫限 VISA 卡、加碼期間只到 1/31，和中信寫的不一樣",
+      "95 折以 VERVE 官網公告為準"
+    ],
+    "min_spend": 3000,
+    "min_spend_type": "single",
+    "quota": null,
+    "exclusions": [
+      "LINE Pay、街口支付等行動支付"
+    ],
+    "stacking": "可和 {ctbc-2027h1-linepay-verve-shopping}疊加；和 {ctbc-2027h1-linepay-verve-points}也是同一個活動的優惠",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "reward_text": "單筆滿NT3,000享95折優惠(折扣上限NT150元)",
+      "cards": "於VERVE官網刷中國信託LINE Pay卡(含簽帳金融卡)方享本活動優惠",
+      "exclusions": "綁定行動支付（如LINE Pay、街口支付等）不適用"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027h1-linepay-verve-shopping",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "從 LINE 購物到 VERVE 官網下單享 2%",
+    "official_name": "VERVE 享滿額95折+ LINE POINTS 4%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "LINE 購物回饋",
+        "rate": 2,
+        "cap_type": "unknown",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": false,
+    "channels": [
+      "網購"
+    ],
+    "merchants": [
+      "VERVE 官網"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡"
+    ],
+    "requirements": [
+      "先到 LINE 購物的 VERVE 商店頁，再點到 VERVE 官網下單",
+      "結帳時直接刷卡"
+    ],
+    "reward_usage": [],
+    "notes": [
+      "2% 回饋以 VERVE 官網公告為準"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "LINE Pay、街口支付等行動支付"
+    ],
+    "stacking": "可和 {ctbc-2027h1-linepay-verve-discount}疊加；和 {ctbc-2027h1-linepay-verve-points}也是同一個活動的優惠",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "透過VERVE LINE 購物商店頁導購至官網下單，享LINE POINTS 2%回饋",
+      "stacking": "上述優惠(1)(2)可疊加"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027h1-linepay-verve-points",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "VERVE 官網滿 NT$3,000 享 4%",
+    "official_name": "VERVE 享滿額95折+ LINE POINTS 4%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "VERVE 加碼",
+        "rate": 3,
+        "cap_type": "amount",
+        "cap": 300,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購"
+    ],
+    "merchants": [
+      "VERVE 官網"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "直接刷卡"
+    ],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "在 VERVE 官網結帳時直接刷卡"
+    ],
+    "reward_usage": [
+      "加碼點數在消費後 90 個營業日內發放"
+    ],
+    "notes": [
+      "VERVE 官網寫限 VISA 卡、加碼期間只到 1/31，和中信寫的不一樣",
+      "能不能和 95 折、LINE 購物 2% 疊加，官網沒寫",
+      "中信回饋計劃：分期付款不適用",
+      "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
+    ],
+    "min_spend": 3000,
+    "min_spend_type": "single",
+    "quota": null,
+    "exclusions": [
+      "LINE Pay、街口支付等行動支付"
+    ],
+    "stacking": "和 {ctbc-2027h1-linepay-verve-discount}、{ctbc-2027h1-linepay-verve-shopping}是同一個活動的優惠",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "registration": null,
+    "evidence": {
+      "components": "單筆滿NT3,000元享 LINE POINTS 4% (加碼3% 每人每月上限300點)",
+      "cards": "於VERVE官網刷中國信託LINE Pay卡(含簽帳金融卡)方享本活動優惠"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-underarmour",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "Under Armour 官網 7%",
+    "official_name": "Under Armour 享最高 LINE POINTS 7%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "Under Armour 加碼",
+        "rate": 6,
+        "cap_type": "amount",
+        "cap": 200,
+        "cap_period": "transaction",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購",
+      "行動支付"
+    ],
+    "merchants": [
+      "Under Armour 官網"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "LINE Pay"
+    ],
+    "requirements": [
+      "在 Under Armour 官網用 LINE Pay 付款，並選這張卡",
+      "付款前先在 LINE Pay 同意「行銷資訊提供政策」",
+      "限台灣 LINE 帳號（帳號設定台灣手機門號）"
+    ],
+    "reward_usage": [
+      "加碼點數在付款成功 24 小時後陸續發放"
+    ],
+    "notes": [
+      "用 LINE POINTS 和 LINE Pay 優惠券折抵的部分沒有回饋"
+    ],
+    "min_spend": null,
+    "quota": "活動期間總量 400,000 點，發完為止；額滿訊息在 LINE Pay 官方帳號的貼文專區公告",
+    "exclusions": [
+      "分期付款"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "本活動加碼6%點數回饋+國內外一般消費1%點數回饋；單筆最高200點",
+      "quota": "活動期間限量400,000點",
+      "cards": "綁定中國信託LINE Pay信用卡或中國信託LINE Pay簽帳金融卡"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-dogcatstar",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "汪喵星球官網滿 NT$1,000 享 5%",
+    "official_name": "汪喵星球 享最高 LINE POINTS 5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "汪喵星球加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 40,
+        "cap_period": "transaction",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購",
+      "行動支付"
+    ],
+    "merchants": [
+      "汪喵星球官網"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "LINE Pay"
+    ],
+    "requirements": [
+      "在汪喵星球官網用 LINE Pay 付款，並選這張卡",
+      "付款前先在 LINE Pay 同意「行銷資訊提供政策」",
+      "限台灣 LINE 帳號（帳號設定台灣手機門號）"
+    ],
+    "reward_usage": [
+      "加碼點數在付款成功 24 小時後陸續發放"
+    ],
+    "notes": [
+      "用 LINE POINTS 和 LINE Pay 優惠券折抵的部分沒有回饋",
+      "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
+    ],
+    "min_spend": 1000,
+    "min_spend_type": "single",
+    "quota": "活動期間總量 950,000 點，發完為止；額滿訊息在 LINE Pay 官方帳號的貼文專區公告",
+    "exclusions": [
+      "分期付款"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "本活動加碼4%點數回饋+國內外一般消費1%點數回饋；單筆最高40點",
+      "quota": "活動期間限量950,000點",
+      "cards": "綁定中國信託LINE Pay信用卡或中國信託LINE Pay簽帳金融卡"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-popocat",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "撥撥貓砂官網 10%",
+    "official_name": "撥撥貓砂 享 LINE POINTS 10%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "撥撥貓砂加碼",
+        "rate": 9,
+        "cap_type": "amount",
+        "cap": 300,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購"
+    ],
+    "merchants": [
+      "撥撥貓砂官網"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "在撥撥貓砂官網用這張卡付款，無低消"
+    ],
+    "reward_usage": [
+      "加碼點數在消費後 90 個營業日內發放"
+    ],
+    "notes": [
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：分期付款不適用"
+    ],
+    "min_spend": null,
+    "quota": null,
+    "exclusions": [
+      "實體門市和其他第三方平台"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "含國內一般消費 1% 基本回饋+加碼 9%回饋每人每月限300點",
+      "exclusions": "不適用於實體門市、或其他第三方平台之交易"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-petsmall",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "魚中魚滿 NT$1,500 享 4%",
+    "official_name": "魚中魚 享 LINE POINTS最高4%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "魚中魚加碼",
+        "rate": 3,
+        "cap_type": "amount",
+        "cap": 150,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "百貨"
+    ],
+    "merchants": [
+      "魚中魚貓狗水族大賣場（門市）"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "實體卡、LINE Pay、行動支付都可以"
+    ],
+    "reward_usage": [
+      "加碼點數在商店請款後 90 個營業日內發放"
+    ],
+    "notes": [
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
+    ],
+    "min_spend": 1500,
+    "min_spend_type": "single",
+    "quota": null,
+    "exclusions": [
+      "分期付款"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "含國內外一般消費1%回饋，加碼3%每人每月上限150點",
+      "exclusions": "分期交易恕不回饋",
+      "payment_methods": "不限實體卡消費，含以LINE Pay、行動支付及第三方支付等綁定消費"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-gooddoglife",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "好狗命滿 NT$1,800 享 5%",
+    "official_name": "好狗命 滿額享 LINE POINTS 5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "好狗命加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 180,
+        "cap_period": "month",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "百貨"
+    ],
+    "merchants": [
+      "好狗命寵物幸福生活城"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "實體卡、LINE Pay、行動支付都可以"
+    ],
+    "reward_usage": [
+      "加碼點數在商店請款後 90 個營業日內發放"
+    ],
+    "notes": [
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
+    ],
+    "min_spend": 1800,
+    "min_spend_type": "single",
+    "quota": null,
+    "exclusions": [
+      "分期付款"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "含國內外一般消費1%回饋，加碼4%每人每月上限180點",
+      "exclusions": "分期交易恕不回饋",
+      "payment_methods": "不限實體卡消費，含以LINE Pay、行動支付及第三方支付等綁定消費"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-gdd",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "好狗運週一到週五滿 NT$1,300 送 30 點",
+    "official_name": "好狗運 享 LINE POINTS 30點",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [],
+    "reward_text": "30 點",
+    "is_max_rate": false,
+    "channels": [
+      "百貨"
+    ],
+    "merchants": [
+      "好狗運貓狗福利中心（門市）"
+    ],
+    "regions": [],
+    "payment_methods": [],
+    "requirements": [
+      "刷卡前先把這張卡綁定台灣的 LINE Pay 帳號，沒綁定拿不到點數",
+      "限週一到週五",
+      "實體卡、LINE Pay、行動支付都可以"
+    ],
+    "reward_usage": [
+      "每人每月限一次",
+      "點數在商店請款後 90 天內發放"
+    ],
+    "notes": [
+      "中信回饋計劃：「中國信託 LINE Pay 卡」包含簽帳金融卡；活動說明沒有另外寫明",
+      "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
+    ],
+    "min_spend": 1300,
+    "min_spend_type": "single",
+    "quota": null,
+    "exclusions": [
+      "分期付款"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "reward_text": "單筆滿NT1,300元(含)以上，即享LINE POINTS 30點回饋，每人每月限回饋一次",
+      "requirements": "每週一~每週五持中國信託LINE Pay卡",
+      "exclusions": "分期交易恕不回饋"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-litomon",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "怪獸部落官網滿 NT$500 享 5%",
+    "official_name": "怪獸部落 享最高 LINE POINTS 5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "怪獸部落加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 30,
+        "cap_period": "transaction",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購",
+      "行動支付"
+    ],
+    "merchants": [
+      "怪獸部落官網"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "LINE Pay"
+    ],
+    "requirements": [
+      "在怪獸部落官網用 LINE Pay 付款，並選這張卡",
+      "付款前先在 LINE Pay 同意「行銷資訊提供政策」",
+      "限台灣 LINE 帳號（帳號設定台灣手機門號）"
+    ],
+    "reward_usage": [
+      "加碼點數在付款成功 24 小時後陸續發放"
+    ],
+    "notes": [
+      "用 LINE POINTS 和 LINE Pay 優惠券折抵的部分沒有回饋",
+      "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
+    ],
+    "min_spend": 500,
+    "min_spend_type": "single",
+    "quota": "活動期間總量 100,000 點，發完為止；額滿訊息在 LINE Pay 官方帳號的貼文專區公告",
+    "exclusions": [
+      "分期付款"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "本活動加碼4%點數回饋+國內外一般消費1%點數回饋；單筆最高30點",
+      "quota": "活動期間限量100,000點",
+      "cards": "綁定中國信託LINE Pay信用卡或中國信託LINE Pay簽帳金融卡"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-heromama",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "HeroMama 官網滿 NT$300 享 5%",
+    "official_name": "HeroMama 享最高 LINE POINTS 5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "HeroMama 加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 30,
+        "cap_period": "transaction",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購",
+      "行動支付"
+    ],
+    "merchants": [
+      "HeroMama 官網"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "LINE Pay"
+    ],
+    "requirements": [
+      "在 HeroMama 官網用 LINE Pay 付款，並選這張卡",
+      "付款前先在 LINE Pay 同意「行銷資訊提供政策」",
+      "限台灣 LINE 帳號（帳號設定台灣手機門號）"
+    ],
+    "reward_usage": [
+      "加碼點數在付款成功 24 小時後陸續發放"
+    ],
+    "notes": [
+      "用 LINE POINTS 和 LINE Pay 優惠券折抵的部分沒有回饋",
+      "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
+    ],
+    "min_spend": 300,
+    "min_spend_type": "single",
+    "quota": "活動期間總量 100,000 點，發完為止；額滿訊息在 LINE Pay 官方帳號的貼文專區公告",
+    "exclusions": [
+      "分期付款"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "本活動加碼4%點數回饋+國內外一般消費1%點數回饋；單筆最高30點",
+      "quota": "活動期間限量100,000點",
+      "cards": "綁定中國信託LINE Pay信用卡或中國信託LINE Pay簽帳金融卡"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-ladynpet",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "超凝小姐官網滿 NT$300 享 5%",
+    "official_name": "超凝小姐 享最高 LINE POINTS 5%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "超凝小姐加碼",
+        "rate": 4,
+        "cap_type": "amount",
+        "cap": 30,
+        "cap_period": "transaction",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購",
+      "行動支付"
+    ],
+    "merchants": [
+      "超凝小姐官網"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "LINE Pay"
+    ],
+    "requirements": [
+      "在超凝小姐官網用 LINE Pay 付款，並選這張卡",
+      "付款前先在 LINE Pay 同意「行銷資訊提供政策」",
+      "限台灣 LINE 帳號（帳號設定台灣手機門號）"
+    ],
+    "reward_usage": [
+      "加碼點數在付款成功 24 小時後陸續發放"
+    ],
+    "notes": [
+      "用 LINE POINTS 和 LINE Pay 優惠券折抵的部分沒有回饋",
+      "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
+    ],
+    "min_spend": 300,
+    "min_spend_type": "single",
+    "quota": "活動期間總量 100,000 點，發完為止；額滿訊息在 LINE Pay 官方帳號的貼文專區公告",
+    "exclusions": [
+      "分期付款"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "本活動加碼4%點數回饋+國內外一般消費1%點數回饋；單筆最高30點",
+      "quota": "活動期間限量100,000點",
+      "cards": "綁定中國信託LINE Pay信用卡或中國信託LINE Pay簽帳金融卡"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
+  },
+  {
+    "id": "ctbc-2027-linepay-petstimes",
+    "bank": "ctbc",
+    "cards": [
+      "ctbc-line-pay",
+      "ctbc-line-pay-debit"
+    ],
+    "tiers": null,
+    "group": null,
+    "title": "毛孩時代官網滿 NT$2,700 享 8%",
+    "official_name": "毛孩時代 享最高 LINE POINTS 8%",
+    "source_url": null,
+    "kind": "reward",
+    "audience": "existing",
+    "reward_unit": "LINE POINTS",
+    "components": [
+      {
+        "label": "國內外一般消費",
+        "rate": 1,
+        "cap_type": "none",
+        "cap": null,
+        "cap_period": null,
+        "needs_registration": false
+      },
+      {
+        "label": "毛孩時代加碼",
+        "rate": 7,
+        "cap_type": "amount",
+        "cap": 360,
+        "cap_period": "transaction",
+        "needs_registration": false
+      }
+    ],
+    "reward_text": null,
+    "is_max_rate": true,
+    "channels": [
+      "網購",
+      "行動支付"
+    ],
+    "merchants": [
+      "毛孩時代官網"
+    ],
+    "regions": [],
+    "payment_methods": [
+      "LINE Pay"
+    ],
+    "requirements": [
+      "在毛孩時代官網用 LINE Pay 付款，並選這張卡",
+      "付款前先在 LINE Pay 同意「行銷資訊提供政策」",
+      "限台灣 LINE 帳號（帳號設定台灣手機門號）"
+    ],
+    "reward_usage": [
+      "加碼點數在付款成功 24 小時後陸續發放"
+    ],
+    "notes": [
+      "用 LINE POINTS 折抵的部分沒有回饋",
+      "中信回饋計劃：折扣、禮券、儲值卡和店內點數折抵的部分不算進滿額；內容如有變動，以活動地點公告為準"
+    ],
+    "min_spend": 2700,
+    "min_spend_type": "single",
+    "quota": "活動期間總量 300,000 點，發完為止；額滿訊息在 LINE Pay 官方帳號的貼文專區公告",
+    "exclusions": [
+      "分期付款"
+    ],
+    "stacking": null,
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31",
+    "registration": null,
+    "evidence": {
+      "components": "本活動加碼7%點數回饋+國內外一般消費1%點數回饋；單筆最高360點",
+      "quota": "活動期間限量300,000點",
+      "cards": "綁定中國信託LINE Pay信用卡或中國信託LINE Pay簽帳金融卡"
+    },
+    "updated_at": "2027-01-02T03:20:00+08:00"
   },
   {
     "id": "ctbc-2027q1-linepay-debit-korea-food",
