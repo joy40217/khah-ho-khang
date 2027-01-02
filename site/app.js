@@ -184,7 +184,10 @@ function dateText(s) {
 function periodText({ start_date: start, end_date: end }) {
   if (!start && !end) return '活動期間未載明';
   if (!end) return `${dateText(start)} 起・結束日未載明`;
-  return start ? `${dateText(start)}–${dateText(end)}` : `至 ${dateText(end)}・開始日未載明`;
+  if (!start) return `至 ${dateText(end)}・開始日未載明`;
+  // 跨年的活動兩邊都寫年份，只有一邊寫會看不出在哪一年結束。
+  const text = start.slice(0, 4) === end.slice(0, 4) ? dateText : (s) => s.split('-').map(Number).join('/');
+  return `${text(start)}–${text(end)}`;
 }
 
 function daysText(s) {
@@ -195,7 +198,7 @@ function daysText(s) {
 
 const bankName = (id) => db.banks.find((b) => b.id === id)?.name ?? id;
 // 銀行限制連結時，只有這些主辦方自己的活動網頁可以放連結。增加前先看對方的網站條款，測試裡的 EVENT_HOSTS 也要一起改。
-const EVENT_SITES = { 'web-tw-pay.line.me': 'LINE Pay 活動網頁', 'www.shopback.com.tw': 'ShopBack 專區' };
+const EVENT_SITES = { 'web-tw-pay.line.me': 'LINE Pay 活動網頁', 'www.shopback.com.tw': 'ShopBack 專區', 'www.npcgas.com.tw': '全國加油站活動網頁' };
 const linkNote = (id) => db.banks.find((b) => b.id === id)?.link_note ?? null;
 const cardName = (card) => `${bankName(card.bank)} ${card.name}`;
 // 同一則優惠的卡片都屬於同一家銀行，銀行名稱只寫一次。
@@ -1153,6 +1156,11 @@ async function start() {
       `最後更新 ${twDate(Date.parse(info.updated_at)).replaceAll('-', '/')}・收錄 ${db.cards.length} 張卡`;
     render();
     searchInput.addEventListener('input', render);
+    document.getElementById('search-clear').addEventListener('click', () => {
+      searchInput.value = '';
+      render();
+      searchInput.focus();
+    });
   } catch (error) {
     console.error(error);
     app.replaceChildren(h('p', { class: 'empty' }, '讀不到優惠資料，請稍後重新整理。'));

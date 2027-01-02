@@ -62,5 +62,12 @@
   ["台灣中油", "CPC"],
   ["台灣虎航", "虎航", "Tigerair"],
   ["雄獅旅遊", "Lion Travel"],
-  ["SUICA", "西瓜卡"]
+  ["SUICA", "西瓜卡"],
+  ["易遊網", "ezTravel"],
+  ["Klook", "客路"],
+  ["Hotels.com", "好訂網"],
+  ["KKday", "酷遊天"],
+  ["酷遊卡", "Aircool"],
+  ["全國加油站", "NPC"],
+  ["全國特急電", "POWER EXPRESS", "特急電"]
 ]

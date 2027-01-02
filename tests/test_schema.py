@@ -36,7 +36,7 @@ GROUP_SAME = [
 ]
 
 # 銀行限制連結時，source_url 只能放這些主辦方的活動網頁，和 app.js 的 EVENT_SITES 相同。
-EVENT_HOSTS = {"web-tw-pay.line.me", "www.shopback.com.tw"}
+EVENT_HOSTS = {"web-tw-pay.line.me", "www.shopback.com.tw", "www.npcgas.com.tw"}
 BANK = {"id": "x", "name": "測試銀行", "link_note": None}
 CARD = {
     "id": "x-card", "bank": "x", "name": "測試卡", "tiers": ["御璽卡", "晶緻卡"], "reward_unit": "現金",

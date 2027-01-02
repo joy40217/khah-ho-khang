@@ -10,7 +10,7 @@
 - 欄位已鎖定在 `schema/promo.schema.json`（2026-12-28 使用者確認）。
 - 2026-12-28 決定不做爬蟲，改為人工維護。
 - 階段 2（人工維護工具）：檔案都已完成。`main` 的保護規則在 GitHub 設定，不在 repo 內。已完成卡片查核欄位與格式檢查、網頁標示、issue 表單、Google 表單、每週查核提醒、PR 自動檢查。
-- 階段 3（真實資料與公開）：進行中。已整理永豐保倍卡、三井 OUTLET 聯名卡、DAWHO 簽帳金融卡、DAWHO 信用卡、幣倍卡、星展傳說對決聯名卡、中信中油聯名卡，以及中信 LINE Pay 信用卡（主要優惠和餐廳、購物、美妝、居家、交通、運動、寵物商家，旅遊商家之後補上）、中信 LINE Pay 簽帳金融卡。repo 已公開，網站由 `deploy.yml` 部署到 <https://joy40217.github.io/khah-ho-khang/>。
+- 階段 3（真實資料與公開）：進行中。已整理永豐保倍卡、三井 OUTLET 聯名卡、DAWHO 簽帳金融卡、DAWHO 信用卡、幣倍卡、星展傳說對決聯名卡、中信中油聯名卡，以及中信 LINE Pay 信用卡、中信 LINE Pay 簽帳金融卡。repo 已公開，網站由 `deploy.yml` 部署到 <https://joy40217.github.io/khah-ho-khang/>。
 - 階段 4（試跑一季後檢討）：尚未開始。
 
 ## 指令
@@ -159,7 +159,7 @@ py -3.13 -m venv .venv          # 只需做一次
 
 - 條款限制連結的銀行，網頁不放任何指向該銀行的連結（官網公告、登錄頁都是），改為註明該平台的原則，請使用者自行到官網查詢。
 - 銀行的 `link_note` 有值時，網頁顯示這段說明，不顯示連結。該銀行的 `source_url`、`registration.url` 填 `null`，`review_urls` 留空，網址只留在 issue。測試會檢查。
-- 例外：活動由其他單位主辦，且對方的條款沒有限制連結時，`source_url` 可以放主辦方的活動網頁（目前有 LINE Pay 和 ShopBack，2027-01-01 查看條款）。可用的網站列在 `app.js` 的 `EVENT_SITES` 和 `test_schema.py` 的 `EVENT_HOSTS`，要一起改。補連結不算內容變更，不改 `updated_at`。
+- 例外：活動由其他單位主辦，且對方的條款沒有限制連結時，`source_url` 可以放主辦方的活動網頁（目前有 LINE Pay、ShopBack 和全國加油站，2027-01-01 至 01-02 查看條款）。可用的網站列在 `app.js` 的 `EVENT_SITES` 和 `test_schema.py` 的 `EVENT_HOSTS`，要一起改。補連結不算內容變更，不改 `updated_at`。
 - 收錄新銀行前先看網站條款。這是對條款的理解，不是法律意見。
 
 ### 定期查核
