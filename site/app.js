@@ -89,6 +89,7 @@ function save(key, value, quiet = false) {
 function setRegistered(promos, key, value, from) {
   const card = from.closest('.promo');
   const before = [from, card].map((el) => el.getBoundingClientRect().top);
+  const index = sameScope(card).indexOf(card);
   registered = { ...load(REGISTERED_KEY, registered) };
   for (const promo of promos) {
     if (value) registered[key(promo)] = true;
@@ -96,13 +97,15 @@ function setRegistered(promos, key, value, from) {
   }
   save(REGISTERED_KEY, registered);
   render();
-  keepInView(card, from.dataset.focus, before, promos);
+  keepInView(card, index, from.dataset.focus, before, promos);
 }
 
-// 整張都移走時不捲動，接著處理下一則。
-function keepInView(card, focus, [fromTop, cardTop], moved) {
-  const { key, scope, ids } = card.dataset;
-  const shown = [...document.querySelectorAll('.promo')].filter((el) => el.dataset.scope === scope);
+// 列在同一區的優惠卡片。
+const sameScope = (card) => [...document.querySelectorAll('.promo')].filter((el) => el.dataset.scope === card.dataset.scope);
+
+function keepInView(card, index, focus, [fromTop, cardTop], moved) {
+  const { key, ids } = card.dataset;
+  const shown = sameScope(card);
   const same = shown.find((el) => el.dataset.key === key);
   if (same) {
     // 按的那一列還在就固定那一列，不在就固定整張卡。
@@ -115,7 +118,14 @@ function keepInView(card, focus, [fromTop, cardTop], moved) {
   // 整組只剩一家時會變成另一張卡，把它移到畫面中間並標示。
   const left = ids.split(' ').find((id) => !moved.some((p) => p.id === id));
   const rest = left && shown.find((el) => el.dataset.ids.split(' ').includes(left));
-  if (rest) showItems([rest], rest.querySelector('.act-end input, .dots'));
+  if (rest) {
+    showItems([rest], rest.querySelector('.act-end input, .dots'));
+    return;
+  }
+  // 整張都移走時不捲動，接著處理下一則。這一區沒有其他優惠時，鍵盤焦點回到切換列。
+  if (document.activeElement !== document.body) return;
+  const next = shown[Math.min(index, shown.length - 1)]?.querySelector('.act-end input, .dots, .more');
+  (next ?? document.querySelector('.tabs [aria-pressed="true"]'))?.focus({ preventScroll: true });
 }
 
 // 略過已經下架的卡片，否則「只看擁有的卡」會變成空白。
@@ -492,6 +502,9 @@ function tick(text, promo, key, checked, onchange) {
 const doneTick = (promo, reg) => tick('已登錄', promo, `reg:${promo.id}`, reg.state === 'done',
   (value, from) => setRegistered([promo], (p) => registrationKey(p, now()), value, from));
 
+// 標記時算在現在這次開放；取消時要清掉畫面上看到的那一次，網頁開著跨過開放時間也不會清錯。
+const fullMark = (value) => (promo) => fullKey(promo, value ? now() : drawnAt);
+
 const canRegister = (reg) => ['open', 'waiting', 'full'].includes(reg.state);
 
 // 全站共用一個選單，放在 body 才不會被優惠卡片的邊緣切掉。
@@ -584,7 +597,7 @@ function memberList(promo, states, groupReg, detailKey) {
           canRegister(reg) && tick('沒興趣', member, `ignore:${member.id}`, ignored,
             (value, from) => setRegistered([member], ignoreKey, value, from)),
           !ignored && canBeFull(member, reg.state) && tick('已額滿', member, `full:${member.id}`, reg.state === 'full',
-            (value, from) => setRegistered([member], (p) => fullKey(p, now()), value, from)),
+            (value, from) => setRegistered([member], fullMark(value), value, from)),
           !ignored && ['open', 'done'].includes(reg.state) && doneTick(member, reg))),
       (reg.state !== groupReg.state || (reg.reopened && !groupReg.reopened)) && reg.state !== 'done' && h('div', { class: `status ${text.tone || ''}` }, text.text),
       details);
@@ -663,6 +676,7 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
   // 標過已額滿的也不算，才不會被改成已登錄。單則優惠用旁邊的勾選框。
   const registrable = members ? wanted.filter((s) => ['open', 'done'].includes(s.reg.state)) : [];
   const limited = wanted.filter((s) => canBeFull(s.promo, s.reg.state));
+  const allFull = limited.every((s) => s.reg.state === 'full');
   const checkbox = ticks && !members && !ignored && ['open', 'done'].includes(reg.state);
   const whole = members ? '皆' : '';
   // 放在「已登錄」旁邊的「⋯」選單，已經選過的改成取消。
@@ -672,7 +686,7 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
   };
   const choices = [
     choice('已登錄', registrable, (p) => registrationKey(p, now()), registrable.every((s) => s.reg.state === 'done')),
-    choice('已額滿', limited, (p) => fullKey(p, now()), limited.every((s) => s.reg.state === 'full')),
+    choice('已額滿', limited, fullMark(!allFull), allFull),
     choice('不符資格', skippable, skipKey, skippable.every((s) => s.reg.state === 'skipped')),
     choice('沒興趣', ignorable, ignoreKey, ignored),
   ].filter(Boolean);
@@ -1092,10 +1106,10 @@ function searchPage(query) {
 
 // 登錄多半在整點開放，換了小時就要重畫。
 const hourOf = (ms) => Math.floor(ms / 36e5);
-let drawnOn = null;
+let drawnAt = null;
 
 function render() {
-  drawnOn = hourOf(now());
+  drawnAt = now();
   const focus = document.activeElement?.dataset?.focus;
   const query = searchInput.value.trim();
   if (mine.size === 0) ui.picking = true;
@@ -1220,7 +1234,7 @@ window.addEventListener('storage', (e) => {
 
 // 手機上的網頁常留在背景，過一陣子再打開時重畫，日期、登錄狀態和每月更換的優惠碼才會正確。
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && drawnOn && drawnOn !== hourOf(now())) render();
+  if (!document.hidden && drawnAt && hourOf(drawnAt) !== hourOf(now())) render();
 });
 
 const showOffline = () => { document.getElementById('offline').hidden = navigator.onLine; };
