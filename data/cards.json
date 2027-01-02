@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T03:36:10+08:00",
+  "updated_at": "2027-01-02T06:54:21+08:00",
   "banks": [
     {
       "id": "sinopac",
@@ -40,7 +40,7 @@
       "fee_waiver": "首年免。之後符合一項即可：電子帳單並取消紙本；代繳保費一次（年費說明只列指定壽險）；年刷 12 次，或滿 NT$36,000（白金 12,000、Visa 御璽 150,000）。白金卡年費 NT$1,500",
       "review_urls": [],
       "review_cycle": "half",
-      "checked_at": "2026-12-28"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "sinopac-mitsui-outlet",

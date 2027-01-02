@@ -95,20 +95,27 @@
     "requirements": [
       "從未持有永豐信用卡，或已停卡滿 6 個月",
       "申請期間至 2027/6/30，2027/7/15 前核卡",
-      "核卡後 30 天內一般消費滿 NT$2,000，或綁定指定行動支付滿 NT$1,000"
+      "核卡後 30 天內一般消費累積滿 NT$2,000，或綁定指定行動支付累積滿 NT$1,000"
     ],
-    "reward_usage": [],
-    "min_spend": null,
+    "reward_usage": [
+      "每戶限領一份",
+      "收到通知簡訊後，次月底前到永豐大咖 DACARD APP 或活動網頁兌換",
+      "選購物金的話，兌換後 3 個月內要完成一筆滿 NT$500 的一般消費"
+    ],
+    "min_spend": 1000,
+    "min_spend_type": "total",
+    "min_spend_from": true,
     "quota": null,
     "exclusions": [
-      "以卡片的一卡通或悠遊卡功能消費"
+      "以卡片的一卡通或悠遊卡功能消費",
+      "JCB 卡不適用 Samsung Pay"
     ],
-    "stacking": "每戶限領一份，不能和永豐其他新戶活動重複領取",
+    "stacking": "不能和永豐其他新戶活動重複領取",
     "start_date": "2027-01-01",
     "end_date": "2027-06-30",
     "registration": null,
     "evidence": {},
-    "updated_at": "2026-12-28T03:46:18+08:00"
+    "updated_at": "2027-01-02T06:54:21+08:00"
   },
   {
     "id": "sinopac-2027h1-newcard-711",
@@ -159,7 +166,8 @@
     },
     "evidence": {
       "registration": "需登錄",
-      "tiers": "保倍鈦金卡(mastercard)正卡"
+      "tiers": "保倍鈦金卡(mastercard)正卡",
+      "min_spend": "累積消費滿888元"
     },
     "updated_at": "2026-12-28T20:54:41+08:00"
   },
@@ -203,18 +211,22 @@
       "申請期間至 2027/6/30，2027/7/15 前核卡",
       "核卡後 30 日內完成消費"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "限回饋一次"
+    ],
     "min_spend": 600,
     "min_spend_type": "total",
     "quota": null,
     "exclusions": [
       "JCB 卡不適用 Samsung Pay"
     ],
-    "stacking": "可和新戶首刷禮一起拿，限回饋一次",
+    "stacking": "可和新戶首刷禮一起拿",
     "start_date": "2027-01-01",
     "end_date": "2027-06-30",
     "registration": null,
-    "evidence": {},
+    "evidence": {
+      "min_spend": "一般消費累積滿600元"
+    },
     "updated_at": "2026-12-28T21:02:49+08:00"
   },
   {
@@ -313,15 +325,19 @@
     "requirements": [
       "從未持有永豐信用卡，或已停卡滿 6 個月",
       "申請期間至 2026/12/31，2027/1/15 前核卡",
-      "核卡後 30 天內一般消費滿 NT$2,000，或綁定指定行動支付滿 NT$1,000"
+      "核卡後 30 天內一般消費累積滿 NT$2,000，或綁定指定行動支付累積滿 NT$1,000"
     ],
-    "reward_usage": [],
-    "min_spend": null,
+    "reward_usage": [
+      "每戶限領一份"
+    ],
+    "min_spend": 1000,
+    "min_spend_type": "total",
+    "min_spend_from": true,
     "quota": null,
     "exclusions": [
       "以卡片的一卡通或悠遊卡功能消費"
     ],
-    "stacking": "每戶限領一份，不能和永豐其他新戶活動重複領取",
+    "stacking": "不能和永豐其他新戶活動重複領取",
     "start_date": "2026-07-01",
     "end_date": "2026-12-31",
     "registration": null,
@@ -421,14 +437,16 @@
       "申請期間至 2026/12/31，2027/1/15 前核卡",
       "核卡後 30 日內完成消費"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "限回饋一次"
+    ],
     "min_spend": 600,
     "min_spend_type": "total",
     "quota": null,
     "exclusions": [
       "JCB 卡不適用 Samsung Pay"
     ],
-    "stacking": "可和新戶首刷禮一起拿，限回饋一次",
+    "stacking": "可和新戶首刷禮一起拿",
     "start_date": "2026-07-01",
     "end_date": "2026-12-31",
     "registration": null,
@@ -463,10 +481,11 @@
     "payment_methods": [],
     "requirements": [
       "限正卡持卡人",
-      "每累計滿 NT$888 有一次抽獎機會",
       "每季結束前完成登錄，才有該季的抽獎資格；登錄一次即可，不能補登"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "每累計滿 NT$888 有一次抽獎機會"
+    ],
     "min_spend": 888,
     "min_spend_type": "total",
     "quota": "每季抽出 6 名",
@@ -534,7 +553,9 @@
     ],
     "merchants": [],
     "regions": [],
-    "payment_methods": [],
+    "payment_methods": [
+      "一次付清"
+    ],
     "requirements": [],
     "reward_usage": [],
     "min_spend": null,
@@ -550,7 +571,7 @@
     "evidence": {
       "components": "1.2%現金回饋無上限"
     },
-    "updated_at": "2026-12-28T03:46:18+08:00"
+    "updated_at": "2027-01-02T08:57:54+08:00"
   },
   {
     "id": "sinopac-2027h1-insurance-installment",
@@ -576,13 +597,15 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
-      "滿 NT$3,000 可分 3 期、滿 NT$6,000 可分 6 期、滿 NT$12,000 可分 12 期",
       "結帳日前自行申請不用登錄；自動分 12 期須先登錄，單筆滿 NT$12,000",
       "須先同意分期約定事項"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "單筆滿 NT$3,000 可分 3 期，滿 NT$6,000 可分 3 或 6 期，滿 NT$12,000 可分 3、6 或 12 期"
+    ],
     "min_spend": 3000,
     "min_spend_type": "single",
+    "min_spend_from": true,
     "quota": null,
     "exclusions": [
       "玉山人壽（含原三商美邦人壽）的非傳統型壽險"
@@ -591,7 +614,9 @@
     "start_date": "2027-01-01",
     "end_date": "2027-06-30",
     "registration": null,
-    "evidence": {},
+    "evidence": {
+      "min_spend": "單筆金額新台幣3,000~5,999元：可辦理3期分期"
+    },
     "updated_at": "2026-12-28T04:23:40+08:00"
   },
   {
@@ -602,14 +627,14 @@
     ],
     "tiers": null,
     "group": null,
-    "title": "一般消費紅利 5 倍",
+    "title": "一般消費紅利最高 5 倍",
     "official_name": "紅利點數最高5倍回饋",
     "source_url": null,
     "kind": "reward",
     "audience": "existing",
     "reward_unit": "紅利點數",
     "components": [],
-    "reward_text": "NT$30 最高 5 點",
+    "reward_text": "NT$30 最高 5 點（當期帳單滿 NT$80,000）",
     "is_max_rate": true,
     "channels": [
       "一般消費"
@@ -618,11 +643,13 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [],
-    "reward_usage": [],
+    "reward_usage": [
+      "依當期帳單的一般消費金額計算：未滿 NT$10,000 為 1 倍（NT$30＝1 點），NT$10,000–79,999 為 2 倍，NT$80,000 以上為 5 倍"
+    ],
     "min_spend": null,
     "quota": null,
     "exclusions": [
-      "已享 1.2% 回饋的保費",
+      "已享{sinopac-2027h1-insurance-cash}的保費",
       "分期交易"
     ],
     "stacking": "與{sinopac-2027h1-general-installment}二選一",
@@ -632,7 +659,7 @@
     "evidence": {
       "reward_text": "最高享5倍回饋(含原1倍)"
     },
-    "updated_at": "2026-12-28T03:46:18+08:00"
+    "updated_at": "2027-01-02T06:54:21+08:00"
   },
   {
     "id": "sinopac-2027h1-general-installment",
@@ -706,17 +733,18 @@
     "payment_methods": [],
     "requirements": [
       "出發前用這張卡付大眾運輸全額票款，或 80% 以上團費",
-      "保險事故發生時，卡片仍須有效",
+      "保險事故發生時，卡片仍須有效"
+    ],
+    "reward_usage": [
       "搭乘大眾運輸期間的意外身故或失能最高 2,000 萬，傷害醫療最高 30 萬",
       "班機延誤 4 小時以上或行李延誤 6 小時以上，每人各最高 NT$10,000；行李遺失最高 NT$30,000",
       "旅行文件遺失最高 NT$10,000；劫機每日 NT$5,000",
       "配偶和受扶養、未滿 25 歲的未婚子女也有保障；延誤和行李的保障另含父母"
     ],
-    "reward_usage": [],
     "min_spend": null,
     "quota": null,
     "exclusions": [
-      "保倍卡的白金卡（保額較低，另列一則）",
+      "保倍卡的白金卡，請看{sinopac-2027-travel-insurance-platinum}",
       "只刷機場稅、燃油費等附加費用",
       "用折價券或兌換券抵付票款",
       "單獨刷卡搭乘的國內捷運、公車、客運和纜車"
@@ -758,16 +786,17 @@
     "payment_methods": [],
     "requirements": [
       "出發前用這張卡付大眾運輸全額票款，或 80% 以上團費",
-      "保險事故發生時，卡片仍須有效",
+      "保險事故發生時，卡片仍須有效"
+    ],
+    "reward_usage": [
       "搭乘大眾運輸期間的意外身故或失能最高 500 萬，傷害醫療最高 10 萬",
       "班機延誤 4 小時以上或行李延誤 6 小時以上，每人各最高 NT$7,000；行李遺失最高 NT$20,000",
-      "配偶和受扶養、未滿 25 歲的未婚子女也有保障；延誤和行李的保障另含父母"
+      "配偶和受扶養、未滿 25 歲的未婚子女也有保障；延誤和行李的保障另含父母",
+      "沒有旅行文件遺失和劫機的保障"
     ],
-    "reward_usage": [],
     "min_spend": null,
     "quota": null,
     "exclusions": [
-      "旅行文件遺失和劫機（沒有這兩項保障）",
       "只刷機場稅、燃油費等附加費用",
       "用折價券或兌換券抵付票款",
       "單獨刷卡搭乘的國內捷運、公車、客運和纜車"
@@ -811,20 +840,23 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
-      "用這張卡付本人出國機票全額，或 80% 以上團費，單筆滿 NT$20,000",
+      "用這張卡付本人出國機票全額，或 80% 以上團費",
       "刷卡後 90 天內使用，且店家已請款入帳",
-      "進出場都要用同一張實體卡過卡，不能用 Apple Pay 或 Google Pay",
-      "桃園機場：大園、連統停車場；小港機場：大程停車場。車位停滿為止"
+      "進出場都要用同一張實體卡過卡，不能用 Apple Pay 或 Google Pay"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "每次停車只能用一張卡",
+      "桃園機場：大園、連統停車場；小港機場：大程停車場。車位停滿為止",
+      "連統停車場不留車鑰匙時，每天另收 NT$100 現金",
+      "正附卡的次數合併計算"
+    ],
     "min_spend": 20000,
     "min_spend_type": "single",
     "quota": null,
     "exclusions": [
-      "超過 5 天的停車費",
-      "連統停車場不留車鑰匙時，每天另收 NT$100 現金"
+      "超過 5 天的停車費"
     ],
-    "stacking": "正附卡的次數合併計算；每次停車只能用一張卡",
+    "stacking": null,
     "start_date": "2027-01-01",
     "end_date": "2027-12-31",
     "registration": null,
@@ -872,7 +904,7 @@
     ],
     "payment_methods": [],
     "requirements": [
-      "每季在日本、韓國、泰國的實體店消費累計滿 NT$30,000",
+      "在日本、韓國、泰國的實體店消費，金額每季累計",
       "以本人的永豐銀行帳戶自動扣繳卡費"
     ],
     "reward_usage": [],
@@ -1015,7 +1047,7 @@
     ],
     "payment_methods": [],
     "requirements": [
-      "每季在日本、韓國、泰國的實體店消費累計滿 NT$30,000",
+      "在日本、韓國、泰國的實體店消費，金額每季累計",
       "以本人的永豐或京城銀行帳戶自動扣繳卡費"
     ],
     "reward_usage": [],
@@ -1090,11 +1122,10 @@
     ],
     "regions": [],
     "payment_methods": [],
-    "requirements": [
-      "每期帳單的館內消費累計滿 NT$30,000 為 1%，未滿為 0.5%，正附卡合併計算",
-      "館外消費一律 0.3%"
-    ],
+    "requirements": [],
     "reward_usage": [
+      "每期帳單的館內消費累計滿 NT$30,000 為 1%，未滿為 0.5%，正附卡合併計算",
+      "館外消費一律 0.3%",
       "1 豐點＝NT$1，每 100 點為單位兌換"
     ],
     "min_spend": null,
@@ -1156,11 +1187,10 @@
     ],
     "regions": [],
     "payment_methods": [],
-    "requirements": [
-      "每期帳單的館內消費累計滿 NT$30,000 為 1%，未滿為 0.5%，正附卡合併計算",
-      "館外消費一律 0.3%"
-    ],
+    "requirements": [],
     "reward_usage": [
+      "每期帳單的館內消費累計滿 NT$30,000 為 1%，未滿為 0.5%，正附卡合併計算",
+      "館外消費一律 0.3%",
       "1 豐點＝NT$1，每 100 點為單位兌換"
     ],
     "min_spend": null,
@@ -1205,23 +1235,27 @@
     "requirements": [
       "從未持有永豐信用卡，或已停卡滿 6 個月",
       "申請期間至 2027/6/30，2027/7/15 前核卡",
-      "核卡後 30 天內一般消費滿 NT$2,000，或綁定指定行動支付滿 NT$1,000"
+      "核卡後 30 天內一般消費累積滿 NT$2,000，或綁定指定行動支付累積滿 NT$1,000"
     ],
     "reward_usage": [
+      "每戶限領一份",
+      "收到通知簡訊後，次月底前到永豐大咖 DACARD APP 或活動網頁兌換",
       "選館內刷卡金的話，兌換後 3 個月內要在館內單筆消費滿 NT$500"
     ],
-    "min_spend": null,
+    "min_spend": 1000,
+    "min_spend_type": "total",
+    "min_spend_from": true,
     "quota": null,
     "exclusions": [
       "以卡片的一卡通或悠遊卡功能消費",
       "JCB 卡不適用 Samsung Pay"
     ],
-    "stacking": "每戶限領一份，不能和永豐其他新戶活動重複領取",
+    "stacking": "不能和永豐其他新戶活動重複領取",
     "start_date": "2027-01-01",
     "end_date": "2027-06-30",
     "registration": null,
     "evidence": {},
-    "updated_at": "2026-12-28T21:02:49+08:00"
+    "updated_at": "2027-01-02T06:54:21+08:00"
   },
   {
     "id": "sinopac-2027h1-mop-existing-new",
@@ -1253,7 +1287,7 @@
     "requirements": [
       "已有永豐信用卡，但沒辦過這張卡",
       "申請期間至 2027/6/30，2027/7/15 前核卡",
-      "核卡後 30 天內在館內累計滿 NT$1,000"
+      "核卡後 30 天內在館內消費"
     ],
     "reward_usage": [],
     "min_spend": 1000,
@@ -1296,18 +1330,21 @@
     "requirements": [
       "從未持有永豐信用卡，或已停卡滿 6 個月",
       "申請期間至 2026/12/31，2027/1/15 前核卡",
-      "核卡後 30 天內一般消費滿 NT$2,000，或綁定指定行動支付滿 NT$1,000"
+      "核卡後 30 天內一般消費累積滿 NT$2,000，或綁定指定行動支付累積滿 NT$1,000"
     ],
     "reward_usage": [
+      "每戶限領一份",
       "選館內刷卡金的話，兌換後 3 個月內要在館內單筆消費滿 NT$500"
     ],
-    "min_spend": null,
+    "min_spend": 1000,
+    "min_spend_type": "total",
+    "min_spend_from": true,
     "quota": null,
     "exclusions": [
       "以卡片的一卡通或悠遊卡功能消費",
       "JCB 卡不適用 Samsung Pay"
     ],
-    "stacking": "每戶限領一份，不能和永豐其他新戶活動重複領取",
+    "stacking": "不能和永豐其他新戶活動重複領取",
     "start_date": "2026-07-01",
     "end_date": "2026-12-31",
     "registration": null,
@@ -1344,7 +1381,7 @@
     "requirements": [
       "已有永豐信用卡，但沒辦過這張卡",
       "申請期間至 2026/12/31，2027/1/15 前核卡",
-      "核卡後 30 天內在館內累計滿 NT$1,000"
+      "核卡後 30 天內在館內消費"
     ],
     "reward_usage": [],
     "min_spend": 1000,
@@ -1353,7 +1390,7 @@
     "exclusions": [
       "館內不開立 MITSUI OUTLET PARK 發票的店舖，例如 UNIQLO、GU、MUJI、星巴克、7-ELEVEN"
     ],
-    "stacking": "不能和新戶首刷禮併用",
+    "stacking": "不能和{sinopac-2026h2-mop-welcome}併用",
     "start_date": "2026-07-01",
     "end_date": "2026-12-31",
     "registration": null,
@@ -1431,11 +1468,12 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
+      "離場前到繳費機過卡折抵"
+    ],
+    "reward_usage": [
       "每卡每日限用一次",
-      "離場前到繳費機過卡折抵",
       "超過 2 小時的部分要另外付費"
     ],
-    "reward_usage": [],
     "min_spend": null,
     "quota": null,
     "exclusions": [],
@@ -1474,13 +1512,15 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
-      "單筆滿 NT$3,000 可分 3 期、滿 NT$6,000 可分 3 或 6 期",
       "限零售店舖，並使用永豐銀行刷卡機",
       "結帳前先告知店員"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "單筆滿 NT$3,000 可分 3 期、滿 NT$6,000 可分 3 或 6 期"
+    ],
     "min_spend": 3000,
     "min_spend_type": "single",
+    "min_spend_from": true,
     "quota": null,
     "exclusions": [
       "沒有提供分期的店舖",
@@ -1519,16 +1559,19 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
+      "限當日消費"
+    ],
+    "reward_usage": [
       "當日累計滿 NT$15,000 送岩盤浴 60 分鐘體驗券",
-      "累計滿 NT$50,000 送足底舞桑課程 60 分鐘體驗券",
+      "當日累計滿 NT$50,000 送足底舞桑課程 60 分鐘體驗券",
       "憑聯名卡、發票、銷貨明細和簽單到Ⅰ館 1F 服務台兌換"
     ],
-    "reward_usage": [],
     "notes": [
       "商場 APP 會員另有抵用券和抽獎，請看商場公告"
     ],
     "min_spend": 15000,
     "min_spend_type": "total",
+    "min_spend_from": true,
     "quota": "岩盤浴 50 份、足底課程 20 份",
     "exclusions": [],
     "stacking": null,
@@ -1564,13 +1607,16 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
+      "限當日消費"
+    ],
+    "reward_usage": [
       "當日單筆滿 NT$2,000 送旅行收納袋，滿 NT$25,000 送電烤盤，二擇一",
       "憑聯名卡、發票、銷貨明細和簽單到 1F 服務中心兌換",
       "每人限一份"
     ],
-    "reward_usage": [],
     "min_spend": 2000,
     "min_spend_type": "single",
+    "min_spend_from": true,
     "quota": "收納袋 120 個、電烤盤 8 台",
     "exclusions": [],
     "stacking": null,
@@ -1606,11 +1652,12 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
-      "當日累計滿 NT$35,000",
+      "限當日消費"
+    ],
+    "reward_usage": [
       "憑聯名卡、發票、銷貨明細和簽單到 1F 服務中心兌換",
       "每人限一台"
     ],
-    "reward_usage": [],
     "min_spend": 35000,
     "min_spend_type": "total",
     "quota": "8 台",
@@ -1648,11 +1695,12 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
-      "當日單筆滿 NT$30,000",
+      "限當日消費"
+    ],
+    "reward_usage": [
       "憑聯名卡、發票、銷貨明細和簽單到 1F 贈品處兌換",
       "每人限一份"
     ],
-    "reward_usage": [],
     "min_spend": 30000,
     "min_spend_type": "single",
     "quota": "30 份",
@@ -1692,13 +1740,16 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
-      "當日同館累計滿 NT$5,000 送 100、滿 8,000 送 160、滿 15,000 送 400、滿 30,000 送 1,000",
-      "每戶每日每館限回饋一次",
+      "限當日在同一館的消費",
       "林口、台中港、台南要分別登錄"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "滿 NT$5,000 送 100、滿 8,000 送 160、滿 15,000 送 400、滿 30,000 送 1,000",
+      "每戶每日每館限回饋一次"
+    ],
     "min_spend": 5000,
     "min_spend_type": "total",
+    "min_spend_from": true,
     "quota": null,
     "exclusions": [
       "LINE Pay 付款",
@@ -1753,13 +1804,16 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
-      "單筆分 6 期以上，滿 NT$6,000 送 100、滿 30,000 送 200",
+      "分 6 期以上",
       "限店家提供的分期",
       "林口、台中港、台南要分別登錄"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "滿 NT$6,000 送 100、滿 30,000 送 200"
+    ],
     "min_spend": 6000,
     "min_spend_type": "single",
+    "min_spend_from": true,
     "quota": null,
     "exclusions": [
       "LINE Pay 付款",
@@ -1767,7 +1821,7 @@
       "行動支付",
       "刷卡後才自行申請的分期"
     ],
-    "stacking": "可和冬祭滿額禮一起拿；分期不能和紅利折抵併用",
+    "stacking": "可和{sinopac-2026-mop-winter-spend}、{sinopac-2026-winter-spend}一起拿；分期不能和紅利折抵併用",
     "start_date": "2026-12-04",
     "end_date": "2027-01-03",
     "registration": {
@@ -1815,11 +1869,12 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
-      "單筆滿 NT$100，最高可折抵全額",
       "結帳前先告知店員，不能指定折抵的點數或金額",
       "使用永豐銀行刷卡機"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "最高可折抵全額"
+    ],
     "min_spend": 100,
     "min_spend_type": "single",
     "quota": null,
@@ -1861,13 +1916,16 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
-      "當日同館累計滿 NT$6,000 送 100、滿 15,000 送 300、滿 30,000 送 600",
-      "每戶每日每館限回饋一次",
+      "限當日在同一館的消費",
       "林口、台中港、台南要分別登錄"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "滿 NT$6,000 送 100、滿 15,000 送 300、滿 30,000 送 600",
+      "每戶每日每館限回饋一次"
+    ],
     "min_spend": 6000,
     "min_spend_type": "total",
+    "min_spend_from": true,
     "quota": null,
     "exclusions": [
       "LINE Pay 付款",
@@ -1925,10 +1983,11 @@
     ],
     "payment_methods": [],
     "requirements": [
-      "購物前到外國旅客服務中心出示聯名卡和 QR Code，每人每日限兌換一次",
+      "購物前到外國旅客服務中心出示聯名卡和 QR Code",
       "須刷這張卡"
     ],
     "reward_usage": [
+      "每人每日限兌換一次",
       "500 日圓券每張須消費滿 10,000 日圓，限當日使用"
     ],
     "min_spend": null,
@@ -1967,14 +2026,16 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
+      "用電話或 E-mail 訂房並告知這項專案",
+      "入住時出示這張卡，並刷這張卡付全額"
+    ],
+    "reward_usage": [
+      "每卡每日限一房",
       "精緻雙床房，1–2 人入住，不含早餐",
       "淡季（1–2 月和 5–9 月）週日至週四 NT$4,000，週五六 NT$5,500",
       "旺季（3–4 月和 10–12 月）週日至週四 NT$4,700，週五六 NT$6,200",
-      "特殊假日 NT$7,000（1/1–1/3、2/6–2/8、5/1–5/4、5/31–6/4、8/17–8/20、12/17–12/31）",
-      "用電話或 E-mail 訂房並告知這項專案，每卡每日限一房",
-      "入住時出示這張卡，並刷這張卡付全額"
+      "特殊假日 NT$7,000（1/1–1/3、2/6–2/8、5/1–5/4、5/31–6/4、8/17–8/20、12/17–12/31）"
     ],
-    "reward_usage": [],
     "min_spend": null,
     "quota": null,
     "exclusions": [
@@ -2030,10 +2091,11 @@
     "payment_methods": [],
     "requirements": [
       "2026/7/1–12/31 成為 DAWHO 網銀會員，以前加入的不適用",
-      "每個月都看當月等級，是大戶或大戶 Plus 才有加碼",
+      "每個月都看當月等級，是大戶或大戶 Plus 才有加碼"
+    ],
+    "reward_usage": [
       "依入帳日計入當月額度，次月 6 日回饋"
     ],
-    "reward_usage": [],
     "min_spend": null,
     "quota": null,
     "exclusions": [
@@ -2090,10 +2152,11 @@
     "payment_methods": [],
     "requirements": [
       "2027/1/1–6/30 成為 DAWHO 網銀會員，以前加入的不適用",
-      "每個月都看當月等級，是大戶或大戶 Plus 才有加碼",
+      "每個月都看當月等級，是大戶或大戶 Plus 才有加碼"
+    ],
+    "reward_usage": [
       "依入帳日計入當月額度，次月 6 日回饋"
     ],
-    "reward_usage": [],
     "min_spend": null,
     "quota": null,
     "exclusions": [
@@ -2194,18 +2257,21 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
-      "申請 DAWHO 數位帳戶時，推薦代碼填 ISIC26 或 ISICDW",
+      "申請 DAWHO 數位帳戶時，推薦代碼填 `ISIC26` 或 `ISICDW`",
       "開戶當月首次登入 DAWHO APP",
-      "限居住在臺澎金馬的本國國民",
-      "依首次登入時間排序，額滿提前結束；次月起 60 個工作天內回饋"
+      "限居住在臺澎金馬的本國國民"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "每人限一次",
+      "名額依首次登入時間排序",
+      "次月起 60 個工作天內回饋"
+    ],
     "min_spend": null,
-    "quota": "800 名",
+    "quota": "800 名，額滿提前結束",
     "exclusions": [
       "永豐金控及子公司員工"
     ],
-    "stacking": "不能和其他通路、專案或活動併用，每人限一次",
+    "stacking": "不能和其他通路、專案或活動併用",
     "start_date": "2026-03-02",
     "end_date": "2027-01-31",
     "registration": null,
@@ -2242,10 +2308,11 @@
       "發卡當月直接享有；之後要在前一個月用這張卡消費，扣掉退款等退回的金額後，滿約當 NT$1，且店家在月底前請款",
       "2021/9/1 起申辦的卡，並開啟多幣別功能",
       "從同幣別的外幣帳戶扣款",
-      "先開通國際提款功能和理財密碼",
+      "先開通國際提款功能和理財密碼"
+    ],
+    "reward_usage": [
       "每戶每月限 3 次"
     ],
-    "reward_usage": [],
     "min_spend": null,
     "quota": null,
     "exclusions": [
@@ -2285,10 +2352,11 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
-      "用新臺幣在 MMA 金融交易網、行動銀行或 DAWHO APP 買外幣",
+      "用新臺幣在 MMA 金融交易網、行動銀行或 DAWHO APP 買外幣"
+    ],
+    "reward_usage": [
       "歐元減 6 分、美元 3 分、港幣 0.9 分、人民幣 0.63 分、日圓 0.06 分"
     ],
-    "reward_usage": [],
     "min_spend": null,
     "quota": null,
     "exclusions": [],
@@ -2322,12 +2390,12 @@
     "merchants": [],
     "regions": [],
     "payment_methods": [],
-    "requirements": [
+    "requirements": [],
+    "reward_usage": [
       "大大每月最多 5 次，大戶最多 20 次，大戶 Plus 最多 30 次",
       "提款和轉帳合併計算",
       "每月 16 日到次月 15 日為一期"
     ],
-    "reward_usage": [],
     "min_spend": null,
     "quota": null,
     "exclusions": [
@@ -2374,16 +2442,19 @@
     "requirements": [
       "需有 DAWHO 帳戶，不必持有此卡",
       "第一次登入 DAWHO APP，並到活動頁登錄",
-      "限從未登入過 DAWHO APP 的本國國民",
-      "依首次登入時間排序，額滿提前結束；額滿後 60 個工作天內回饋到 DAWHO 帳戶"
+      "限從未登入過 DAWHO APP 的本國國民"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "每人限一次",
+      "名額依首次登入時間排序",
+      "額滿後 60 個工作天內回饋到 DAWHO 帳戶"
+    ],
     "min_spend": null,
-    "quota": "2,800 名",
+    "quota": "2,800 名，額滿提前結束",
     "exclusions": [
       "永豐銀行員工"
     ],
-    "stacking": "不能和其他 DAWHO APP 首次登入活動併用，每人限一次",
+    "stacking": "不能和其他 DAWHO APP 首次登入活動併用",
     "start_date": "2026-07-01",
     "end_date": "2027-01-31",
     "registration": {
@@ -2429,16 +2500,17 @@
     "payment_methods": [],
     "requirements": [
       "出發前用這張卡付大眾運輸全額票款，或 80% 以上團費",
-      "保險事故發生時，卡片仍須有效",
+      "保險事故發生時，卡片仍須有效"
+    ],
+    "reward_usage": [
       "搭乘大眾運輸期間的意外身故或失能最高 500 萬，傷害醫療最高 30 萬",
       "班機延誤 4 小時以上或行李延誤 6 小時以上，每人各最高 NT$7,000；行李遺失最高 NT$20,000",
-      "配偶和受扶養、未滿 25 歲的未婚子女也有保障"
+      "配偶和受扶養、未滿 25 歲的未婚子女也有保障",
+      "沒有旅行文件遺失和劫機的保障"
     ],
-    "reward_usage": [],
     "min_spend": null,
     "quota": null,
     "exclusions": [
-      "旅行文件遺失和劫機（沒有這兩項保障）",
       "只刷機場稅、燃油費等附加費用",
       "用折價券或兌換券抵付票款",
       "單獨刷卡搭乘的國內捷運、公車、客運和纜車"
@@ -2478,17 +2550,19 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
-      "每累計滿 NT$8,000 有一次抽獎機會",
       "登錄前後的消費都算；7/24–9/30 登錄過的不用再登錄",
-      "要有享聚卡 APP 會員，登錄時填邀請碼",
-      "2027 年 2 月底前公布得獎名單"
+      "要有享聚卡 APP 會員，登錄時填邀請碼"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "每累計滿 NT$8,000 有一次抽獎機會",
+      "2027 年 2 月底前公布得獎名單",
+      "每人限中獎一次"
+    ],
     "min_spend": 8000,
     "min_spend_type": "total",
     "quota": "705 名（8,000 元 5 名、800 元 100 名、300 元 600 名）",
     "exclusions": [],
-    "stacking": "每人限中獎一次",
+    "stacking": null,
     "start_date": "2026-10-01",
     "end_date": "2026-12-31",
     "registration": {
@@ -2551,12 +2625,13 @@
     "requirements": [
       "從未持有永豐信用卡，或已停卡滿 6 個月",
       "申請期間至 2027/6/30，2027/7/15 前核卡",
-      "核卡後 30 日內消費，且核卡後 60 日內請款",
-      "依請款時間排序，額滿提前結束"
+      "核卡後 30 日內消費，且核卡後 60 日內請款"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "名額依請款時間排序"
+    ],
     "min_spend": null,
-    "quota": "卡片頁寫 6,500 名，辦卡活動頁寫 13,000 名",
+    "quota": "卡片頁寫 6,500 名，辦卡活動頁寫 13,000 名，額滿提前結束",
     "exclusions": [
       "外送平台內建的 LINE Pay 結帳"
     ],
@@ -2612,10 +2687,11 @@
     "payment_methods": [],
     "requirements": [
       "當月等級是大戶 Plus：前一個月平均財富滿 NT$1,000,000，並單筆換匯滿 NT$5,000 或成交一筆台股",
-      "用本人的 DAWHO 數位帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本，兩項都要完成",
-      "加碼上限由國內和國外消費共用"
+      "用本人的 DAWHO 數位帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本，兩項都要完成"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "加碼上限與{sinopac-2027h1-dawho-credit-plus-overseas}共用"
+    ],
     "min_spend": null,
     "quota": null,
     "exclusions": [
@@ -2675,10 +2751,11 @@
     "requirements": [
       "當月等級是大戶 Plus：前一個月平均財富滿 NT$1,000,000，並單筆換匯滿 NT$5,000 或成交一筆台股",
       "用本人的 DAWHO 數位帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本，兩項都要完成",
-      "商店在國外且以外幣計價才算國外消費",
-      "加碼上限由國內和國外消費共用"
+      "商店在國外且以外幣計價才算國外消費"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "加碼上限與{sinopac-2027h1-dawho-credit-plus-domestic}共用"
+    ],
     "min_spend": null,
     "quota": null,
     "exclusions": [
@@ -2739,10 +2816,11 @@
     "requirements": [
       "當月等級是大戶，前一個月符合一項即可：平均財富滿 NT$300,000；單筆換匯滿 NT$5,000；用 DAWHO 帳戶當永豐信貸的扣款帳戶",
       "2027 上半年新加入的 DAWHO 會員，到次月底前都算大戶；之後綁定永豐金證券交割戶，前一個月成交一筆台股也符合",
-      "用本人的 DAWHO 數位帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本，兩項都要完成",
-      "加碼上限由國內和國外消費共用"
+      "用本人的 DAWHO 數位帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本，兩項都要完成"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "加碼上限與{sinopac-2027h1-dawho-credit-dahu-overseas}共用"
+    ],
     "min_spend": null,
     "quota": null,
     "exclusions": [
@@ -2803,10 +2881,11 @@
       "當月等級是大戶，前一個月符合一項即可：平均財富滿 NT$300,000；單筆換匯滿 NT$5,000；用 DAWHO 帳戶當永豐信貸的扣款帳戶",
       "2027 上半年新加入的 DAWHO 會員，到次月底前都算大戶；之後綁定永豐金證券交割戶，前一個月成交一筆台股也符合",
       "用本人的 DAWHO 數位帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本，兩項都要完成",
-      "商店在國外且以外幣計價才算國外消費",
-      "加碼上限由國內和國外消費共用"
+      "商店在國外且以外幣計價才算國外消費"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "加碼上限與{sinopac-2027h1-dawho-credit-dahu-domestic}共用"
+    ],
     "min_spend": null,
     "quota": null,
     "exclusions": [
@@ -2968,10 +3047,11 @@
     "requirements": [
       "用永豐的新臺幣和外幣帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本",
       "前一個月在永豐的平均資產滿 NT$100,000，或當月等級是大戶、大戶 Plus",
-      "在國外的實體店消費，且不是以新臺幣計價",
-      "加碼上限由國外實體、指定網購和旅遊通路共用"
+      "在國外的實體店消費，且不是以新臺幣計價"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "加碼上限與{sinopac-2027h1-dual-select-online}、{sinopac-2027h1-dual-select-travel}共用"
+    ],
     "min_spend": null,
     "quota": null,
     "exclusions": [
@@ -3045,11 +3125,12 @@
     "payment_methods": [],
     "requirements": [
       "用永豐的新臺幣和外幣帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本",
-      "前一個月在永豐的平均資產滿 NT$100,000，或當月等級是大戶、大戶 Plus",
-      "由國內銀行收單的交易，基本回饋是 1%，合計 5%",
-      "加碼上限由國外實體、指定網購和旅遊通路共用"
+      "前一個月在永豐的平均資產滿 NT$100,000，或當月等級是大戶、大戶 Plus"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "由國內銀行收單的交易，基本回饋是 1%，合計 5%",
+      "加碼上限與{sinopac-2027h1-dual-select-overseas}、{sinopac-2027h1-dual-select-travel}共用"
+    ],
     "min_spend": null,
     "quota": null,
     "exclusions": [
@@ -3123,11 +3204,12 @@
     "payment_methods": [],
     "requirements": [
       "用永豐的新臺幣和外幣帳戶自動扣繳卡費，並使用電子或行動帳單、取消紙本",
-      "前一個月在永豐的平均資產滿 NT$100,000，或當月等級是大戶、大戶 Plus",
-      "由國內銀行收單的交易，基本回饋是 1%，合計 5%",
-      "加碼上限由國外實體、指定網購和旅遊通路共用"
+      "前一個月在永豐的平均資產滿 NT$100,000，或當月等級是大戶、大戶 Plus"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "由國內銀行收單的交易，基本回饋是 1%，合計 5%",
+      "加碼上限與{sinopac-2027h1-dual-select-overseas}、{sinopac-2027h1-dual-select-online}共用"
+    ],
     "min_spend": null,
     "quota": null,
     "exclusions": [
@@ -3199,11 +3281,13 @@
     ],
     "requirements": [
       "2027/1/1–6/30 申辦幣倍卡；已有永豐卡，或加辦另一種幣別也算",
-      "使用 Apple Pay 或 Google Pay 付款的一般消費加碼 2%；國內基本回饋是 1%",
-      "4% 只限精選通路，並要完成自動扣繳、電子帳單，以及資產或大戶等級的條件",
+      "使用 Apple Pay 或 Google Pay 付款的一般消費，才有 2% 加碼",
+      "4% 只限精選通路，並要完成自動扣繳、電子帳單，以及資產或大戶等級的條件"
+    ],
+    "reward_usage": [
+      "國內消費的基本回饋是 1%",
       "三種幣別的消費和上限合併計算"
     ],
-    "reward_usage": [],
     "min_spend": null,
     "quota": null,
     "exclusions": [
@@ -3243,11 +3327,11 @@
     "merchants": [],
     "regions": [],
     "payment_methods": [],
-    "requirements": [
+    "requirements": [],
+    "reward_usage": [
       "海外消費每累計滿 NT$5,000 有一次抽獎機會",
       "2027/1/27 抽獎，2/4 前公布得獎名單"
     ],
-    "reward_usage": [],
     "min_spend": 5000,
     "min_spend_type": "total",
     "quota": "13 名（20,000 元 3 名、5,000 元 10 名）",
@@ -3287,13 +3371,16 @@
     "regions": [],
     "payment_methods": [],
     "requirements": [
-      "單月海外消費滿 NT$30,000 送 500、滿 50,000 送 1,000",
-      "登錄一次即可，不用每月登錄",
+      "海外消費以單月累計",
+      "登錄一次即可，不用每月登錄"
+    ],
+    "reward_usage": [
+      "滿 NT$30,000 送 500、滿 50,000 送 1,000",
       "活動期間限回饋一次，以金額最高的月份計算"
     ],
-    "reward_usage": [],
     "min_spend": 30000,
     "min_spend_type": "total",
+    "min_spend_from": true,
     "quota": null,
     "exclusions": [
       "由臺灣的銀行收單的交易"
@@ -3361,12 +3448,13 @@
     "requirements": [
       "從未持有永豐信用卡，或已停卡滿 6 個月",
       "申請期間至 2027/6/30，2027/7/15 前核卡",
-      "核卡後 30 日內消費，且核卡後 60 日內請款",
-      "依請款時間排序，額滿提前結束"
+      "核卡後 30 日內消費，且核卡後 60 日內請款"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "名額依請款時間排序"
+    ],
     "min_spend": null,
-    "quota": "卡片頁寫 1,900 名，辦卡活動頁寫 3,800 名",
+    "quota": "卡片頁寫 1,900 名，辦卡活動頁寫 3,800 名，額滿提前結束",
     "exclusions": [
       "外送平台內建的 LINE Pay 結帳"
     ],
@@ -3457,10 +3545,11 @@
     "payment_methods": [],
     "requirements": [
       "核卡當月直接享有",
-      "之後每月用這張卡在國內刷一筆，不限金額，次月就有 8 次；要在次月 14 日前請款",
+      "之後每月用這張卡在國內刷一筆，不限金額，次月就有 8 次；要在次月 14 日前請款"
+    ],
+    "reward_usage": [
       "每月 16 日到次月 15 日為一期"
     ],
-    "reward_usage": [],
     "min_spend": null,
     "quota": null,
     "exclusions": [
@@ -3503,18 +3592,20 @@
     "payment_methods": [],
     "requirements": [
       "前一年用幣倍卡、世界卡、財富無限卡或美安聯名卡等指定卡，合計消費滿 NT$300,000",
-      "用幣倍卡付本人出國機票全額或 80% 以上團費，單筆滿 NT$30,000",
-      "刷卡後 90 天內使用，每次出國最多 2 次",
+      "用幣倍卡付本人出國機票全額或 80% 以上團費",
+      "刷卡後 90 天內使用",
       "使用前 3 個工作天申請 U.First 電子票卡"
     ],
-    "reward_usage": [],
+    "reward_usage": [
+      "每次出國最多 2 次",
+      "同行親友每人每次 NT$900",
+      "三種幣別和正附卡合併計算次數"
+    ],
     "min_spend": 30000,
     "min_spend_type": "single",
     "quota": null,
-    "exclusions": [
-      "同行親友，每人每次 NT$900"
-    ],
-    "stacking": "三種幣別和正附卡合併計算次數",
+    "exclusions": [],
+    "stacking": null,
     "start_date": "2027-01-01",
     "end_date": "2027-12-31",
     "registration": null,

@@ -168,11 +168,11 @@ const money = (n) => `NT$${n.toLocaleString('en-US')}`;
 const CURRENCY = { JPY: '日圓' };
 const SPEND_TYPE = { single: '單筆', total: '累積' };
 
-// 例如「單筆 NT$1,000」「累積 NT$3,000」。官網沒寫怎麼算時寫「滿 NT$1,000」。
+// 例如「單筆 NT$1,000」「累積 NT$3,000」。官網沒寫怎麼算時寫「滿 NT$1,000」，有多個門檻時加上「起」。
 function minSpendText(p) {
   if (p.min_spend === null) return null;
   const amount = p.min_spend_currency ? `${p.min_spend.toLocaleString('en-US')} ${CURRENCY[p.min_spend_currency]}` : money(p.min_spend);
-  return `${SPEND_TYPE[p.min_spend_type] ?? '滿'} ${amount}`;
+  return `${SPEND_TYPE[p.min_spend_type] ?? '滿'} ${amount}${p.min_spend_from ? ' 起' : ''}`;
 }
 
 function dateText(s) {
@@ -249,7 +249,7 @@ function openReport(promo, cards, count) {
 // 只有文字，用在比對更新和計算長度。
 const refPlain = (text) => splitRefs(text, db.promos).map((part) => (part.title ? `「${part.title}」` : part)).join('');
 
-// 疊加和注意事項裡指名的優惠可以點開來看。已經結束的只寫名稱。
+// 優惠說明、不適用、疊加和注意事項裡指名的優惠可以點開來看。已經結束的只寫名稱。
 function refText(text) {
   return splitRefs(text, db.promos).map((part) => {
     if (!part.title) return part;
@@ -297,6 +297,7 @@ function openPeek(promo) {
   body.firstChild.focus({ preventScroll: true });
 }
 
+const codeName = (promo) => (promo.requirements.some((text) => text.includes('推薦代碼')) ? '推薦代碼' : '優惠碼');
 const codePlain = (promo) => (text) => splitCodes(text, promo, now()).map((part) => part.code ?? part).join('');
 
 // 點優惠碼就複製。瀏覽器不允許時改為選取文字，讓訪客自己複製。
@@ -315,7 +316,7 @@ const codeText = (promo) => (text) => splitCodes(text, promo, now()).map((part) 
     setTimeout(() => { status.textContent = ''; }, 2000);
   };
   const code = h('code', {
-    role: 'button', tabindex: '0', title: '點一下複製', 'aria-label': `複製優惠碼 ${part.code}`,
+    role: 'button', tabindex: '0', title: '點一下複製', 'aria-label': `複製${codeName(promo)} ${part.code}`,
     onclick: copy,
     onkeydown: (e) => {
       if (e.key !== ' ' && e.key !== 'Enter') return;
@@ -351,8 +352,8 @@ function promoRows(p) {
     ['付款方式', p.payment_methods],
     ['條件', p.requirements.map(codePlain(p))],
     ['最低消費', minSpendText(p)],
-    ['回饋用法', p.reward_usage],
-    ['排除項目', p.exclusions],
+    ['優惠說明', p.reward_usage.map(refPlain)],
+    ['排除項目', p.exclusions.map(refPlain)],
     ['疊加', refPlain(p.stacking)],
     ['回饋名額', p.quota],
     ['注意事項', p.notes?.map(refPlain)],
@@ -540,8 +541,8 @@ function memberList(promo, states, groupReg, detailKey) {
     const details = facts([
       ['限制', [...own.regions, ...own.payment_methods.map((m) => `限 ${m}`)].join('、')],
       ['條件', requirementLines(member, own.requirements)],
-      ['回饋用法', lines(own.reward_usage)],
-      ['不適用', lines(own.exclusions)],
+      ['優惠說明', noteLines(own.reward_usage)],
+      ['不適用', noteLines(own.exclusions)],
       ['注意事項', noteLines(own.notes)],
     ]);
     if (!ticks && !details) return null;
@@ -597,7 +598,7 @@ function keyFacts(promo, cards, { outdated, badge, kind }) {
     cap?.type === 'unknown' && ['上限未載明'],
     cap?.type === 'none' && ['無上限'],
     promo.min_spend !== null && [minSpendText(promo)],
-    needsCode(promo) && ['要輸入優惠碼'],
+    needsCode(promo) && [`要輸入${codeName(promo)}`],
     tierNames.length > 0 && [`限${tierNames.length > 1 ? tierNames.join('、') : tierName(tierNames[0])}`],
     promo.regions.length > 0 && [promo.regions.length > 2 ? '限指定地區' : `限${promo.regions.join('、')}`],
     promo.payment_methods.length > 0 && [promo.payment_methods.length > 2 ? '限指定付款方式' : `限${/^\w/.test(promo.payment_methods[0]) ? ' ' : ''}${promo.payment_methods.join('、')}`],
@@ -710,8 +711,8 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
         ['最低消費', minSpendText(promo)],
         ['登錄', promo.registration && [FREQUENCY[promo.registration.frequency],
           promo.registration.quota && `名額 ${promo.registration.quota}`, promo.registration.method].filter(Boolean).join('・')],
-        ['回饋用法', lines(promo.reward_usage)],
-        ['不適用', lines(promo.exclusions)],
+        ['優惠說明', noteLines(promo.reward_usage)],
+        ['不適用', noteLines(promo.exclusions)],
         ['疊加', promo.stacking && h('span', {}, refText(promo.stacking))],
         [promo.kind === 'limited' || isAccount(promo) ? '名額' : '回饋名額', promo.quota],
         ['注意事項', noteLines(promo.notes)],
@@ -810,6 +811,11 @@ function pendingPage(groups) {
     section('現在可以登錄', groups.open, null, 'pending-open') || group('現在可以登錄（0）', h('p', { class: 'empty' }, '目前沒有要登錄的優惠')),
     section('即將開放登錄', groups.waiting),
     section(`${SOON_DAYS} 天內結束`, groups.ending, '這些優惠免登錄，記得在結束前使用。', 'pending-ending'),
+    groups.newcomer.length > 0 && h('section', { class: 'group' },
+      fold('newcomer', `新戶與新卡優惠（${countItems(groups.newcomer)}）`, () => [
+        h('p', { class: 'muted' }, '這些優惠免登錄，剛辦卡的人達成條件就有。不適用的可以按「⋯」選「不符資格」。'),
+        promoCards(groups.newcomer, () => ({ place: 'newcomer' })),
+      ], '新戶與新卡優惠')),
     section('已登錄', groups.done),
     folded('ignored', '沒興趣', groups.ignored),
     folded('skipped', '不符資格', groups.skipped));
@@ -827,7 +833,7 @@ function leadText({ promo, reg, rate }, cards) {
     promo.merchants.length > 0 && '限指定商店',
     promo.payment_methods.length > 0 && '限指定付款方式',
     promo.min_spend !== null && '有最低消費',
-    needsCode(promo) && '要輸入優惠碼',
+    needsCode(promo) && `要輸入${codeName(promo)}`,
     promo.requirements.length > 0 && '須符合條件',
     isOutdated(card, now()) && '資料可能不是最新',
   ].filter(Boolean);
@@ -1051,7 +1057,7 @@ function render() {
   if (mine.size === 0) ui.picking = true;
   const picking = ui.picking && !query && ui.tab === 'pending';
   const groups = pendingGroups(db.promos, myDb().cards, mine, registered, now());
-  const active = db.promos.filter((p) => isMine(p) && !isNewOnly(p) && !isSkipped(p) && promoStatus(p, now()) === 'active');
+  const active = db.promos.filter((p) => isMine(p) && !isSkipped(p) && promoStatus(p, now()) === 'active');
   const closingSoon = groups.open.filter(({ promo, reg }) => {
     const closes = reg.window?.closes_at ?? promo.end_date;
     return closes && daysUntil(closes, now()) <= SOON_DAYS;

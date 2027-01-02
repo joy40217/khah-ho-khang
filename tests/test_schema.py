@@ -32,7 +32,7 @@ PROMO = {
 
 GROUP_SAME = [
     "cards", "tiers", "official_name", "source_url", "kind", "audience", "reward_unit", "components", "reward_text",
-    "is_max_rate", "min_spend", "min_spend_type", "min_spend_currency", "quota", "stacking", "start_date", "end_date", "registration",
+    "is_max_rate", "min_spend", "min_spend_type", "min_spend_from", "min_spend_currency", "quota", "stacking", "start_date", "end_date", "registration",
 ]
 
 # 銀行限制連結時，source_url 只能放這些主辦方的活動網頁，和 app.js 的 EVENT_SITES 相同。
@@ -81,10 +81,10 @@ def consistency_errors(data, promos):
         known = {t for c in data["cards"] if shared or c["id"] in promo["cards"] for t in c["tiers"]}
         if not set(promo["tiers"] or []) <= known:
             found.append(f"{promo['id']}：卡片沒有這個卡別")
-    # 疊加和注意事項裡的 {優惠 id} 會變成可以點開的優惠，要指向同一家銀行的另一則優惠，並且有共同適用的卡片。
+    # 優惠說明、不適用、疊加和注意事項裡的 {優惠 id} 會變成可以點開的優惠，要指向同一家銀行的另一則優惠，並且有共同適用的卡片。
     by_id = {p["id"]: p for p in promos}
     for promo in promos:
-        for ref in re.findall(r"\{(.*?)\}", " ".join([promo["stacking"] or "", *promo.get("notes", [])])):
+        for ref in re.findall(r"\{(.*?)\}", " ".join([promo["stacking"] or "", *promo["reward_usage"], *promo["exclusions"], *promo.get("notes", [])])):
             other = by_id.get(ref)
             if other is None or other is promo or other["bank"] != promo["bank"] or not set(other["cards"]) & set(promo["cards"]):
                 found.append(f"{promo['id']}：指名的優惠不正確 {ref}")
@@ -205,6 +205,7 @@ class SchemaTest(unittest.TestCase):
             "單筆上限": {"components": [{**PART, "cap_period": "transaction"}]},
             "單筆最低消費": {"min_spend": 500, "min_spend_type": "single"},
             "外幣累積最低消費": {"min_spend": 15000, "min_spend_type": "total", "min_spend_currency": "JPY"},
+            "有多個門檻": {"min_spend": 500, "min_spend_type": "total", "min_spend_from": True},
             "最低消費沒寫怎麼算": {"min_spend": 500, "min_spend_type": None},
             "優惠碼": {"requirements": ["輸入優惠碼 `ABC27`", "輸入 `想開租格上` 或 `ABC{MM}`，限訂房"]},
             "有注意事項": {"notes": ["上限是每筆還是每月，官網沒寫"]},
@@ -221,6 +222,7 @@ class SchemaTest(unittest.TestCase):
             "多出未定義的欄位": {"note": "x"},
             "有最低消費卻沒寫怎麼算": {"min_spend": 500},
             "沒有最低消費卻寫怎麼算": {"min_spend_type": "single"},
+            "沒有最低消費卻寫有多個門檻": {"min_spend_from": True},
             "沒有最低消費卻寫幣別": {"min_spend_currency": "JPY"},
             "優惠碼有空白": {"requirements": ["輸入 `ABC 27`"]},
             "優惠碼的月份寫法不對": {"requirements": ["輸入 `ABC{XX}`"]},
