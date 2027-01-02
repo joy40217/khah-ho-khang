@@ -1,5 +1,5 @@
 import {
-  SOON_DAYS, appliesToCard, attainableRate, calendarEvents, calendarFile, capSummary, channelView, daysUntil, diffRows, findUpdates, fullRate, groupPromos,
+  SOON_DAYS, appliesToCard, attainableRate, calendarEvents, calendarFile, canBeFull, capSummary, channelView, daysUntil, diffRows, findUpdates, fullKey, fullRate, groupPromos,
   ignoreKey, isAccount, isIgnored, isNewOnly, isOutdated, isReward, markSeen, mergeChanges, mergeGroup, needsCode, ownLists, pendingGroups, promoStatus, registrationKey, registrationState, search, seenCard, skipKey, splitCodes, splitRefs, takeSnapshots, twDate, withTiers,
 } from './logic.js';
 
@@ -418,18 +418,21 @@ const partRate = (part) => part.rate_text ?? (part.rate === null ? '未載明' :
 const partText = (part, unit) =>
   `${partRate(part)} ${part.label}・${capText(part, unit)}${part.needs_registration ? '・需登錄' : ''}`;
 
-function registrationText(promo, { state, window }) {
+function registrationText(promo, { state, window, reopened }) {
   const soon = (s) => daysUntil(s, now()) <= SOON_DAYS;
   switch (state) {
     case 'none': return { text: '免登錄' };
     case 'done': return { text: '已完成登錄', tone: 'done' };
     case 'skipped': return { text: '不符資格' };
     case 'closed': return { text: '登錄已截止' };
+    case 'full':
+      if (!window) return { text: '已額滿・下次開放時間未公布' };
+      return { text: `已額滿・${dateText(window.opens_at)} 再開放登錄・${daysText(window.opens_at).replace('剩', '還有')}`, tone: soon(window.opens_at) && 'urgent' };
     case 'waiting':
       return { text: `${dateText(window.opens_at)} 開放登錄・${daysText(window.opens_at).replace('剩', '還有')}`, tone: soon(window.opens_at) && 'urgent' };
     default:
-      if (!window?.closes_at) return { text: '需登錄・登錄截止日未載明', tone: promo.end_date && soon(promo.end_date) && 'urgent' };
-      return { text: `登錄截止 ${dateText(window.closes_at)}・${daysText(window.closes_at)}`, tone: soon(window.closes_at) && 'urgent' };
+      if (!window?.closes_at) return { text: `${reopened ? '重新開放登錄' : '需登錄'}・登錄截止日未載明`, tone: promo.end_date && soon(promo.end_date) && 'urgent' };
+      return { text: `${reopened ? '重新開放登錄・' : ''}登錄截止 ${dateText(window.closes_at)}・${daysText(window.closes_at)}`, tone: soon(window.closes_at) && 'urgent' };
   }
 }
 
@@ -466,7 +469,7 @@ function tick(text, promo, key, checked, onchange) {
 const doneTick = (promo, reg) => tick('已登錄', promo, `reg:${promo.id}`, reg.state === 'done',
   (value) => setRegistered([registrationKey(promo, now())], value));
 
-const canRegister = (reg) => ['open', 'waiting'].includes(reg.state);
+const canRegister = (reg) => ['open', 'waiting', 'full'].includes(reg.state);
 
 // 全站共用一個選單，放在 body 才不會被優惠卡片的邊緣切掉。
 const menu = h('div', { class: 'menu', role: 'group', hidden: true });
@@ -486,7 +489,7 @@ function showHint() {
   if (hintSeen) return;
   document.querySelector('.view > .group > .promo .dots')?.closest('.promo').after(
     h('div', { class: 'hint', role: 'note' },
-      h('p', {}, '不符資格或沒興趣？按「⋯」就能移到頁面最下面。'),
+      h('p', {}, '已額滿、不符資格或沒興趣？按「⋯」就能移開。'),
       h('button', {
         type: 'button', 'data-focus': 'hint',
         onclick: () => {
@@ -557,8 +560,10 @@ function memberList(promo, states, groupReg, detailKey) {
         ticks && h('div', { class: 'checks' },
           canRegister(reg) && tick('沒興趣', member, `ignore:${member.id}`, ignored,
             (value) => setRegistered([ignoreKey(member)], value)),
+          !ignored && canBeFull(member, reg.state) && tick('已額滿', member, `full:${member.id}`, reg.state === 'full',
+            (value) => setRegistered([fullKey(member, now())], value)),
           !ignored && ['open', 'done'].includes(reg.state) && doneTick(member, reg))),
-      reg.state !== groupReg.state && reg.state !== 'done' && h('div', { class: `status ${text.tone || ''}` }, text.text),
+      (reg.state !== groupReg.state || (reg.reopened && !groupReg.reopened)) && reg.state !== 'done' && h('div', { class: `status ${text.tone || ''}` }, text.text),
       details);
   }).filter(Boolean);
   if (rows.length === 0) return null;
@@ -616,7 +621,8 @@ function keyFacts(promo, cards, { outdated, badge, kind }) {
 function promoCard(promo, { cards, inCard, badge, flag, place, members, showChanges, peek: peeking } = {}) {
   const states = (members ?? [promo]).map((p) => ({ promo: p, reg: registrationState(p, registered, now()) }));
   // 組內勾選不一致時，整組顯示還沒勾選的狀態，個別狀態寫在每家店。
-  const reg = states.every((s) => s.reg.state === states[0].reg.state) ? states[0].reg : registrationState(promo, {}, now());
+  const reg = states.every((s) => s.reg.state === states[0].reg.state)
+    ? { ...states[0].reg, reopened: states.every((s) => s.reg.reopened) } : registrationState(promo, {}, now());
   const regText = registrationText(promo, reg);
   const shownCards = (cards ?? myCards()).filter((c) => appliesToCard(promo, c));
   const rate = fullRate(promo);
@@ -629,6 +635,7 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
   const ignored = ignorable.length > 0 && ignorable.every((s) => isIgnored(s.promo, registered, s.reg.state));
   // 已經標過的，就算後來取消勾選卡片也能復原。
   const skippable = ignored ? [] : states.filter((s) => s.reg.state === 'skipped' || (own && (s.reg.state === 'none' || canRegister(s.reg))));
+  const limited = ticks && !ignored ? states.filter((s) => canBeFull(s.promo, s.reg.state)) : [];
   const checkbox = ticks && !members && !ignored && ['open', 'done'].includes(reg.state);
   const whole = members ? '皆' : '';
   // 放在「已登錄」旁邊的「⋯」選單，已經選過的改成取消。
@@ -637,6 +644,7 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
     pick: () => setRegistered(items.map((s) => key(s.promo)), !chosen),
   };
   const choices = [
+    choice('已額滿', limited, (p) => fullKey(p, now()), limited.every((s) => s.reg.state === 'full')),
     choice('不符資格', skippable, skipKey, skippable.every((s) => s.reg.state === 'skipped')),
     choice('沒興趣', ignorable, ignoreKey, ignored),
   ].filter(Boolean);
@@ -645,7 +653,7 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
   // 同一則優惠或同一組可能同時出現在不同地方，各自展開。
   const detailKey = ['detail', flag, place, inCard && cards[0].id, members && reg.state, cardKey].filter(Boolean).join(':');
   const open = ui.open.has(detailKey);
-  const missed = reg.state === 'skipped' ? '你不符合登錄資格' : '已錯過登錄';
+  const missed = { skipped: '你不符合登錄資格，', full: '' }[reg.state] ?? '已錯過登錄，';
   // 回饋文字太長時，票根改寫類型，完整文字放在標題下方。
   const text = promo.reward_text ?? (rate === null ? '未載明' : null);
   const long = text !== null && text.length > STUB_LENGTH;
@@ -669,8 +677,8 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
       (promo.registration || reg.state === 'skipped') && h('p', { class: `status ${regText.tone || (reg.state === 'open' ? 'todo' : '')}` }, regText.text),
       promo.registration && attainable !== rate && h('p', { class: 'notice' },
         attainable > 0
-          ? `${missed}，目前只能拿到 ${attainable}%。`
-          : `${missed}，拿不到這項回饋。`)),
+          ? `${missed}目前只能拿到 ${attainable}%。`
+          : `${missed}${reg.state === 'full' ? '目前' : ''}拿不到這項回饋。`)),
     h('div', { class: `rate${stub === null ? '' : ' text'}` },
       stub !== null ? h('strong', {}, stub) : [
         promo.is_max_rate && h('small', {}, '最高'),
@@ -820,6 +828,7 @@ function pendingPage(groups) {
         promoCards(groups.newcomer, () => ({ place: 'newcomer' })),
       ], '新戶與新卡優惠')),
     section('已登錄', groups.done),
+    folded('full', '已額滿', groups.full),
     folded('ignored', '沒興趣', groups.ignored),
     folded('skipped', '不符資格', groups.skipped));
 }
@@ -1051,10 +1060,12 @@ function searchPage(query) {
     section(own.length > 0 ? '其他卡片的優惠' : '優惠', others, 'search'));
 }
 
+// 登錄多半在整點開放，換了小時就要重畫。
+const hourOf = (ms) => Math.floor(ms / 36e5);
 let drawnOn = null;
 
 function render() {
-  drawnOn = twDate(now());
+  drawnOn = hourOf(now());
   const focus = document.activeElement?.dataset?.focus;
   const query = searchInput.value.trim();
   if (mine.size === 0) ui.picking = true;
@@ -1177,9 +1188,9 @@ window.addEventListener('storage', (e) => {
   render();
 });
 
-// 手機上的網頁常留在背景，隔天再打開時重畫，日期和每月更換的優惠碼才會正確。
+// 手機上的網頁常留在背景，過一陣子再打開時重畫，日期、登錄狀態和每月更換的優惠碼才會正確。
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && drawnOn && drawnOn !== twDate(now())) render();
+  if (!document.hidden && drawnOn && drawnOn !== hourOf(now())) render();
 });
 
 const showOffline = () => { document.getElementById('offline').hidden = navigator.onLine; };

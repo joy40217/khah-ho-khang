@@ -49,27 +49,44 @@ export const skipKey = (promo) => `skip:${promo.id}`;
 // 沒興趣只影響待處理的分組，不影響登錄狀態和回饋率，因為之後仍然可以登錄。有效範圍和不符資格相同。
 export const ignoreKey = (promo) => `ignore:${promo.id}`;
 export const isIgnored = (promo, registered, state) =>
-  registered[ignoreKey(promo)] === true && ['open', 'waiting'].includes(state);
+  registered[ignoreKey(promo)] === true && ['open', 'waiting', 'full'].includes(state);
 
-// state: none 免登錄 / done 已登錄 / skipped 不符資格 / open 可登錄 / waiting 尚未開放 / closed 已截止
+const openedBy = (w, now) => !w.opens_at || startMs(w.opens_at) <= now;
+
+// 還沒截止的登錄時段，先開放的在前。
+const remainingWindows = (promo, now) => promo.registration.windows
+  .filter((w) => !w.closes_at || now <= endMs(w.closes_at))
+  .sort((a, b) => (a.opens_at ? startMs(a.opens_at) : 0) - (b.opens_at ? startMs(b.opens_at) : 0));
+
+// 已額滿只記在目前這次開放，下次開放後自動失效，會重新列出。沒寫登錄時間的，跟著每月或每季失效。
+export function fullKey(promo, now) {
+  if (promo.registration.windows.length === 0) return `full:${registrationKey(promo, now)}`;
+  const opened = remainingWindows(promo, now).filter((w) => openedBy(w, now));
+  const current = opened.findLast((w) => w.opens_at) ?? opened[0];
+  return `full:${promo.id}@${current?.opens_at ?? current?.closes_at ?? ''}`;
+}
+
+// 官網寫了登錄名額，才可能額滿。
+export const canBeFull = (promo, state) => Boolean(promo.registration?.quota) && ['open', 'full'].includes(state);
+
+// state: none 免登錄 / done 已登錄 / skipped 不符資格 / open 可登錄 / waiting 尚未開放 / full 已額滿 / closed 已截止
 // window 為 null 且 state 是 open，代表官網沒寫登錄時間。
+// state 是 full 時，window 是下一次開放，null 代表後面沒有已公布的開放時間。
+// reopened 代表標過已額滿，現在又開放了。
 export function registrationState(promo, registered, now) {
   const reg = promo.registration;
   const skipped = registered[skipKey(promo)] === true;
   if (!reg) return { state: skipped ? 'skipped' : 'none', window: null };
   if (registered[registrationKey(promo, now)]) return { state: 'done', window: null };
-  if (reg.windows.length === 0) return { state: skipped ? 'skipped' : 'open', window: null };
-
-  const remaining = reg.windows
-    .filter((w) => !w.closes_at || now <= endMs(w.closes_at))
-    .sort((a, b) => (a.opens_at ? startMs(a.opens_at) : 0) - (b.opens_at ? startMs(b.opens_at) : 0));
-  if (remaining.length === 0) return { state: 'closed', window: null };
+  const remaining = remainingWindows(promo, now);
+  if (reg.windows.length > 0 && remaining.length === 0) return { state: 'closed', window: null };
 
   if (skipped) return { state: 'skipped', window: null };
 
-  const window = remaining[0];
-  const waiting = window.opens_at && now < startMs(window.opens_at);
-  return { state: waiting ? 'waiting' : 'open', window };
+  const window = remaining[0] ?? null;
+  if (window && !openedBy(window, now)) return { state: 'waiting', window };
+  if (registered[fullKey(promo, now)]) return { state: 'full', window: remaining.find((w) => !openedBy(w, now)) ?? null };
+  return { state: 'open', window, reopened: Object.keys(registered).some((key) => key.startsWith(`full:${promo.id}@`)) };
 }
 
 const sum = (components) =>
@@ -96,10 +113,10 @@ export function capSummary(components) {
   };
 }
 
-// 現在還拿得到的回饋率：錯過登錄或不符資格時，只剩不需登錄的部分。
+// 現在還拿得到的回饋率：錯過登錄、已額滿或不符資格時，只剩不需登錄的部分。
 export function attainableRate(promo, regState) {
   const full = fullRate(promo);
-  if (full === null || !['closed', 'skipped'].includes(regState)) return full;
+  if (full === null || !['closed', 'full', 'skipped'].includes(regState)) return full;
   if (promo.components.some((c) => c.needs_registration)) {
     return sum(promo.components.filter((c) => !c.needs_registration));
   }
@@ -144,8 +161,10 @@ export function pendingGroups(promos, cards, mine, registered, now) {
   const endsSoon = ({ promo }) => isReward(promo) && promo.end_date && daysUntil(promo.end_date, now) <= SOON_DAYS;
 
   return {
-    open: inState('open').sort(byKey(closesAt)),
-    waiting: inState('waiting').sort(byKey((i) => startMs(i.reg.window.opens_at))),
+    // 額滿後重新開放的排最前面，名額可能很快又用完。
+    open: inState('open').sort(byKey(closesAt)).sort(byKey((i) => (i.reg.reopened ? 0 : 1))),
+    waiting: [...inState('waiting'), ...inState('full').filter((i) => i.reg.window)].sort(byKey((i) => startMs(i.reg.window.opens_at))),
+    full: inState('full').filter((i) => !i.reg.window).sort(byKey(endsAt)),
     ending: inState('none').filter(endsSoon).sort(byKey(endsAt)),
     // 免登錄的新戶與新卡優惠，還沒快結束的也列出，剛辦卡的人才不會錯過。
     newcomer: inState('none').filter((i) => isNewOnly(i.promo) && !endsSoon(i)).sort(byKey(endsAt)),
