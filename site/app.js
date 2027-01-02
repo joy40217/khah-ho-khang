@@ -658,7 +658,11 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
   const ignored = ignorable.length > 0 && ignorable.every((s) => isIgnored(s.promo, registered, s.reg.state));
   // 已經標過的，就算後來取消勾選卡片也能復原。
   const skippable = ignored ? [] : states.filter((s) => s.reg.state === 'skipped' || (own && (s.reg.state === 'none' || canRegister(s.reg))));
-  const limited = ticks && !ignored ? states.filter((s) => canBeFull(s.promo, s.reg.state)) : [];
+  // 整組一起標時，略過個別標過沒興趣的店家。
+  const wanted = ticks ? states.filter((s) => !isIgnored(s.promo, registered, s.reg.state)) : [];
+  // 標過已額滿的也不算，才不會被改成已登錄。單則優惠用旁邊的勾選框。
+  const registrable = members ? wanted.filter((s) => ['open', 'done'].includes(s.reg.state)) : [];
+  const limited = wanted.filter((s) => canBeFull(s.promo, s.reg.state));
   const checkbox = ticks && !members && !ignored && ['open', 'done'].includes(reg.state);
   const whole = members ? '皆' : '';
   // 放在「已登錄」旁邊的「⋯」選單，已經選過的改成取消。
@@ -667,6 +671,7 @@ function promoCard(promo, { cards, inCard, badge, flag, place, members, showChan
     pick: (from) => setRegistered(items.map((s) => s.promo), key, !chosen, from),
   };
   const choices = [
+    choice('已登錄', registrable, (p) => registrationKey(p, now()), registrable.every((s) => s.reg.state === 'done')),
     choice('已額滿', limited, (p) => fullKey(p, now()), limited.every((s) => s.reg.state === 'full')),
     choice('不符資格', skippable, skipKey, skippable.every((s) => s.reg.state === 'skipped')),
     choice('沒興趣', ignorable, ignoreKey, ignored),
