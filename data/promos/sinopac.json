@@ -1300,7 +1300,9 @@
     "start_date": "2027-01-01",
     "end_date": "2027-06-30",
     "registration": null,
-    "evidence": {},
+    "evidence": {
+      "min_spend": "館內消費累積滿1,000元"
+    },
     "updated_at": "2026-12-28T21:04:53+08:00"
   },
   {
